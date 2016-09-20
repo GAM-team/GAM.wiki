@@ -249,9 +249,9 @@ This example creates a label called New Label for all users<br>
 <hr />
 <h2>Retrieving User's Labels</h2>
 <h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users show labels<br>
+<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users show labels [onlyuser] [showcounts]<br>
 </code></pre>
-show the labels for the given users. Default labels including inbox, unread, drafts, sent, chat, muted, spam, trash, popped, and contactcsv will not be shown. Label visibility and number of unread messages in label will also be reported.<br>
+Show the labels for the given users. If the optional argument `onlyuser` is specified, default labels including inbox, unread, drafts, sent, chat, muted, spam, trash, popped, and contactcsv will not be shown. Label visibility will also be reported. If the optional argument `showcounts` is specified, message and thread counts will be show for each label.<br>
 <br>
 <h3>Example</h3>
 This example shows the labels for all members of the marketing group<br>
