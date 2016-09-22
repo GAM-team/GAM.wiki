@@ -469,53 +469,50 @@ this example shows the status of all user profiles in the domain.<br>
 </code></pre>
 <hr />
 
-<h1>User Profile Photos</h1>
-Support for user profile photo management has been added to GAM 2.3. Note that if you get errors about Authsub token invalid, you should delete the existing oauth.txt file and regenerate the OAuth authentication using GAM 2.3 so that the full Contacts API scope is included.<br>
-<br>
-<h2>Updating Profile Photos</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users update photo &lt;photo filename&gt;<br>
-</code></pre>
-Create or replace the user's photo with the one specified by filename. File should be jpg format. You can use #user# as part of the filename and it will be replaced with the user's full email address.<br>
-<br>
-<br>
-<h3>Example</h3>
-this example replaces Michael Jones' photo with the one from the employee photo directory<br>
-<br>
-<pre><code>gam user michael.jones@acme.com update photo h:\employee-photos\mjones.jpg<br>
-</code></pre>
+# User Profile Photos
+## Updating Profile Photos
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users update photo <photo filename>
+```
+Create or replace the user's photo with the one specified by filename. File should be jpg format. You can use #user# as part of the filename and it will be replaced with the user's full email address.
 
-this example replaces all user's photos with ones stored in c:\photos\<user email>.jpg<br>
-<pre><code>gam all users update photo c:\photos\#user#.jpg<br>
-</code></pre>
-<hr />
+### Examples
+this example replaces Michael Jones' photo with the one from the employee photo directory
+```
+gam user michael.jones@acme.com update photo h:\employee-photos\mjones.jpg
+```
 
-<h2>Getting Profile Photos</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users get photo<br>
-</code></pre>
-Gets the users' current photo and saves it to a file named username-domain.jpg in the GAM path. Note that if you get errors about Authsub token invalid, you should delete the existing oauth.txt file and regenerate the OAuth authentication using GAM 2.3 so that the full Contacts API scope is included.<br>
-<br>
-<br>
-<h3>Example</h3>
-This example retrieves photos for all users in Google Apps and saves them to files.<br>
-<br>
-<pre><code>gam all users get photo<br>
-</code></pre>
-<hr />
+this example replaces all user's photos with ones stored in c:\photos\<user email>.jpg
+```
+gam all users update photo c:\photos\#user#.jpg
+```
 
-<h2>Deleting Profile Photos</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users delete photo<br>
-</code></pre>
-Deletes the given users' profile photo returning it to blank. Note that if you get errors about Authsub token invalid, you should delete the existing oauth.txt file and regenerate the OAuth authentication using GAM 2.3 so that the full Contacts API scope is included.<br>
-<br>
-<h3>Example</h3>
-This example will delete the profile photo for all members of the group named abused-the-system<br>
-<br>
-<pre><code>gam group abused-the-system delete photo<br>
-</code></pre>
-----
+## Getting Profile Photos
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users get photo [drivedir|(targetfolder <FilePath>)] [noshow]
+```
+Gets the users' current photo and saves it to a file named username-domain.jpg in the GAM path. If `drivedir` is specified, the files will be saved in the folder referenced by the environment variable GAMDRIVEDIR. If `targetfolder <FilePath>` is specified, the files will be saved in FilePath. The `noshow` argument prevents to photo data from being displayed to stdout.
+
+## Example
+This example retrieves photos for all users in Google Apps and saves them to files in the C:\photos directory.
+```
+gam all users get photo targetfolder "C:\photos"
+```
+
+## Deleting Profile Photos
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users delete photo
+```
+Deletes the given users' profile photo returning it to blank.
+
+### Example
+This example will delete the profile photo for all members of the group named abused-the-system
+```
+gam group abused-the-system delete photo
+```
 
 # Managing User Email
 ## Deleting Or Trashing User Email
