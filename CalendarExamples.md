@@ -121,7 +121,7 @@ This example displays a specific calendar that Bob has added to his Google Calen
 gam user bob@acme.com info calendar acme.com_r7vmefng3okeo4l48n4urkjvcg@group.calendar.google.com
 
 User: bob@acme.com's Calendar:
-  Name: test
+  Calendar: test
     ID: acme.com_r7vmefng3okeo4l48n4urkjvcg@group.calendar.google.com
     Access Level: root
     Timezone: America/New_York
@@ -142,22 +142,22 @@ This example lists the calendars that Bob has added to his Google Calendar app
 ```
 gam user bob@acme.com show calendars
 
-bob@acme.com's Calendar List
-  Name: bob@acme.com
+User: bob@acme.com's Calendars
+  Calendar: bob@acme.com
     ID: bob@acme.com
     Access Level: owner
     Timezone: America/New_York
     Hidden: false
     Selected: false
     Color: #2F6309
-  Name: test
+  Calendar: test
     ID: acme.com_r7vmefng3okeo4l48n4urkjvcg@group.calendar.google.com
     Access Level: root
     Timezone: America/New_York
     Hidden: false
     Selected: true
     Color: #2952A3
-  Name: Canadian Holidays
+  Calendar: Canadian Holidays
     ID: en.canadian#holiday@group.v.calendar.google.com
     Access Level: read
     Timezone: America/New_York
