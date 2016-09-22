@@ -4,6 +4,7 @@
   - [Updating a User Entry in a Calendar ACL](#updating-a-user-entry-in-a-calendar-acl)
   - [Deleting Users from a Calendar's ACL](#deleting-users-from-a-calendars-acl)
 - [Viewing and Modifying a User's List of Calendars](#viewing-and-modifying-a-users-list-of-calendars)
+  - [Retrieving a Calendar a User Has Listed](#retrieving-s-calendar-a-user-has-listed)
   - [Showing the Calendars a User Has Listed](#showing-the-calendars-a-user-has-listed)
   - [Printing the Calendars a User Has Listed](#printing-the-calendars-a-user-has-listed)
   - [Deleting a Calendar from a User(s) List of Calendars](#deleting-a-calendar-from-a-users-list-of-calendars)
@@ -107,12 +108,34 @@ gam calendar bob@example.com delete user default
 
 
 # Viewing and Modifying a User's List of Calendars
+## Retrieving a Calendar a User Has Listed
+### Syntax
+```
+gam user <user>|group <group>|ou <ou>|all users info calendar <calendar email>
+```
+Displays the details of the users' specific Calendar.
+
+### Example
+This example displays a specific calendar that Bob has added to his Google Calendar app
+```
+gam user bob@acme.com info calendar acme.com_r7vmefng3okeo4l48n4urkjvcg@group.calendar.google.com
+
+User: bob@acme.com's Calendar:
+  Name: test
+    ID: acme.com_r7vmefng3okeo4l48n4urkjvcg@group.calendar.google.com
+    Access Level: root
+    Timezone: America/New_York
+    Hidden: false
+    Selected: true
+    Color: #2952A3
+```
+
 ## Showing the Calendars a User Has Listed
 ### Syntax
 ```
 gam user <user>|group <group>|ou <ou>|all users show calendars
 ```
-Displays the details of the Calendars the user has listed in their Google Calendar.
+Displays the details of all of the Calendars the user has listed in their Google Calendar.
 
 ### Example
 This example lists the calendars that Bob has added to his Google Calendar app
@@ -148,7 +171,7 @@ bob@acme.com's Calendar List
 ```
 gam user <user>|group <group>|ou <ou>|all users print calendars [todrive]
 ```
-Display or upload to Google Drive a CSV report of users' calendar data. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. 
+Display or upload to Google Drive a CSV report of all of the users' calendars. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. 
 
 ### Example
 This example lists the calendars that all users have specified in the Calendar app.
