@@ -241,9 +241,9 @@ gam print guardians student johnny.smith@acme.edu
 ## Printing Courses
 ### Syntax
 ```
-gam print courses [teacher <email>] [student <email>] [todrive]
+gam print courses [teacher <email>] [student <email>] [todrive] [aliases] [delimiter <String>]
 ```
-Output CSV format details of courses. By default, all courses in the organization will be returned. The optional teacher and student parameters limit the results to courses where the given user is a participant in the course of the given type. The optional todrive argument creates a Google Drive spreadsheet of the results rather than outputting the information to the console.
+Output CSV format details of courses. By default, all courses in the organization will be returned. The optional `teacher` and `student` parameters limit the results to courses where the given user is a participant in the course of the given type. The optional `todrive` argument creates a Google Drive spreadsheet of the results rather than outputting the information to the console. The optional `aliases` argument uses an additional API call per course to get the course aliases. By default, multiple aliases are delimited by spaces, if you would like a different delimiter, e.g., comma, use the `delimiter <String>` argument.
 
 ### Examples
 This example creates a CSV file of all courses
