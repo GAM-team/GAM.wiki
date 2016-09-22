@@ -41,9 +41,9 @@
 - [Print/Show User Gmail Profile](#print-show-user-gmail-profile)
   - [Print User Gmail Profile](#print-user-gmail-profile)
   - [Show User Gmail Profile](#show-user-gmail-profile)
-- [Print/Show User Google+ Profile](#print-show-user-google--profile)
-  - [Print User Google+ Profile](#print-user-google--profile)
-  - [Show User Google+ Profile](#show-user-google--profile)
+- [Print/Show User Google+ Profile](#print-show-user-google-profile)
+  - [Print User Google+ Profile](#print-user-google-profile)
+  - [Show User Google+ Profile](#show-user-google-profile)
 
 # General Settings
 ## Set User Language
