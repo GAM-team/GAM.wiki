@@ -246,7 +246,7 @@ This example shows the vacation settings for jsmith
 gam user jsmith show vacation
 ```
 
-## Labels and Filters
+# Labels and Filters
 ## Create a Label
 ### Syntax
 ```
