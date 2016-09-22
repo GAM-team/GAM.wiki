@@ -392,11 +392,10 @@ gam update group beatles
 ## Add Members, Managers, Owners to a Group
 ### Syntax
 ```
-gam update group <group email>
- add owner|member|manager
-  {user <email address> | group <group address> | org <org name> | file <file name> | all users}
+gam update group <group email> add owner|member|manager [notsuspended]
+  {user <email address> | group <group address> | ou|ou_and_children <org name> | file <file name> | all users}
 ```
-add members, owners or managers to a group. You can specify a single user, a group of users, an org of users, a file with users (one per line), or "all users" for all users in Google Apps.
+Add members, owners or managers to a group. You can specify a single user, a group of users, an org of users, a file with users (one per line), or "all users" for all users in Google Apps. The `notsuspended` argument is used in conjunction with the `ou` and `ou_and_children` arguments to prevent suspended users in the specified Org Unit from being added to the group.
 
 ### Example
 This example adds a manager to the group
@@ -429,17 +428,16 @@ gam update group beatles update owner user rstarr@beatles.com
 ## Sync Members, Managers, Owners to a Group
 ### Syntax
 ```
-gam update group <group email>
- sync owner|member|manager
-  {user <email address> | group <group address> | org <org name> | file <file name> | all users}
+gam update group <group email> sync owner|member|manager [notsuspended]
+  {user <email address> | group <group address> | ou|ou_and_children <org name> | file <file name> | all users}
 ```
 
-Adds/removes users from the specified group in order to sync membership with the specified entity. The sync operation should result in a minimal amount of API calls when some of the specified users are already in the group. When adding users, their membership type (member, manager, owner) will be set as specified in the command but existing members not being removed will not see their membership type change.
+Adds/removes users from the specified group in order to sync membership with the specified entity. The sync operation should result in a minimal amount of API calls when some of the specified users are already in the group. When adding users, their membership type (member, manager, owner) will be set as specified in the command but existing members not being removed will not see their membership type change. The `notsuspended` argument is used in conjunction with the `ou` and `ou_and_children` arguments to prevent suspended users in the specified Org Unit from being added to the group and will cause them to be removed from the group if they are already members.
 
 ### Example
 This example syncs the students@acme.edu group membership with the "Students" Org Unit in Google.
 ```
-gam update group students@acme.edu sync member org "Students"
+gam update group students@acme.edu sync member ou "Students"
 ```
 This example syncs the faculty@acme.edu group membership with the "Faculty" Org Unit and sub orgs in Google.
 ```
