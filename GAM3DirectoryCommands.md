@@ -840,10 +840,11 @@ gam update cros 647cf127-ab85-4c2b-b07e-63ad1b705c19 ou "Kiosk Chromebooks"
 ## Getting Info About a Chrome OS Device
 ### Syntax
 ```
-gam info cros <device id>
+gam info cros <device id> [allfields|full|basic] [nolists] [listlimit <Number>] <CrOSFieldName>* [fields <CrOSFieldNameList>]
 ```
+Print out information about the given Chrome OS device. The optional arguments `allfields/full` adds all fields to the output; the optional argument `basic` adds some essential fields to the output. The `<CrOSFieldName>*` and `fields <CrOSFieldNameList>` arguments give you the ability to select the specific fields you want output.
 
-Print out information about the given Chrome OS device.
+The full data for a Chrome OS device includes two repeating fields, recentUsers and activeTimeRanges, with multiple values per entry. Use the `listlimit <Number>` argument to limit each of the repeating fields to `<Number>` entries. The `nolists` argument eliminates these two fields from the output.
 
 ### Example
 This example will print out information about the given Chromebook.
