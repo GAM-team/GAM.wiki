@@ -20,7 +20,6 @@
   - [Delete a Filter](#delete-a-filter)
   - [Print Filter Details](#print-filter-details)
   - [Show Filter Details](#show-filter-details)
-
 - [Send As, IMAP, POP and Forwarding](#send-as-imap-pop-and-forwarding)
   - [Setting Send As (Custom From)](#setting-send-as-custom-from)
   - [Retrieving Send As (Custom From)](#retrieving-send-as-custom-from)
