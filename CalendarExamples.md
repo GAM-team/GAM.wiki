@@ -5,6 +5,7 @@
   - [Deleting Users from a Calendar's ACL](#deleting-users-from-a-calendars-acl)
 - [Viewing and Modifying a User's List of Calendars](#viewing-and-modifying-a-users-list-of-calendars)
   - [Showing the Calendars a User Has Listed](#showing-the-calendars-a-user-has-listed)
+  - [Printing the Calendars a User Has Listed](#printing-the-calendars-a-user-has-listed)
   - [Deleting a Calendar from a User(s) List of Calendars](#deleting-a-calendar-from-a-users-list-of-calendars)
   - [Adding a Calendar to a User(s) List of Calendars](#adding-a-calendar-to-a-users-list-of-calendars)
   - [Updating a Calendar in a User(s) List of Calendars](#updating-a-calendar-in-a-users-list-of-calendars)
@@ -109,9 +110,9 @@ gam calendar bob@example.com delete user default
 ## Showing the Calendars a User Has Listed
 ### Syntax
 ```
-gam user <user> show calendars
+gam user <user>|group <group>|ou <ou>|all users show calendars
 ```
-Lists the Calendars the user has listed in their Google Calendar.
+Displays the details of the Calendars the user has listed in their Google Calendar.
 
 ### Example
 This example lists the calendars that Bob has added to his Google Calendar app
@@ -127,8 +128,7 @@ bob@acme.com's Calendar List
     Selected: false
     Color: #2F6309
   Name: test
-    ID: acme.com_r7vmefng3okeo4l48n4urkjvcg@group.calendar.google.c
-m
+    ID: acme.com_r7vmefng3okeo4l48n4urkjvcg@group.calendar.google.com
     Access Level: root
     Timezone: America/New_York
     Hidden: false
@@ -141,6 +141,19 @@ m
     Hidden: false
     Selected: true
     Color: #2952A3
+```
+
+## Printing the Calendars a User Has Listed
+### Syntax
+```
+gam user <user>|group <group>|ou <ou>|all users print calendars [todrive]
+```
+Display or upload to Google Drive a CSV report of users' calendar data. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. 
+
+### Example
+This example lists the calendars that all users have specified in the Calendar app.
+```
+gam all users print calendars
 ```
 
 ---
