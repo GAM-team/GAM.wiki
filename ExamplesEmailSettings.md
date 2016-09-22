@@ -38,6 +38,12 @@
   - [Deleting Profile Photos](#deleting-profile-photos)
 - [Managing User Email](#managing-user-email)
   - [Deleting or Trashing User Emails](#deleting-or-trashing-user-email)
+- [Print/Show User Gmail Profile](#print-show-user-gmail-profile)
+  - [Print User Gmail Profile](#print-user-gmail-profile)
+  - [Show User Gmail Profile](#show-user-gmail-profile)
+- [Print/Show User Google+ Profile](#print-show-user-google--profile)
+  - [Print User Google+ Profile](#print-user-google--profile)
+  - [Show User Google+ Profile](#show-user-google--profile)
 
 # General Settings
 ## Set User Language
@@ -537,3 +543,32 @@ This example will trash all messages older than 7 years for members of the group
 ```
 gam group purge7@acme.org trash messages query older_than:7y doit max_to_delete 999999999
 ```
+# Print/Show User Gmail Profile
+## Print User Gmail Profile
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users print gmailprofile [todrive]
+```
+Display or upload to Google Drive a CSV report of user Gmail profile data. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. 
+
+## Show User Gmail Profile
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users print gmailprofile
+```
+Display a formatted report of user Gmail profile data.
+
+# Print/Show User Google+ Profile
+## Print User Google+ Profile
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users print gplusprofile [todrive]
+```
+Display or upload to Google Drive a CSV report of user Google+ profile data. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. 
+
+## Show User Google+ Profile
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users print gplusprofile
+```
+Display a formatted report of user Gmail profile data. 
