@@ -44,9 +44,16 @@ Update a custom user schema. Note that many schema update operations aren't poss
 # Print All Custom User Schemas
 ## Syntax
 ```
-gam print schemas
+gam print schemas [todrive]
 ```
-Print all custom user schemas. Output displays all schema fields and attributes such as restricted, indexed, multivalue, etc.
+Print all custom user schemas. Output displays all schema fields and attributes such as restricted, indexed, multivalue, etc. The optional `todrive` argument will upload the CSV data to a Google Docs Spreadsheet file in the Administrators Google Drive rather than displaying it locally.
+
+# Show All Custom User Schemas
+## Syntax
+```
+gam show schemas
+```
+Display all custom user schemas in a formatted style. Output displays all schema fields and attributes such as restricted, indexed, multivalue, etc.
 
 # Get Info On One Custom User Schema
 ## Syntax
