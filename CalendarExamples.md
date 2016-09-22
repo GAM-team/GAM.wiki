@@ -4,7 +4,7 @@
   - [Updating a User Entry in a Calendar ACL](#updating-a-user-entry-in-a-calendar-acl)
   - [Deleting Users from a Calendar's ACL](#deleting-users-from-a-calendars-acl)
 - [Viewing and Modifying a User's List of Calendars](#viewing-and-modifying-a-users-list-of-calendars)
-  - [Retrieving a Calendar a User Has Listed](#retrieving-s-calendar-a-user-has-listed)
+  - [Retrieving a Calendar a User Has Listed](#retrieving-a-calendar-a-user-has-listed)
   - [Showing the Calendars a User Has Listed](#showing-the-calendars-a-user-has-listed)
   - [Printing the Calendars a User Has Listed](#printing-the-calendars-a-user-has-listed)
   - [Deleting a Calendar from a User(s) List of Calendars](#deleting-a-calendar-from-a-users-list-of-calendars)
