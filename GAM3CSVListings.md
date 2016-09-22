@@ -114,10 +114,10 @@ Outputs CSV of all domains. The todrive parameter causes GAM to create a Google 
 # Print Mobile Devices
 ### Syntax
 ```
-gam print mobile [query <query>] [orderby deviceid|email|lastsync|model|name|os|status|type] [ascending|descending] [todrive]
+gam print mobile [query <query>] [basic|full] [orderby deviceid|email|lastsync|model|name|os|status|type] [ascending|descending] [todrive]
 ```
 
-Prints all mobile devices connected to the Google Apps instance. All fields are included in the CSV. Optional argument query specifies an optional query to limit output results. The format of the query parameter should match the [Search format of the Control Panel](http://support.google.com/a/bin/answer.py?hl=en&answer=1408863#search). orderby and ascending/descending parameters determine how the CSV output is sorted. The optional todrive argument will upload the CSV data to a Google Docs Spreadsheet file in the Administrators Google Drive rather than displaying it locally.
+Prints all mobile devices connected to the Google Apps instance. All fields are included in the CSV. The optional argument `query` specifies an optional query to limit output results. The format of the query parameter should match the [Search format of the Control Panel](http://support.google.com/a/bin/answer.py?hl=en&answer=1408863#search). The `basic` and `full` arguments control the selection of fields that are output. The `orderby` and `ascending/descending` parameters determine how the CSV output is sorted. The optional `todrive` argument will upload the CSV data to a Google Docs Spreadsheet file in the Administrators Google Drive rather than displaying it locally.
 
 ### Example
 This example prints details on all mobile devices in the domain
