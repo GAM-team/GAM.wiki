@@ -16,6 +16,11 @@
   - [Retrieving User's Labels](#retrieving-users-labels)
   - [Delete a Label](#delete-a-label)
   - [Create a Filter](#create-a-filter)
+  - [Retrieve a Filter](#retrieve-a-filter)
+  - [Delete a Filter](#delete-a-filter)
+  - [Print Filter Details](#print-filter-details)
+  - [Show Filter Details](#show-filter-details)
+
 - [Send As, IMAP, POP and Forwarding](#send-as-imap-pop-and-forwarding)
   - [Setting Send As (Custom From)](#setting-send-as-custom-from)
   - [Retrieving Send As (Custom From)](#retrieving-send-as-custom-from)
@@ -242,57 +247,92 @@ gam user jsmith show vacation
 ```
 
 ## Labels and Filters
-<h2>Create a Label</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users label &lt;label name&gt;<br>
-</code></pre>
+## Create a Label
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users label <label name>
+```
 create a Gmail Label for the given users. Use quotes around the label name if it contains spaces. Labels are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=118708'>here.</a>
 
-<h3>Example</h3>
-This example creates a label called New Label for all users<br>
-<pre><code>gam all users label "New Label"<br>
-</code></pre>
-<hr />
-<h2>Retrieving User's Labels</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users show labels [onlyuser] [showcounts]<br>
-</code></pre>
-Show the labels for the given users. If the optional argument `onlyuser` is specified, default labels including inbox, unread, drafts, sent, chat, muted, spam, trash, popped, and contactcsv will not be shown. Label visibility will also be reported. If the optional argument `showcounts` is specified, message and thread counts will be show for each label.<br>
-<br>
-<h3>Example</h3>
-This example shows the labels for all members of the marketing group<br>
-<pre><code>gam group marketing show labels<br>
-</code></pre>
-<hr />
+### Example
+This example creates a label called New Label for all users
+```
+gam all users label "New Label"
+```
 
-<h2>Delete a Label</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users delete label &lt;label name&gt;<br>
-</code></pre>
+## Retrieving User's Labels
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show labels [onlyuser] [showcounts]
+```
+Show the labels for the given users. If the optional argument `onlyuser` is specified, default labels including inbox, unread, drafts, sent, chat, muted, spam, trash, popped, and contactcsv will not be shown. Label visibility will also be reported. If the optional \
+argument `showcounts` is specified, message and thread counts will be show for each label.
+
+### Example
+This example shows the labels for all members of the marketing group
+```
+gam group marketing show labels
+```
+
+## Delete a Label
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users delete label <label name>
+```
 delete the given label for the given users.  Use quotes around the label name if it contains spaces. Labels are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=118708'>here.</a>
 
-<h3>Example</h3>
-This example deletes a label called Old Label for all users<br>
-<pre><code>gam all users delete label "Old Label"<br>
-</code></pre>
-<hr />
+### Example
+This example deletes a label called Old Label for all users
+```
+gam all users delete label "Old Label"
+```
 
-<h2>Create a Filter</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users filter<br>
-  from &lt;email&gt;|to &lt;email&gt;|subject &lt;words&gt;|haswords &lt;words&gt;|nowords &lt;words&gt;|musthaveattachment<br>
-  label &lt;label name&gt;|markread|archive|star|forward &lt;email address&gt;|trash|neverspam<br>
-</code></pre>
-create a Filter for the given users. Filter must have one or more conditions (from, to, subject, haswords, nowords or musthaveattachment) and one or more actions (label, markread, archive, star, forward, trash or neverspam). You do not need to create a label before creating a filter that labels messages, creating a filter that labels messages will automatically create the label. Filters are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=6579'>here.</a>
+## Create a Filter
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users filter
+  from <email>|to <email>|subject <words>|haswords <words>|nowords <words>|musthaveattachment
+  label <label name>|markread|archive|star|forward <email address>|trash|neverspam|important|notimnportant
+```
+Create a Filter for the given users. Filter must have one or more conditions (from, to, subject, haswords, nowords or musthaveattachment) and one or more actions (label, markread, archive, star, forward, trash, neverspam, important or notimportant). You do not need\
+ to create a label before creating a filter that labels messages, creating a filter that labels messages will automatically create the label. Filters are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=6579'>here.</a>
 
-<b>Warning:</b> GAM cannot delete filters because Google has not provided a method for filter deletion in their APIs. Before creating filters for some or all users in your domain, please make sure you absolutely need/want them. The only way to get rid of them once created is to have each user manually delete them.<br>
-<br>
-<h3>Example</h3>
-This example creates a filter for the user john that labels message from dianne@gmail.com and archives them (thus they will only appear under the label)<br>
-<br>
-<pre><code>gam user john filter from dianne@gmail.com label Dianne archive<br>
-</code></pre>
-<hr />
+### Example
+This example creates a filter for the user john that labels message from dianne@gmail.com and archives them (thus they will only appear under the label)
+
+```
+gam user john filter from dianne@gmail.com label Dianne archive
+```
+
+## Retrieve a Filter
+### Syntax
+```
+gam <username>|group <groupname>|ou <ouname>|all users info filters <FilterIDList>
+```
+
+Display details of a list of specific filters.
+
+## Delete a Filter
+### Syntax
+```
+gam <username>|group <groupname>|ou <ouname>|all users delete filters <FilterIDList>
+```
+
+Delete a list of filters of a user.
+
+## Print Filter Details
+### Syntax
+```
+gam <username>|group <groupname>|ou <ouname>|all users print filters [todrive]
+```
+Display or upload to Google Drive a CSV report of all of a users' filters. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file.
+
+## Show Filter Details
+### Syntax
+```
+gam <username>|group <groupname>|ou <ouname>|all users show filters
+```
+Display details of all of a users' filters.
 
 <h1>Send As, IMAP, POP and Forwarding</h1>
 <h2>Setting Send As (Custom From)</h2>
