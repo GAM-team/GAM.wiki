@@ -344,7 +344,7 @@ allow the given users to send mail as another email address (also called Custom 
 <br>
 <h3>Example</h3>
 This example will allow the user fjones to send mail as fredjones@yourcompany.com by default (it is assumed to fredjones@yourcompany.com is already setup as a user, group or nickname in your domain)<br>
-<pre><code>gam user fjones sendas fjones@yourcompany.com "Fred Jones" default<br>
+<pre><code>gam user fjones sendas fredjones@yourcompany.com "Fred Jones" default<br>
 </code></pre>
 <hr />
 
