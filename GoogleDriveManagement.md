@@ -4,6 +4,7 @@
   - [Updating Drive Files for Users](#updating-drive-files-for-users)
   - [Downloading Drive Files For Users](#downloading-drive-files-for-users)
   - [Deleting Google Drive Files for Users](#deleting-google-drive-files-for-users)
+  - [Show Drive File Revisions for Users](#show-drive-file-revisions-for-users)
 - [Managing Google Drive Permissions for Users](#managing-google-drive-permissions-for-users)
   - [Showing the Permissions of a File/Folder for a user](#showing-the-permissions-of-a-filefolder-for-a-user)
   - [Adding permissions to a file/folder for a user](#adding-permissions-to-a-filefolder-for-a-user)
@@ -100,9 +101,15 @@ gam user hgregg@acme.com update drivefile drivefilename DailyReport.pdf localfil
 ## Downloading Drive Files For Users
 ### Syntax
 ```
-gam user <username>|group <groupname>|ou <ouname>|all users get drivefile [id <file id> | query <query>] [format <openoffice|microsoft|pdf>] [targetfolder <local path>]
+gam user <username>|group <groupname>|ou <ouname>|all users get drivefile [id <file id> | query <query> | drivefilename <filename>] [format <FileFormatList>] [targetfolder <local path>] [revision <Number>]
+
+<FileFormat> ::= csv|html|txt|tsv|jpeg|jpg|png|svg|pdf|rtf|pptx|xlsx|docx|odt|ods|openoffice|microsoft
+<FileFormatList> ::= '<FileFormat>(,<FileFormat)*'
+microsoft ::= docx,pptx,xlsx
+openoffice ::= ods,odt
+
 ```
-Download the given Drive files to the local computer. Either the id or query parameters must be specified to determine which files should be downloaded. By default, Google Docs native format files are downloaded in openoffice format. The optional argument format allows you to download the files in Microsoft format (docx, xlsx, pptx, etc) or PDF format. The optional argument targetfolder allows you to specify where on the local computer the downloaded files should be placed.
+Download the given Drive files to the local computer. One of the `id`, `query` or `drivefilename` parameters must be specified to determine which files should be downloaded. By default, Google Docs native format files are downloaded in openoffice format. The optional argument `format` allows you to download the files in other formats by specifying a comma separated list of formats; the first format in the list that is available will be used. The optional argument `targetfolder` allows you to specify where on the local computer the downloaded files should be placed. The optional argument `revision` allows you to specify a specific revision of a file to download.
 
 Note that drive folder hierarchy is NOT maintained when downloading files with this command.
 
@@ -136,6 +143,21 @@ gam user jsmith@acme.com delete drivefile 8sidfddosa
 This example completely purges all files from a user's Drive that are PDFs (danger Will Robinson!!!)
 ```
 gam user jsmith@acme.com delete drivefile "query:mimeType = 'application/pdf'" purge
+```
+---
+
+
+## Show Drive File Revisions for Users
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show filerevisions <file id>
+```
+Show the revisions for a file. 
+
+### Examples
+This example shows the file revisions for Drive ID adifd08
+```
+gam user asmith@acme.com show filerevisions adifd08
 ```
 
 ---
