@@ -361,9 +361,13 @@ This example shows the send as settings for gwashington<br>
 
 <h2>Setting IMAP Settings</h2>
 <h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users imap on|off<br>
+<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users imap on|off [noautoexpunge] [expungebehavior archive|deleteforever|trash] [maxfoldersize 0|1000|2000|5000|10000]<br>
 </code></pre>
-turn IMAP on or off for given users.<br>
+turn IMAP on or off for given users. There are three options:<br>
+`noautoexpunge`: If this value is not specified, Gmail will immediately expunge a message when it is marked as deleted in IMAP. When specified, Gmail will wait for an update from the client before expunging messages marked as deleted.<br>
+`expungebehavior`: The action that will be executed on a message when it is marked as deleted and expunged from the last visible IMAP folder. The acceptable values are: "archive": Archive messages marked as deleted; "deleteforever": Immediately and permanently delete messages marked as deleted. The expunged messages cannot be recovered; "trash": Move messages marked as deleted to the trash.<br>
+`maxfoldersize`: An optional limit on the number of messages that an IMAP folder may contain. Legal values are 0, 1000, 2000, 5000 or 10000. A value of zero is interpreted to mean that there is no limit.
+<br>
 <br>
 <h3>Example</h3>
 This example will turn IMAP on for all current users in the domain.<br>
@@ -385,9 +389,9 @@ This example shows all user's IMAP status.<br>
 
 <h2>Setting POP Settings</h2>
 <h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users pop on|off [for allmail|newmail] [action keep|archive|delete]<br>
+<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users pop on|off [for allmail|newmail] [action keep|archive|delete|markread]<br>
 </code></pre>
-turn POP3 on or off for given users, "for allmail" will expose all Inbox mail to the POP client while "for newmail" will expose only mail received after POP was enabled. POPped mail can be left alone (keep), archived (archive) or deleted (delete). If the for and action arguments are not specified, all mail will be popped and kept in the Inbox.<br>
+turn POP3 on or off for given users, "for allmail" will expose all Inbox mail to the POP client while "for newmail" will expose only mail received after POP was enabled. POPped mail can be left alone (keep), archived (archive) deleted (delete) or marked read (markread). If the for and action arguments are not specified, all mail will be popped and kept in the Inbox.<br>
 <br>
 <h3>Example</h3>
 This example will turn POP on for any users in the group students. All mail in the Inbox will be exposed to the POP client and POPped emails will be kept in the Inbox.<br>
