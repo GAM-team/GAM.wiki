@@ -28,7 +28,8 @@
   - [Setting POP Settings](#setting-pop-settings)
   - [Retrieving POP Settings](#retrieving-pop-settings)
   - [Setting a Forward](#setting-a-forward)
-  - [Retrieving Forward Settings](#retrieving-forward-settings)
+  - [Print Forward Settings](#print-forward-settings)
+  - [Show Forward Settings](#show-forward-settings)
 - [Delegates](#delegates)
   - [Creating a delegate](#creating-a-delegate)
   - [Retrieving delegates](#retrieving-delegates)
@@ -414,32 +415,47 @@ This example shows the pop settings for the group students<br>
 </code></pre>
 <hr />
 
-<h2>Setting a Forward</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users forward on|off [email address] [keep|archive|delete]<br>
-</code></pre>
-enable/disable and set an automatic email forward for the given users. If turning forwarding on, an email address and action are both required. Actions (keep, archive and delete) specifies what to do with messages that have been forwarded.<br>
-<br>
-<b>Warning:</b> Google has recently taken steps to limit what email addresses forwards can be set to via the API (and thus via GAM). See <a href='http://googleappsupdates.blogspot.com/2010/05/gmail-now-requires-verification-of.html'>this blog post</a> for details about what domains you can set forwards to. Generally you are limited to forwarding to your primary domain, alias and secondary domains and subdomains of those.<br>
-<br>
-<h3>Example</h3>
-This example sets a forward for the user, messages will be deleted after they are forwarded so they will not show up in the user's account<br>
-<br>
-<pre><code>gam user eclapton forward on eclapton@music.com delete<br>
-</code></pre>
-<hr />
+## Setting a Forward
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users forward on|off [email address] [keep|archive|delete|markread]
+```
+enable/disable and set an automatic email forward for the given users. If turning forwarding on, an email address and action are both required. Actions (keep, archive, delete and markread) specifies what to do with messages that have been forwarded.
 
-<h2>Retrieving Forward Settings</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users show forward<br>
-</code></pre>
-shows the given users' forwarding settings.<br>
-<br>
-<h3>Example</h3>
-This example shows alincoln's forwarding settings.<br>
-<pre><code>gam user alincoln show forward<br>
-</code></pre>
-<hr />
+****Warning:**** Google has recently taken steps to limit what email addresses forwards can be set to via the API (and thus via GAM). See <a href='http://googleappsupdates.blogspot.com/2010/05/gmail-now-requires-verification-of.html'>this blog post</a> for details about what domains you can set forwards to. Generally you are limited to forwarding to your primary domain, alias and secondary domains and subdomains of those. The email address you specify must already have been set up as a forwarding address.
+
+### Example
+This example sets a forward for the user, messages will be deleted after they are forwarded so they will not show up in the user's account
+```
+gam user eclapton forward on eclapton@music.com delete
+```
+
+## Print Forward Settings
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users print forward [todrive]
+```
+Display or upload to Google Drive a CSV report of users' forward settings. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file.
+
+### Example
+This example outputs all users forwarding settings in a CSV format.
+```
+gam all users print forward
+```
+
+## Show Forward Settings
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show forward
+```
+shows the given users' forwarding settings.
+
+### Example
+This example shows alincoln's forwarding settings.
+```
+gam user alincoln show forward
+```
+
 
 <h1>Delegates</h1>
 A delegate is someone who has been given access to someone else's email and contacts. The delegator is the one whose email and contacts are accessible by the delegate. Delegate and the delegators must be in the same domain, granting delegate access across multiple domains is currently not possible.<br>
