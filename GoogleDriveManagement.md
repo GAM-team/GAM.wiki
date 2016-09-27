@@ -4,6 +4,7 @@
   - [Updating Drive Files for Users](#updating-drive-files-for-users)
   - [Downloading Drive Files For Users](#downloading-drive-files-for-users)
   - [Deleting Google Drive Files for Users](#deleting-google-drive-files-for-users)
+  - [Show Drive File Info for Users](#show-drive-file-info-for-users)
   - [Show Drive File Revisions for Users](#show-drive-file-revisions-for-users)
 - [Managing Google Drive Permissions for Users](#managing-google-drive-permissions-for-users)
   - [Showing the Permissions of a File/Folder for a user](#showing-the-permissions-of-a-filefolder-for-a-user)
@@ -19,10 +20,10 @@ GAM now supports Google Drive Management with the ability to add, update, view a
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users show filelist [todrive] [query <query>] [allfields]
-  [createddate] [description] [fileextension] [filesize] [id] [restricted] [starred] [trashed] [viewed]
+  [createddate] [description] [fileextension] [filesize] [id] [name] [restricted] [starred] [trashed] [viewed]
   [lastmodifyingusername] [lastviewedbymedate] [modifieddate] [originalfilename] [quotaused] [shared] [writerscanshare]
 ```
-Outputs a CSV file listing the Google Drive files/folders that the given user(s) own. By default, the output is sent to the screen and only the file owner, title and URL columns are shown. The optional todrive argument will upload the CSV data to a Google Docs Spreadsheet file in the Administrator's Google Drive rather than displaying it locally. The optional query argument allows the results to be narrowed to files/folders matching the given query. The query format is described in [Google's documentation](https://developers.google.com/drive/web/search-parameters). The optional allfields arguments causes all possible columns to be included in the output. The optional createddate, description, fileextension, filesize, id, restricted, starred, trashed, viewed, lastmodifyingusername, lastviewedbymedate, modifieddate, originalfilename, quotaused, shared and writerscanshare arguments cause the given columns to be included in the output.
+Outputs a CSV file listing the Google Drive files/folders that the given user(s) own. By default, the output is sent to the screen and only the file owner, title and URL columns are shown. The optional `todrive` argument will upload the CSV data to a Google Docs Spreadsheet file in the Administrator's Google Drive rather than displaying it locally. The optional `query` argument allows the results to be narrowed to files/folders matching the given query. The query format is described in [Google's documentation](https://developers.google.com/drive/web/search-parameters). The optional `allfields` arguments causes all possible columns to be included in the output. The optional `createddate`, `description`, `fileextension`, `filesize`, `id`, `name`, `restricted`, `starred`, `trashed`, `viewed`, `lastmodifyingusername`, `lastviewedbymedate`, `modifieddate`, `originalfilename`, `quotaused`, `shared` and `writerscanshare` arguments cause the given columns to be included in the output.
 
 ### Example
 This example displays all of Joe Schmo's files
@@ -144,6 +145,23 @@ This example completely purges all files from a user's Drive that are PDFs (dang
 ```
 gam user jsmith@acme.com delete drivefile "query:mimeType = 'application/pdf'" purge
 ```
+---
+
+## Show Drive File Info for Users
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show fileinfo <file id> [allfields]
+  [createddate] [description] [fileextension] [filesize] [id] [name] [restricted] [starred] [trashed] [viewed]
+  [lastmodifyingusername] [lastviewedbymedate] [modifieddate] [originalfilename] [quotaused] [shared] [writerscanshare]
+```
+Outputs detailed information about a specific file. The optional `allfields` arguments causes all possible columns to be included in the output. The optional `createddate`, `description`, `fileextension`, `filesize`, `id`, `name`, `restricted`, `starred`, `trashed`, `viewed`, `lastmodifyingusername`, `lastviewedbymedate`, `modifieddate`, `originalfilename`, `quotaused`, `shared` and `writerscanshare` arguments cause the given fields to be shown.
+
+### Example
+This example shows the file information for Drive ID adifd08
+```
+gam user asmith@acme.com show fileinfo adifd08
+```
+
 ---
 
 
