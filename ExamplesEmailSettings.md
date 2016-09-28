@@ -28,6 +28,11 @@
   - [Setting POP Settings](#setting-pop-settings)
   - [Retrieving POP Settings](#retrieving-pop-settings)
 - [Forwarding](#forwarding)
+  - [Add a Forwarding Address](#add-a-forwarding-address)
+  - [Delete a Forwarding Address](#delete-a-forwarding-address)
+  - [Retrieve a Forwarding Address](#retrieve-a-forwarding-address)
+  - [Print Forwarding Addresses](#print-forwarding-addresses)
+  - [Show Forwarding Addresses](#show-forwarding-addresses)
   - [Setting a Forward](#setting-a-forward)
   - [Print Forward Settings](#print-forward-settings)
   - [Show Forward Settings](#show-forward-settings)
@@ -417,14 +422,78 @@ This example shows the pop settings for the group students<br>
 <hr />
 
 # Forwarding
+## Add a Forwarding Address
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users add forwardingaddress <EmailAddress>
+```
+Add `<EmailAddress>` as one of the given users' forwarding addresses.
+****Warning:**** Google has recently taken steps to limit what email addresses forwards can be set to via the API (and thus via GAM). See <a href='http://googleappsupdates.blogspot.com/2010/05/gmail-now-requires-verification-of.html'>this blog post</a> for details about what domains you can set forwards to. Generally you are limited to forwarding to your primary domain, alias and secondary domains and subdomains of those.
+
+### Example
+This example adds mtodd as one of alincoln's forwarding addresses.
+```
+gam user alincoln add forwardingaddress mtodd
+```
+
+## Delete a Forwarding Address
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users delete forwardingaddress <EmailAddress>
+```
+Delete `<EmailAddress>` as one of the given users' forwarding addresses.
+
+### Example
+This example deletes alincoln's forwarding address mtodd.
+```
+gam user alincoln delete forwardingaddress mtodd
+```
+
+## Retrieve a Forwarding Address
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users info forwardingaddresses <EmailAddress>
+```
+Shows the status of `<EmailAddress>` as one of the given users' forwarding addresses.
+
+### Example
+This example shows the status of alincoln's forwarding address mtodd.
+```
+gam user alincoln info forwardingaddress mtodd
+```
+
+## Print Forwarding Addresses
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users print forwardingaddresses [todrive]
+```
+Display or upload to Google Drive a CSV report of users' forwarding addresses. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file.
+
+### Example
+This example outputs all users forwarding addressess in a CSV format.
+```
+gam all users print forwardingaddresses
+```
+
+## Show Forwarding Addresses
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show forwardingaddresses
+```
+Shows the given users' forwarding addresses.
+
+### Example
+This example shows alincoln's forwarding addresses.
+```
+gam user alincoln show forwardingaddresses
+```
 ## Setting a Forward
 ### Syntax
 ```
-gam user <username>|group <groupname>|ou <ouname>|all users forward on|off [email address] [keep|archive|delete|markread]
+gam user <username>|group <groupname>|ou <ouname>|all users forward off
+gam user <username>|group <groupname>|ou <ouname>|all users forward on <EmailAddress> keep|archive|delete|markread
 ```
-enable/disable and set an automatic email forward for the given users. If turning forwarding on, an email address and action are both required. Actions (keep, archive, delete and markread) specifies what to do with messages that have been forwarded.
-
-****Warning:**** Google has recently taken steps to limit what email addresses forwards can be set to via the API (and thus via GAM). See <a href='http://googleappsupdates.blogspot.com/2010/05/gmail-now-requires-verification-of.html'>this blog post</a> for details about what domains you can set forwards to. Generally you are limited to forwarding to your primary domain, alias and secondary domains and subdomains of those. The email address you specify must already have been set up as a forwarding address.
+Disable/enable and set an automatic email forward for the given users. If turning forwarding on, an `<EmailAddress>` and an action (`keep|archive|delete|markread`) are both required. The `<EmailAddress>` you specify must already have been set up as a forwarding address. Actions specify what to do with messages that have been forwarded.
 
 ### Example
 This example sets a forward for the user, messages will be deleted after they are forwarded so they will not show up in the user's account
