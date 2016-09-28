@@ -20,13 +20,18 @@
   - [Delete a Filter](#delete-a-filter)
   - [Print Filter Details](#print-filter-details)
   - [Show Filter Details](#show-filter-details)
-- [Send As, IMAP, POP](#send-as-imap-pop)
-  - [Setting Send As (Custom From)](#setting-send-as-custom-from)
-  - [Retrieving Send As (Custom From)](#retrieving-send-as-custom-from)
+- [IMAP, POP](#imap-pop)
   - [Setting IMAP Settings](#setting-imap-settings)
   - [Retrieving IMAP Settings](#retrieving-imap-settings)
   - [Setting POP Settings](#setting-pop-settings)
   - [Retrieving POP Settings](#retrieving-pop-settings)
+- [Send As](#send-as)
+  - [Add a Send As Address (Custom From)](#add-a-send-as-address-custom-from)
+  - [Update a Send As Address](#update-a-send-as-address)
+  - [Delete a Send As Address](#delete-a-send-as-address)
+  - [Retrieve a Send As Address](#retrieve-a-send-as-address)
+  - [Print Send As Addresses](#print-send-as-addresses)
+  - [Show Send As Addresses](#show-send-as-addresses)
 - [Forwarding](#forwarding)
   - [Add a Forwarding Address](#add-a-forwarding-address)
   - [Delete a Forwarding Address](#delete-a-forwarding-address)
@@ -173,10 +178,9 @@ gam all users webclips off
 ## Setting a Signature
 ### Syntax
 ```
-gam user <username>|group <groupname>|ou <ouname>|all users [signature <signature text>] [file <signature file>] [replyto <EmailAddress>] (replace <Tag> <String>)*
+gam user <username>|group <groupname>|ou <ouname>|all users [signature <signature text>] [file <signature file>] (replace <Tag> <String>)* [replyto <EmailAddress>]
 ```
-sets a email signature for the given users' primary email address. Use quotes around the signature text if it contains spaces (which it almost certainly will). New lines can be specified with \n. HTML can also be used. An empty string like "" will disable the signature. Use the optional `file` argument to specify a filename that contains the signature text. This is easier for long, complex signatures. Use the optional `replyto` argument to specify a reply to address for use with this signature. The optional argument `replace` can be used to insert values into the signature. Every instance of {`Tag`} in the signature will be replaced by `String`. Instances of the form {RT}...{`Tag`}...{/RT} will be eliminated if that `Tag` was not specified or if `Tag` was specified but the accompanying `String` is empty. {RT} and {/RT} are eliminated from the signature.
-
+sets a email signature for the given users' primary email address. Use quotes around the signature text if it contains spaces (which it almost certainly will). New lines can be specified with \n. HTML can also be used. An empty string like "" will disable the signature. Use the optional `file` argument to specify a filename that contains the signature text. This is easier for long, complex signatures. The optional argument `replace` can be used to insert values into the signature. Every instance of {`Tag`} in the signature will be replaced by `String`. Instances of the form {RT}...{`Tag`}...{/RT} will be eliminated if that `Tag` was not specified or if `Tag` was specified but the accompanying `String` is empty. {RT} and {/RT} are eliminated from the signature. Use the optional `replyto` argument to specify a reply to address for use with this signature. 
 ### Example
 This example sets all user's signatures to be:
 ```
@@ -270,8 +274,7 @@ gam all users label "New Label"
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users show labels [onlyuser] [showcounts]
 ```
-Show the labels for the given users. If the optional argument `onlyuser` is specified, default labels including inbox, unread, drafts, sent, chat, muted, spam, trash, popped, and contactcsv will not be shown. Label visibility will also be reported. If the optional \
-argument `showcounts` is specified, message and thread counts will be show for each label.
+Show the labels for the given users. If the optional argument `onlyuser` is specified, default labels including inbox, unread, drafts, sent, chat, muted, spam, trash, popped, and contactcsv will not be shown. Label visibility will also be reported. If the optional argument `showcounts` is specified, message and thread counts will be show for each label.
 
 ### Example
 This example shows the labels for all members of the marketing group
@@ -299,8 +302,7 @@ gam user <username>|group <groupname>|ou <ouname>|all users filter
   from <email>|to <email>|subject <words>|haswords <words>|nowords <words>|musthaveattachment
   label <label name>|markread|archive|star|forward <email address>|trash|neverspam|important|notimnportant
 ```
-Create a Filter for the given users. Filter must have one or more conditions (from, to, subject, haswords, nowords or musthaveattachment) and one or more actions (label, markread, archive, star, forward, trash, neverspam, important or notimportant). You do not need\
- to create a label before creating a filter that labels messages, creating a filter that labels messages will automatically create the label. Filters are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=6579'>here.</a>
+Create a Filter for the given users. Filter must have one or more conditions (from, to, subject, haswords, nowords or musthaveattachment) and one or more actions (label, markread, archive, star, forward, trash, neverspam, important or notimportant). You do not need to create a label before creating a filter that labels messages, creating a filter that labels messages will automatically create the label. Filters are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=6579'>here.</a>
 
 ### Example
 This example creates a filter for the user john that labels message from dianne@gmail.com and archives them (thus they will only appear under the label)
@@ -339,63 +341,29 @@ gam <username>|group <groupname>|ou <ouname>|all users show filters
 ```
 Display details of all of a users' filters.
 
-# Send As, IMAP, POP
-## Setting Send As (Custom From)
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users sendas <email address> <name> [default] [replyto <email address>]<br>
-```
-allow the given users to send mail as another email address (also called Custom From). name is the nice name users see with the email (Use quotes if name includes spaces). Optionally, default specifies that this should be the \
-address used for outgoing mail by default (user can choose which address mail is sent from when they compose). Also optional, replyto specifies a Reply To address to be used when mail is sent out via this sendas.<br>
-
-***Note:*** the email address must be under the direct control of your Google Apps account, the domain must be your Google Apps primary domain, a secondary domain or a domain alias.<br>
-
-### Example
-This example will allow the user fjones to send mail as fredjones@yourcompany.com by default (it is assumed to fredjones@yourcompany.com is already setup as a user, group or nickname in your domain)<br>
-```
-gam user fjones sendas fredjones@yourcompany.com "Fred Jones" default<br>
-```
-
-
-## Retrieving Send As (Custom From)
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users show sendas<br>
-```
-show the given users Send As / Custom From addresses.<br>
-
-### Example
-This example shows the send as settings for gwashington<br>
-```
-gam user gwashington show sendas<br>
-```
-
-
+# IMAP, POP
 ## Setting IMAP Settings
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users imap on|off [noautoexpunge] [expungebehavior archive|deleteforever|trash] [maxfoldersize 0|1000|2000|5000|10000]<br>
 ```
 turn IMAP on or off for given users. There are three options:<br>
-`noautoexpunge`: If this value is not specified, Gmail will immediately expunge a message when it is marked as deleted in IMAP. When specified, Gmail will wait for an update from the client before expunging messages marked as \
-deleted.<br>
-`expungebehavior`: The action that will be executed on a message when it is marked as deleted and expunged from the last visible IMAP folder. The acceptable values are: "archive": Archive messages marked as deleted; "deletefor\
-ever": Immediately and permanently delete messages marked as deleted. The expunged messages cannot be recovered; "trash": Move messages marked as deleted to the trash.<br>
+`noautoexpunge`: If this value is not specified, Gmail will immediately expunge a message when it is marked as deleted in IMAP. When specified, Gmail will wait for an update from the client before expunging messages marked as deleted.
+`expungebehavior`: The action that will be executed on a message when it is marked as deleted and expunged from the last visible IMAP folder. The acceptable values are: "archive": Archive messages marked as deleted; "deleteforever": Immediately and permanently delete messages marked as deleted. The expunged messages cannot be recovered; "trash": Move messages marked as deleted to the trash.
 `maxfoldersize`: An optional limit on the number of messages that an IMAP folder may contain. Legal values are 0, 1000, 2000, 5000 or 10000. A value of zero is interpreted to mean that there is no limit.
 
-<br>
 ### Example
-This example will turn IMAP on for all current users in the domain.<br>
+This example will turn IMAP on for all current users in the domain.
 ```
-gam all users imap on<br>
+gam all users imap on
 ```
 
 ## Retrieving IMAP Settings
 ### Syntax
 ```
-gam user <username>|group <groupname>|ou <ouname>|all users show imap<br>
+gam user <username>|group <groupname>|ou <ouname>|all users show imap
 ```
-shows the given users' current IMAP settings.<br>
+shows the given users' current IMAP settings.
 
 ### Example
 This example shows all user's IMAP status.<br>
@@ -409,34 +377,115 @@ gam all users show imap<br>
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users pop on|off [for allmail|newmail] [action keep|archive|delete|markread]<br>
 ```
-turn POP3 on or off for given users, "for allmail" will expose all Inbox mail to the POP client while "for newmail" will expose only mail received after POP was enabled. POPped mail can be left alone (keep), archived (archive)\
- deleted (delete) or marked read (markread). If the for and action arguments are not specified, all mail will be popped and kept in the Inbox.<br>
+turn POP3 on or off for given users, "for allmail" will expose all Inbox mail to the POP client while "for newmail" will expose only mail received after POP was enabled. POPped mail can be left alone (keep), archived (archive), deleted (delete) or marked read (markread). If the for and action arguments are not specified, all mail will be popped and kept in the Inbox.
 
 ### Example
-This example will turn POP on for any users in the group students. All mail in the Inbox will be exposed to the POP client and POPped emails will be kept in the Inbox.<br>
+This example will turn POP on for any users in the group students. All mail in the Inbox will be exposed to the POP client and POPped emails will be kept in the Inbox.
 ```
-gam group students pop on<br>
+gam group students pop on
 ```
 
-This example will turn POP on for Bob but only for new mail he receives. Mail will be archived after it is popped:<br>
+This example will turn POP on for Bob but only for new mail he receives. Mail will be archived after it is popped:
 ```
-gam user bob@example.com pop on for newmail action archive<br>
+gam user bob@example.com pop on for newmail action archive
 ```
 
 
 ## Retrieving POP Settings
 ### Syntax
 ```
-gam user <username>|group <groupname>|ou <ouname>|all users show pop<br>
+gam user <username>|group <groupname>|ou <ouname>|all users show pop
 ```
-show the given users' POP settings.<br>
+show the given users' POP settings.
 
 ### Example
-This example shows the pop settings for the group students<br>
+This example shows the pop settings for the group students
 ```
-gam group students show pop<br>
+gam group students show pop
 ```
 
+# Send As
+## Add a Send As Address (Custom From)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users [add] sendas <EmailAddress> <Name> [signature <String>|(file <FileName>) (replace <Tag> <String>)*] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
+```
+Add `<EmailAddress>` as one of the given users' send as addresses (also called Custom From). `<Name>` is the nice name users see with the email (Use quotes if `<name>` includes spaces). Each send as address can have its own signature. See (#setting-a-signature). Optionally, `default` specifies that this should be the address used for outgoing mail by default (user can choose which address mail is sent from when they compose). Also optional, `replyto <EmailAddress>` specifies a Reply To address to be used when mail is sent out via this sendas. See <a href='https://support.google.com/a/answer/1710338?ctx=gmail&hl=en&authuser=0&visit_id=1-636106946018751865-4063694491&rd=1'>here</a> for a description of the `treatasalias <Boolean>` argument.
+
+****Warning:**** Google has recently taken steps to limit what email addresses forwards can be set to via the API (and thus via GAM).
+See <a href='http://googleappsupdates.blogspot.com/2010/05/gmail-now-requires-verification-of.html'>this blog post</a> for details about what domains you can set forwards to.
+Generally you are limited to forwarding to your primary domain, alias and secondary domains and subdomains of those.
+
+### Example
+This example adds mtodd as one of alincoln's send as addresses.
+```
+gam user alincoln add sendas mtodd "First Lady" replyto mtodd signature "Mary"
+```
+
+## Update a Send As Address
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users update sendas <EmailAddress> [name <Name>] [signature <String>|(file <FileName> ) (replace <Tag> <String>)*] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
+```
+Update the characteristics of  `<EmailAddress>` as one of the given users' send as addresses. See above for a description of the arguments.
+
+### Example
+This example updates mtodd as one of alincoln's send as addresses.
+```
+gam user alincoln add sendas mtodd name "Abe's Wife"
+```
+
+## Delete a Send As Address
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users delete sendas <EmailAddress>
+```
+Delete `<EmailAddress>` as one of the given users' send as addresses.
+
+### Example
+This example deletes alincoln's send as address mtodd.
+```
+gam user alincoln delete sendas mtodd
+```
+
+## Retrieve a Send As Address
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users info sendas <EmailAddress> [format]
+```
+Shows the status of `<EmailAddress>` as one of the given users' send as addresses.
+
+### Example
+This example shows the status of alincoln's send as address mtodd.
+```
+gam user alincoln info sendas mtodd
+```
+
+## Print Send As Addresses
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users print sendas [todrive]
+```
+Display or upload to Google Drive a CSV report of users' send as addresses. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file.
+
+### Example
+This example outputs all users send as addressess in a CSV format.
+```
+gam all users print sendas
+```
+
+## Show Send As Addresses
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show sendas [format]
+```
+Shows the given users' send as addresses.
+
+### Example
+This example shows alincoln's send as addresses.
+```
+gam user alincoln show sendas
+```
 # Forwarding
 ## Add a Forwarding Address
 ### Syntax
@@ -503,6 +552,7 @@ This example shows alincoln's forwarding addresses.
 ```
 gam user alincoln show forwardingaddresses
 ```
+
 ## Setting a Forward
 ### Syntax
 ```
