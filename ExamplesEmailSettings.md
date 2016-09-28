@@ -20,13 +20,14 @@
   - [Delete a Filter](#delete-a-filter)
   - [Print Filter Details](#print-filter-details)
   - [Show Filter Details](#show-filter-details)
-- [Send As, IMAP, POP and Forwarding](#send-as-imap-pop-and-forwarding)
+- [Send As, IMAP, POP](#send-as-imap-pop)
   - [Setting Send As (Custom From)](#setting-send-as-custom-from)
   - [Retrieving Send As (Custom From)](#retrieving-send-as-custom-from)
   - [Setting IMAP Settings](#setting-imap-settings)
   - [Retrieving IMAP Settings](#retrieving-imap-settings)
   - [Setting POP Settings](#setting-pop-settings)
   - [Retrieving POP Settings](#retrieving-pop-settings)
+- [Forwarding](#forwarding)
   - [Setting a Forward](#setting-a-forward)
   - [Print Forward Settings](#print-forward-settings)
   - [Show Forward Settings](#show-forward-settings)
@@ -333,7 +334,7 @@ gam <username>|group <groupname>|ou <ouname>|all users show filters
 ```
 Display details of all of a users' filters.
 
-<h1>Send As, IMAP, POP and Forwarding</h1>
+<h1>Send As, IMAP, POP</h1>
 <h2>Setting Send As (Custom From)</h2>
 <h3>Syntax</h3>
 <pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users sendas &lt;email address&gt; &lt;name&gt; [default] [replyto &lt;email address&gt;]<br>
@@ -415,6 +416,7 @@ This example shows the pop settings for the group students<br>
 </code></pre>
 <hr />
 
+# Forwarding
 ## Setting a Forward
 ### Syntax
 ```
