@@ -6,6 +6,7 @@
   - [Deleting Google Drive Files for Users](#deleting-google-drive-files-for-users)
   - [Show Drive File Info for Users](#show-drive-file-info-for-users)
   - [Show Drive File Revisions for Users](#show-drive-file-revisions-for-users)
+  - [Empty Drive Trash for Users](#empty-drive-trash-for-users)
 - [Managing Google Drive Permissions for Users](#managing-google-drive-permissions-for-users)
   - [Showing the Permissions of a File/Folder for a user](#showing-the-permissions-of-a-filefolder-for-a-user)
   - [Adding permissions to a file/folder for a user](#adding-permissions-to-a-filefolder-for-a-user)
@@ -176,6 +177,19 @@ Show the revisions for a file.
 This example shows the file revisions for Drive ID adifd08
 ```
 gam user asmith@acme.com show filerevisions adifd08
+```
+
+## Empty Drive Trash for Users
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users empty drivetrash
+```
+Empty users' Drive trash. 
+
+### Examples
+This example shows emptying the drive trash for users in the technology group.
+```
+gam group technology@acme.com empty drivetrash
 ```
 
 ---
