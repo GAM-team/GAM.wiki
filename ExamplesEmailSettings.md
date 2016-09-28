@@ -339,87 +339,103 @@ gam <username>|group <groupname>|ou <ouname>|all users show filters
 ```
 Display details of all of a users' filters.
 
-<h1>Send As, IMAP, POP</h1>
-<h2>Setting Send As (Custom From)</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users sendas &lt;email address&gt; &lt;name&gt; [default] [replyto &lt;email address&gt;]<br>
-</code></pre>
-allow the given users to send mail as another email address (also called Custom From). name is the nice name users see with the email (Use quotes if name includes spaces). Optionally, default specifies that this should be the address used for outgoing mail by default (user can choose which address mail is sent from when they compose). Also optional, replyto specifies a Reply To address to be used when mail is sent out via this sendas.<br>
-<br>
-<b>Note:</b> the email address must be under the direct control of your Google Apps account, the domain must be your Google Apps primary domain, a secondary domain or a domain alias.<br>
-<br>
-<h3>Example</h3>
+# Send As, IMAP, POP
+## Setting Send As (Custom From)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users sendas <email address> <name> [default] [replyto <email address>]<br>
+```
+allow the given users to send mail as another email address (also called Custom From). name is the nice name users see with the email (Use quotes if name includes spaces). Optionally, default specifies that this should be the \
+address used for outgoing mail by default (user can choose which address mail is sent from when they compose). Also optional, replyto specifies a Reply To address to be used when mail is sent out via this sendas.<br>
+
+***Note:*** the email address must be under the direct control of your Google Apps account, the domain must be your Google Apps primary domain, a secondary domain or a domain alias.<br>
+
+### Example
 This example will allow the user fjones to send mail as fredjones@yourcompany.com by default (it is assumed to fredjones@yourcompany.com is already setup as a user, group or nickname in your domain)<br>
-<pre><code>gam user fjones sendas fredjones@yourcompany.com "Fred Jones" default<br>
-</code></pre>
-<hr />
+```
+gam user fjones sendas fredjones@yourcompany.com "Fred Jones" default<br>
+```
 
-<h2>Retrieving Send As (Custom From)</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users show sendas<br>
-</code></pre>
+
+## Retrieving Send As (Custom From)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show sendas<br>
+```
 show the given users Send As / Custom From addresses.<br>
-<br>
-<h3>Example</h3>
+
+### Example
 This example shows the send as settings for gwashington<br>
-<pre><code>gam user gwashington show sendas<br>
-</code></pre>
+```
+gam user gwashington show sendas<br>
+```
 
-<h2>Setting IMAP Settings</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users imap on|off [noautoexpunge] [expungebehavior archive|deleteforever|trash] [maxfoldersize 0|1000|2000|5000|10000]<br>
-</code></pre>
+
+## Setting IMAP Settings
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users imap on|off [noautoexpunge] [expungebehavior archive|deleteforever|trash] [maxfoldersize 0|1000|2000|5000|10000]<br>
+```
 turn IMAP on or off for given users. There are three options:<br>
-`noautoexpunge`: If this value is not specified, Gmail will immediately expunge a message when it is marked as deleted in IMAP. When specified, Gmail will wait for an update from the client before expunging messages marked as deleted.<br>
-`expungebehavior`: The action that will be executed on a message when it is marked as deleted and expunged from the last visible IMAP folder. The acceptable values are: "archive": Archive messages marked as deleted; "deleteforever": Immediately and permanently delete messages marked as deleted. The expunged messages cannot be recovered; "trash": Move messages marked as deleted to the trash.<br>
+`noautoexpunge`: If this value is not specified, Gmail will immediately expunge a message when it is marked as deleted in IMAP. When specified, Gmail will wait for an update from the client before expunging messages marked as \
+deleted.<br>
+`expungebehavior`: The action that will be executed on a message when it is marked as deleted and expunged from the last visible IMAP folder. The acceptable values are: "archive": Archive messages marked as deleted; "deletefor\
+ever": Immediately and permanently delete messages marked as deleted. The expunged messages cannot be recovered; "trash": Move messages marked as deleted to the trash.<br>
 `maxfoldersize`: An optional limit on the number of messages that an IMAP folder may contain. Legal values are 0, 1000, 2000, 5000 or 10000. A value of zero is interpreted to mean that there is no limit.
+
 <br>
-<br>
-<h3>Example</h3>
+### Example
 This example will turn IMAP on for all current users in the domain.<br>
-<pre><code>gam all users imap on<br>
-</code></pre>
-<hr />
+```
+gam all users imap on<br>
+```
 
-<h2>Retrieving IMAP Settings</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users show imap<br>
-</code></pre>
+## Retrieving IMAP Settings
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show imap<br>
+```
 shows the given users' current IMAP settings.<br>
-<br>
-<h3>Example</h3>
-This example shows all user's IMAP status.<br>
-<pre><code>gam all users show imap<br>
-</code></pre>
-<hr />
 
-<h2>Setting POP Settings</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users pop on|off [for allmail|newmail] [action keep|archive|delete|markread]<br>
-</code></pre>
-turn POP3 on or off for given users, "for allmail" will expose all Inbox mail to the POP client while "for newmail" will expose only mail received after POP was enabled. POPped mail can be left alone (keep), archived (archive) deleted (delete) or marked read (markread). If the for and action arguments are not specified, all mail will be popped and kept in the Inbox.<br>
-<br>
-<h3>Example</h3>
+### Example
+This example shows all user's IMAP status.<br>
+```
+gam all users show imap<br>
+```
+
+
+## Setting POP Settings
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users pop on|off [for allmail|newmail] [action keep|archive|delete|markread]<br>
+```
+turn POP3 on or off for given users, "for allmail" will expose all Inbox mail to the POP client while "for newmail" will expose only mail received after POP was enabled. POPped mail can be left alone (keep), archived (archive)\
+ deleted (delete) or marked read (markread). If the for and action arguments are not specified, all mail will be popped and kept in the Inbox.<br>
+
+### Example
 This example will turn POP on for any users in the group students. All mail in the Inbox will be exposed to the POP client and POPped emails will be kept in the Inbox.<br>
-<pre><code>gam group students pop on<br>
-</code></pre>
+```
+gam group students pop on<br>
+```
 
 This example will turn POP on for Bob but only for new mail he receives. Mail will be archived after it is popped:<br>
-<pre><code>gam user bob@example.com pop on for newmail action archive<br>
-</code></pre>
-<hr />
+```
+gam user bob@example.com pop on for newmail action archive<br>
+```
 
-<h2>Retrieving POP Settings</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users show pop<br>
-</code></pre>
+
+## Retrieving POP Settings
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show pop<br>
+```
 show the given users' POP settings.<br>
-<br>
-<h3>Example</h3>
+
+### Example
 This example shows the pop settings for the group students<br>
-<pre><code>gam group students show pop<br>
-</code></pre>
-<hr />
+```
+gam group students show pop<br>
+```
 
 # Forwarding
 ## Add a Forwarding Address
