@@ -408,7 +408,7 @@ gam group students show pop
 ## Add a Send As Address (Custom From)
 ### Syntax
 ```
-gam user <username>|group <groupname>|ou <ouname>|all users [add] sendas <EmailAddress> <Name> [signature <String>|(file <FileName>) (replace <Tag> <String>)*] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
+gam user <username>|group <groupname>|ou <ouname>|all users sendas <EmailAddress> <Name> [signature <String>|(file <FileName>) (replace <Tag> <String>)*] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
 ```
 Add `<EmailAddress>` as one of the given users' send as addresses (also called Custom From). `<Name>` is the nice name users see with the email (Use quotes if `<name>` includes spaces). Each send as address can have its own signature. See <a href='https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#setting-a-signature'>Setting a Signature</a>. Optionally, `default` specifies that this should be the address used for outgoing mail by default (user can choose which address mail is sent from when they compose). Also optional, `replyto <EmailAddress>` specifies a Reply To address to be used when mail is sent out via this sendas. See <a href='https://support.google.com/a/answer/1710338?ctx=gmail&hl=en&authuser=0&visit_id=1-636106946018751865-4063694491&rd=1'>here</a> for a description of the `treatasalias <Boolean>` argument.
 
@@ -419,7 +419,7 @@ Generally you are limited to forwarding to your primary domain, alias and second
 ### Example
 This example adds mtodd as one of alincoln's send as addresses.
 ```
-gam user alincoln add sendas mtodd "First Lady" replyto mtodd signature "Mary"
+gam user alincoln sendas mtodd "First Lady" replyto mtodd signature "Mary"
 ```
 
 ## Update a Send As Address
