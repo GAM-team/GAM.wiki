@@ -12,7 +12,11 @@
   - [Domain Report](#domain-report)
   - [Drive Report](#drive-report)
   - [Admin Actions Report](#admin-actions-report)
+  - [Calendar Actions Report](#calendar-actions-report)
+  - [Group Actions Report](#group-actions-report)
   - [Login Audit Report](#login-audit-report)
+  - [Mobile Audit Report](#mobile-audit-report)
+  - [OAuth Token Activities Report](#oauth-token-activities-report)
 
 # Printing All Users
 
@@ -247,20 +251,77 @@ This example shows the admin activities of joe@schmo.com for 6/9/13 through 6/12
 gam report admin todrive user joe@schmo.com start 06-09-2013T00:00:00.000Z end 06-12-2013T11:59:59.999Z
 ```
 
+## Calendar Actions Report
+### Syntax
+```
+gam report calendar [todrive] [user <user email>] [ip <ip address>] [start <start time>] [end <end time>] [event <event name>]
+```
+Display or upload to Google Drive a CSV report of calendar activities for the Google Apps domain. The optional todrive parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. The optional user parameter narrows the results down to admin activities performed by the given user. The optional ip address parameter narrows results down to activities performed from the given IPv4 or IPv6 address. The optional start and end parameters narrow the results down to actions performed during the given period. The optional event parameter narrows the results down to the given admin event type.
+
+This example shows the calendar activities of joe@schmo.com for 6/9/13 through 6/12/13 (GMT).
+```
+gam report calendar user joe@schmo.com start 06-09-2013T00:00:00.000Z end 06-12-2013T11:59:59.999Z
+```
+
+## Group Actions Report
+### Syntax
+```
+gam report groups [todrive] [user <user email>] [ip <ip address>] [start <start time>] [end <end time>] [event <event name>]
+```
+Display or upload to Google Drive a CSV report of group actions for the Google Apps domain. The optional todrive parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. The optional user parameter narrows the results down to group actions performed by the given user. The optional ip address parameter narrows results down to activities performed from the given IPv4 or IPv6 address. The optional start and end parameters narrow the results down to actions performed during the given period. The optional event parameter narrows the results down to the given admin event type.
+
+### Example
+This example uploads all recent group changes to Google Drive.
+```
+gam report groups todrive
+```
+
+This example shows the group actions of joe@schmo.com for 6/9/13 through 6/12/13 (GMT).
+```
+gam report groups user joe@schmo.com start 06-09-2013T00:00:00.000Z end 06-12-2013T11:59:59.999Z
+```
+
 ## Login Audit Report
 ### Syntax
 ```
-gam report logins [todrive] [user <user email>] [ip <ip address>] [start YYYY-MM-DDThh:mm:ss.000Z] [end YYYY-MM-DDThh:mm:ss.000Z] [event <event name>]
+gam report login [todrive] [user <user email>] [ip <ip address>] [start YYYY-MM-DDThh:mm:ss.000Z] [end YYYY-MM-DDThh:mm:ss.000Z] [event <event name>]
 ```
 Display or upload to Google Drive a CSV report of user login activities for the Google Apps domain. The optional todrive parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. The optional user parameter narrows the results down to login activities performed by the given user. The optional ip address parameter narrows results down to activities performed from the given IPv4 or IPv6 address. The optional start and end parameters narrow the results down to actions performed during the given period. The optional event parameter narrows the results down to the given admin event type.
 
 ### Example
 This example uploads all recent admin changes to Google Drive.
 ```
-gam report admin todrive
+gam report login todrive
 ```
 
 This example shows the login activities of joe@schmo.com.
 ```
-gam report logins todrive user joe@schmo.com
+gam report login todrive user joe@schmo.com
+```
+
+## Mobile Audit Report
+### Syntax
+```
+gam report mobile [todrive] [user <user email>] [ip <ip address>] [start YYYY-MM-DDThh:mm:ss.000Z] [end YYYY-MM-DDThh:mm:ss.000Z] [event <event name>]
+```
+Display or upload to Google Drive a CSV report of mobile device activities for the Google Apps domain. The optional todrive parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. The optional user parameter narrows the results down to mobile device activities associated with the given user. The optional ip address parameter narrows results down to activities performed from the given IPv4 or IPv6 address. The optional start and end parameters narrow the results down to actions performed during the given period. The optional event parameter narrows the results down to the given admin event type.
+
+### Example
+This example uploads all recent mobile device activities to Google Drive.
+```
+gam report mobile todrive
+```
+## OAuth Token Activities Report
+### Syntax
+```
+gam report token [todrive] [user <user email>] [ip <ip address>] [start YYYY-MM-DDThh:mm:ss.000Z] [end YYYY-MM-DDThh:mm:ss.000Z] [event <event name>]
+```
+Display or upload to Google Drive a CSV report of OAuth token activities for the Google Apps domain. The optional todrive parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. The optional user parameter narrows the results down to OAuth Token activities associated with the given user. The optional ip address parameter narrows results down to activities performed from the given IPv4 or IPv6 address. The optional start and end parameters narrow the results down to actions performed during the given period. The optional event parameter narrows the results down to the given admin event type.
+
+[Details.](https://developers.google.com/admin-sdk/reports/v1/reference/activity-ref-appendix-a/token-event-names)
+
+### Example
+This example uploads all recent OAuth Token activities to Google Drive.
+```
+gam report token todrive
 ```
