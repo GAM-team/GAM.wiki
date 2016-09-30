@@ -43,8 +43,9 @@
   - [Show Forward Settings](#show-forward-settings)
 - [Delegates](#delegates)
   - [Creating a delegate](#creating-a-delegate)
-  - [Retrieving delegates](#retrieving-delegates)
   - [Deleting a delegate](#deleting-a-delegate)
+  - [Print delegates](#print-delegates)
+  - [Show delegates](#show-delegates)
 - [Hiding/Unhiding users from the domain contacts](#hidingunhiding-users-from-the-domain-contacts)
   - [Changing a users profile to hidden/unhidden](#changing-a-users-profile-to-hiddenunhidden)
   - [Showing users profile hidden/unhidden status](#showing-users-profile-hiddenunhidden-status)
@@ -594,52 +595,75 @@ gam user alincoln show forward
 ```
 
 
-<h1>Delegates</h1>
-A delegate is someone who has been given access to someone else's email and contacts. The delegator is the one whose email and contacts are accessible by the delegate. Delegate and the delegators must be in the same domain, granting delegate access across multiple domains is currently not possible.<br>
-<br>
-<h2>Creating a delegate</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users delegate to &lt;delegate email&gt;<br>
-</code></pre>
-gives email and contact access for the given users (the delegators) to the specified delegate account. Unlike when users request delegate access via Gmail settings, no email will be sent to the delegators for approval, the approval occurs immediately. The delegate and the delegator must be in the same domain, granting delegate access across multiple domains is currently not possible.<br>
-<br>
-Both the Gmail delegator and the delegate:<br>
-<br>
-<ul><li>Must be active. A 500 error is returned if either user is suspended and disabled.<br>
-</li><li>Must not require a change of password on the next sign in. A 500 error is returned if either user has this flag enabled in the control panel, or, using the Provisioning API, the changePasswordAtNextLogin attribute is true.</li></ul>
+# Delegates
+A delegate is someone who has been given access to someone else's email and contacts. The delegator is the one whose email and contacts are accessible by the delegate.
+Delegate and the delegators must be in the same domain, granting delegate access across multiple domains is currently not possible.
 
-you can confirm these settings using the <a href='ExamplesProvisioning#Get_User_Info'>gam info user</a> command. Both "Account suspended" and "Must change password" should show false for both the delegate and the delegator.<br>
-<br>
-<h3>Example</h3>
-This example gives jbezos access to the contacts and email of the sales account.<br>
-<pre><code>gam user sales delegate to jbezos@amazon.com<br>
-</code></pre>
-<hr />
+## Creating a delegate
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users delegate to <delegate email>
+```
+Gives email and contact access for the given users (the delegators) to the specified delegate account. Unlike when users request delegate access via Gmail settings, no email will be sent to the delegators for approval, the approval occurs immediately.
+The delegate and the delegator must be in the same domain, granting delegate access across multiple domains is currently not possible.
 
-<h2>Retrieving delegates</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users show delegates [csv]<br>
-</code></pre>
-shows the delegates that have access to the given user accounts. Optional argument csv prints out CSV style output instead of human readable.<br>
-<br>
-<h3>Example</h3>
-This example shows delegates across the entire domain.<br>
-<pre><code>gam all users show delegates<br>
-</code></pre>
-<hr />
+Both the Gmail delegator and the delegate:
 
-<h2>Deleting a delegate</h2>
-<h3>Syntax</h3>
-<pre><code>gam user &lt;username&gt;|group &lt;groupname&gt;|ou &lt;ouname&gt;|all users delete delegate &lt;delegate email&gt;<br>
-</code></pre>
-deletes the delegate for the given users.<br>
+* Must be active. A 500 error is returned if either user is suspended and disabled.<br>
+* Must not require a change of password on the next sign in. A 500 error is returned if either user has this flag enabled in the control panel, or, using the Provisioning API, the changePasswordAtNextLogin attribute is true.
+
+You can confirm these settings using the <a href='ExamplesProvisioning#Get_User_Info'>gam info user</a> command. Both "Account suspended" and "Must change password" should show false for both the delegate and the delegator.
+
+### Example
+This example gives jbezos access to the contacts and email of the sales account.
+```
+gam user sales delegate to jbezos@amazon.com
+```
+
+
+## Deleting a delegate
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users delete delegate <delegate email>
+```
+Deletes the delegate for the given users.
+
+### Example
+This example takes away deSecretary's access to deBoss's email and contacts.
 <br>
-<h3>Example</h3>
-this example takes away deSecretary's access to deBoss's email and contacts.<br>
-<br>
-<pre><code>gam user deBoss delete delegate deSecretary<br>
-</code></pre>
-<hr />
+```
+gam user deBoss delete delegate deSecretary
+```
+
+## Print delegates
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users print delegates [todrive]
+```
+Display or upload to Google Drive a CSV report of users' delegates. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file.
+
+Prints the delegates that have access to the given user accounts.
+
+### Example
+This example prints delegates across the entire domain.
+```
+gam all users print delegates<br>
+```
+
+
+## Show delegates
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show delegates [csv]
+```
+Shows the delegates that have access to the given user accounts. Optional argument csv prints out CSV style output instead of human readable.
+
+### Example
+This example shows delegates for users in the technology group.
+```
+gam group technology show delegates
+```
+
 
 <h1>Hiding/Unhiding users from the domain contacts</h1>
 Individual user profiles can be hidden/unhidden from the domain contacts list (sometimes called the Global Address List or GAL).<br>
