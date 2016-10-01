@@ -17,6 +17,7 @@
   - [Remove Members, Managers, Owners from a Group by Role](#remove-members-managers-owners-from-a-group-by-role)
   - [Get Group Info](#get-group-info)
   - [Delete a Group](#delete-a-group)
+  - [Print Group Members](#print-group-members)
 - [Email Aliases](#email-aliases)
   - [Creating an Alias for a User or Group](#creating-an-alias-for-a-user-or-group)
   - [Updating an Alias](#updating-an-alias)
@@ -548,6 +549,24 @@ Delete a given group.
 This example will delete the group
 ```
 gam delete group beatles
+```
+---
+
+## Print Group Members
+### Syntax
+```
+gam print group-members [todrive] ([domain <DomainName>] [member <EmailAddress>])|[group <EmailAddress>] [membernames]
+```
+Print the members of selected groups. By default, the membership of all groups in the default domain are printed; you may select an alternative domain with the `domain` argument. The `member` argument selects only those groups than contain <EmailAddress> as a member.  The `group` argument selects a specific group.
+
+### Example
+This example will print the membership of all groups that have jimsmith@domain.com as a member.
+```
+gam print group-members member jimsmith@domain.com
+```
+This example will print the membership of the technology@domain.com group showing member name information.
+```
+gam print group-members group technology@domain.com membernames
 ```
 ---
 
