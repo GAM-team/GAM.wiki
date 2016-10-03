@@ -555,9 +555,12 @@ gam delete group beatles
 ## Print Group Members
 ### Syntax
 ```
-gam print group-members [todrive] ([domain <DomainName>] [member <EmailAddress>])|[group <EmailAddress>] [membernames]
+gam print group-members [todrive] ([domain <DomainName>] [member <EmailAddress>])|[group <EmailAddress>] [membernames] [fields <MembersFieldNameList>]
+
+<MembersFieldName> ::= email|id|role|status|type
+<MembersFieldNameList> ::= '<MembersFieldName>(,<MembersFieldName>)*'
 ```
-Print the members of selected groups. By default, the membership of all groups in the primary domain are printed; you may select an alternative domain with the `domain` argument. The `member` argument selects only those groups than contain `<EmailAddress>` as a member.  The `group` argument selects a specific group. The `membernames` argument causes the full name of the member to be included in the output. The optional `todrive` argument will upload the CSV data to a Google Docs Spreadsheet file in the Administrators Google Drive rather than displaying it locally.
+Print the members of selected groups. By default, the membership of all groups in the primary domain are printed; you may select an alternative domain with the `domain` argument. The `member` argument selects only those groups than contain `<EmailAddress>` as a member.  The `group` argument selects a specific group. The `membernames` argument causes the full name of the member to be included in the output. The `fields` argument lets you specify the list of fields that you want in the output. The optional `todrive` argument will upload the CSV data to a Google Docs Spreadsheet file in the Administrators Google Drive rather than displaying it locally.
 
 ### Example
 This example will print the membership of all groups that have jimsmith@domain.com as a member.
