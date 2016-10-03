@@ -603,6 +603,7 @@ Delegate and the delegators must be in the same domain, granting delegate access
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users delegate to <delegate email>
+gam user <username>|group <groupname>|ou <ouname>|all users add delegate <delegate email>
 ```
 Gives email and contact access for the given users (the delegators) to the specified delegate account. Unlike when users request delegate access via Gmail settings, no email will be sent to the delegators for approval, the approval occurs immediately.
 The delegate and the delegator must be in the same domain, granting delegate access across multiple domains is currently not possible.
