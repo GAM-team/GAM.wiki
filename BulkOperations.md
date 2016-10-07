@@ -43,7 +43,7 @@ gam update user rsmith@acme.com password LukeSkywalker
 
 Note also that you can use [shell pipes](https://en.wikipedia.org/wiki/Pipeline_(Unix)) and a special CSV file called - to dynamically create CSVs from one GAM command and take action on the results in another GAM command. Let's say for instance that you wanted to turn IMAP off for all accounts in and under the /Students OU. Try:
 ```
-gam print users query 'orgUnitPath="/Students"' | gam csv - gam update user ~primaryEmail imap off
+gam print users query "orgUnitPath='/Students'" | gam csv - gam update user ~primaryEmail imap off
 ```
 
 or if you wanted to force every single user in the domain to change their password:
