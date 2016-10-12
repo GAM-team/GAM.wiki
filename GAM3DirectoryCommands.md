@@ -873,9 +873,9 @@ This example disables a Chrome OS device
 gam update cros 52ffe5f4-0152-4dd8-a399-a4595d04db91 action disable
 ```
 
-This example deprovisions all Samsung Chromebook Series 5 (ALEX) devices. The deprovision reason will be device retirement. 
+This example deprovisions all devices in location Chrome Lab 5. The deprovision reason will be device retirement. 
 ```
-gam print cros query "model:Samsung Chromebook Series 5" | gam csv - gam update cros ~deviceId action deprovision_retiring_device acknowledge_device_touch_requirement
+gam print cros query "location:Chrome lab 5" | gam csv - gam update cros ~deviceId action deprovision_retiring_device acknowledge_device_touch_requirement
 ```
 ----
 
