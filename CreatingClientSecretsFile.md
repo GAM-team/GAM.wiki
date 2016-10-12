@@ -121,6 +121,7 @@ This step requires a domain super-admin account or an account with delegated Sec
 ### Run GAM to authorize the configuration
 
   1. open a command line window and navigate to the file gam.exe or gam.py
+  1. If you are running on a headless system (e.g. ssh'd to a server) then create a file called nobrowser.txt (e.g. `touch nobrowser.txt` )
   1. run the command `gam oauth create`
   1. the configuration options will be displayed.  Most API scopes will be selected by default. 
     1. There is a limit to the number of API scopes that a project can have active.  If you need the services provided by one of the unselected APIs you must disable one of the other APIs (type its number and press `Enter`) and then selecting the required API (type its number and press `Enter`).
