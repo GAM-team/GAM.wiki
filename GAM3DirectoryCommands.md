@@ -38,7 +38,7 @@
   - [Delete a Mobile Device](#delete-a-mobile-device)
 - [Chrome OS Devices](#chrome-os-devices)
   - [Updating Chrome OS Devices](#updating-chrome-os-devices)
-  - [Disable, Deprovision and Re-enable Chrome OS Devices](#disable-deprovision-and-reenable-chrome-os-devices)
+  - [Disable, Deprovision and Re-enable Chrome OS Devices](#disable-deprovision-and-re-enable-chrome-os-devices)
   - [Getting Info About a Chrome OS Device](#getting-info-about-a-chrome-os-device)
 - [Resource Calendars](#resource-calendars)
   - [Creating a Resource Calendar](#creating-a-resource-calendar)
