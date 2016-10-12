@@ -38,6 +38,7 @@
   - [Delete a Mobile Device](#delete-a-mobile-device)
 - [Chrome OS Devices](#chrome-os-devices)
   - [Updating Chrome OS Devices](#updating-chrome-os-devices)
+  - [Disable, Deprovision and Re-enable Chrome OS Devices](#disable-deprovision-and-reenable-chrome-os-devices)
   - [Getting Info About a Chrome OS Device](#getting-info-about-a-chrome-os-device)
 - [Resource Calendars](#resource-calendars)
   - [Creating a Resource Calendar](#creating-a-resource-calendar)
@@ -855,7 +856,28 @@ This example moves the Chrome device into a OU configured for Kiosk / Public Ses
 ```
 gam update cros 647cf127-ab85-4c2b-b07e-63ad1b705c19 ou "Kiosk Chromebooks"
 ```
----
+----
+
+## Disable, Deprovision and Re-enable Chrome OS Devices
+### Syntax
+```
+gam update cros <device id> action disable|reenable|deprovision_same_model_replace|deprovision_different_model_replace|deprovision_retiring_device [acknowledge_device_touch_requirement]
+```
+Perform the given action on an enrolled Chrome OS device. Action disable will lock the Chrome OS device and prevent user login and usage until re-enabled which is the preferred action for lost/stolen devices. Action reenable will re-enable a disabled device. Actions deprovision_same_model_replace, deprovision_different_model_replace, deprovision_retiring_device will deprovision the device with the given reason. ***Be aware that deprovisioning devices will impact your Chrome device license count. See Google's help article for explanation.***. Deprovisioning a device will remove enterprise management from the device and will require physical wipe and re-enrollment of the device if future management is desired. Deprovision actions require that the argument acknowledge_device_touch_requirement be specified in order to continue.
+
+***Please be careful when deprovisioning devices, re-enrollment of Chrome OS devices can become a major physical task when dealing with hundreds/thousands of devices.***
+
+### Example
+This example disables a Chrome OS device
+```
+gam update cros 52ffe5f4-0152-4dd8-a399-a4595d04db91 action disable
+```
+
+This example deprovisions all Samsung Chromebook Series 5 (ALEX) devices. The deprovision reason will be device retirement. 
+```
+gam print cros query "model:Samsung Chromebook Series 5" | gam csv - gam update cros ~deviceId action deprovision_retiring_device acknowledge_device_touch_requirement
+```
+----
 
 ## Getting Info About a Chrome OS Device
 ### Syntax
