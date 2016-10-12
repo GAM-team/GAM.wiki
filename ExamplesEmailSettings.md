@@ -315,7 +315,7 @@ gam user john filter from dianne@gmail.com label Dianne archive
 ## Retrieve a Filter
 ### Syntax
 ```
-gam <username>|group <groupname>|ou <ouname>|all users info filters <FilterIDList>
+gam user <username>|group <groupname>|ou <ouname>|all users info filters <FilterIDList>
 ```
 
 Display details of a list of specific filters.
@@ -323,7 +323,7 @@ Display details of a list of specific filters.
 ## Delete a Filter
 ### Syntax
 ```
-gam <username>|group <groupname>|ou <ouname>|all users delete filters <FilterIDList>
+gam user <username>|group <groupname>|ou <ouname>|all users delete filters <FilterIDList>
 ```
 
 Delete a list of filters of a user.
@@ -331,14 +331,14 @@ Delete a list of filters of a user.
 ## Print Filter Details
 ### Syntax
 ```
-gam <username>|group <groupname>|ou <ouname>|all users print filters [todrive]
+gam user <username>|group <groupname>|ou <ouname>|all users print filters [todrive]
 ```
 Display or upload to Google Drive a CSV report of all of a users' filters. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file.
 
 ## Show Filter Details
 ### Syntax
 ```
-gam <username>|group <groupname>|ou <ouname>|all users show filters
+gam user <username>|group <groupname>|ou <ouname>|all users show filters
 ```
 Display details of all of a users' filters.
 
