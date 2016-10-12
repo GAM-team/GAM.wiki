@@ -49,7 +49,7 @@ This step requires a domain super-admin account or an account with delegated Sec
 
   1. Create client_secrets.json
     1. Make sure you're at the [API Manager](https://console.developers.google.com/apis/dashboard)
-    1.in the left side menu, click on `Credentials`
+    1. in the left side menu, click on `Credentials`
     1. in the top menu, click on `OAuth consent screen`
 ![gam-50](https://cloud.githubusercontent.com/assets/1683475/11798257/d2af222a-a28e-11e5-90dd-67e3dbbe3123.png)
     1. enter a _Product name_.  It can be the same project name that you used previously  
