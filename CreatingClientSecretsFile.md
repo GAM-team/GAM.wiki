@@ -4,7 +4,7 @@ To use GAM, you need to create your own client\_secrets.json and oauth2service.j
 
 ## Steps
 
-### Enable API access for Google Apps and Login.
+### Enable API access for G Suite and Login.
 
 This step requires a domain super-admin account or an account with delegated Security rights
   1. In the domain's Admin Console, go to the `Security` section, then click on `API reference`<br>
@@ -12,7 +12,7 @@ This step requires a domain super-admin account or an account with delegated Sec
   1. If API access is not already enabled:
     1. click to check the box for `Enable API access`
     1. click the `Save` button
-  1. Login to a Google account. The account does not need to be in your Google Apps domain or have any special rights.
+  1. Login to a Google account. The account does not need to be in your G Suite domain or have any special rights.
 
 ### Create a Google API Project. 
 
@@ -83,7 +83,7 @@ This step requires a domain super-admin account or an account with delegated Sec
 ![gam-83](https://cloud.githubusercontent.com/assets/1683475/14229293/1c131454-f8f6-11e5-917f-2fa47ad47ffd.png)
     1. on the next screen, find the line with the name of the service account you just created.  At the far right of that line, click on the 3-dots button and select `Edit`.
 ![gam-84](https://cloud.githubusercontent.com/assets/1683475/14229294/1c1ebc3c-f8f6-11e5-9aab-8d9e6a9095c2.png)
-    1. in the pop-up dialog, check the box to `Enable Google Apps Domain-wide Delegation` and then click `Save`.<br />
+    1. in the pop-up dialog, check the box to `Enable G Suite Domain-wide Delegation` and then click `Save`.<br />
 ![gam-85](https://cloud.githubusercontent.com/assets/1683475/14229295/1c2b2396-f8f6-11e5-83d1-bd66b5ef703c.png)
     1. in the top left corner of the screen, click on the card-stack menu button, then click on `API Manager`, then click on `Credentials`.<br />
 ![gam-89](https://cloud.githubusercontent.com/assets/1683475/14229296/1c36a98c-f8f6-11e5-8380-7db03a84c370.png)<br />
@@ -98,8 +98,8 @@ This step requires a domain super-admin account or an account with delegated Sec
   1. Authorize scopes for OAuth2
     1. select the `Client ID` for the OAuth client (type `Other`) and copy it (Control/Command-C).<br />
 ![gam-60](https://cloud.githubusercontent.com/assets/1683475/11798259/d2b077ce-a28e-11e5-992c-4d3e044ac610.png)
-    1. in another browser window or tab, login to Google Apps using a domain super-admin account
-      1. go to the [Google Apps Admin Console](http://admin.google.com)
+    1. in another browser window or tab, login to G Suite using a domain super-admin account
+      1. go to the [G Suite Admin Console](http://admin.google.com)
       1. click the `Security` icon  
 ![gam23](https://cloud.githubusercontent.com/assets/1683475/11096322/07bd8492-885f-11e5-9365-55a2dead8455.png)
     1. in the Admin Console, go to the Security section, click on `Show more`, then `Advanced settings`, then `Manage API client access`
@@ -133,7 +133,7 @@ This step requires a domain super-admin account or an account with delegated Sec
     1. scroll to the bottom of the list of permissions and click `Allow`<br />
 ![gam21](https://cloud.githubusercontent.com/assets/1683475/11096323/07be2bc2-885f-11e5-9822-35a6cd35b8e9.png)
     1. the web page will report that the authentication flow has completed.
-    1. in the command line window, the GAM command will complete, and you will see information about the Google Apps domain
+    1. in the command line window, the GAM command will complete, and you will see information about the G Suite domain
 
 # If You Use a Proxy
 
