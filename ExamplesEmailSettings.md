@@ -690,7 +690,7 @@ Display a formatted report of user Gmail profile data.
 ```
 
 ## Set User Language
-<span style="color:red">This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)</span>
+**This command is deprecated and will not work in GAM 3.8+**. [Details](https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#legacy-general-settings)
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users language <language code>
@@ -707,7 +707,7 @@ gam user jlennon language en-GB
 
 
 ## Set Messages Per Page
-<span style="color:red">This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)</span>
+**This command is deprecated and will not work in GAM 3.8+**. [Details](https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#legacy-general-settings)
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users pagesize 25|50|100
@@ -724,7 +724,7 @@ gam user jhendrix pagesize 50
 
 
 ## Enable/Disable Keyboard Shortcuts
-***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+**This command is deprecated and will not work in GAM 3.8+**. [Details](https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#legacy-general-settings)
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users shortcuts on|off
@@ -741,7 +741,7 @@ gam all users shortcuts on
 
 
 ## Enable/Disable Personal Indicator Arrows
-***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+**This command is deprecated and will not work in GAM 3.8+**. [Details](https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#legacy-general-settings)
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users arrows on|off
@@ -758,7 +758,7 @@ gam user jamesdean arrows off
 
 
 ## Enable/Disable Email Snippets
-***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+**This command is deprecated and will not work in GAM 3.8+**. [Details](https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#legacy-general-settings)
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users snippets on|off
@@ -775,7 +775,7 @@ gam group newbies snippets off
 
 
 ## UTF-8 (Unicode) for outgoing mail
-***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+**This command is deprecated and will not work in GAM 3.8+**. [Details](https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#legacy-general-settings)
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users utf on|off
@@ -792,7 +792,7 @@ gam group faculty utf on
 
 
 ## Enable/Disable Webclips
-***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+**This command is deprecated and will not work in GAM 3.8+**. [Details](https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#legacy-general-settings)
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users webclips on|off
