@@ -31,6 +31,7 @@
 - by Google's Vault and email routing functionality. GAM 3.8+ no longer supports
 - the email audit commands listed below. If you need to use these audit commands,
 - use GAM 3.72 or older. No support is provided for these commands going forward.
+```
 
 # Audit Monitors
 ## Create a Audit Monitor
