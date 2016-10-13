@@ -156,6 +156,7 @@ GAM is now ready for use.
 ````
 https://mail.google.com/,
 https://sites.google.com/feeds,
+https://www.google.com/m8/feeds,
 https://www.googleapis.com/auth/activity,
 https://www.googleapis.com/auth/admin.datatransfer,
 https://www.googleapis.com/auth/admin.directory.customer,
@@ -171,16 +172,15 @@ https://www.googleapis.com/auth/cloudprint,
 https://www.googleapis.com/auth/drive,
 https://www.googleapis.com/auth/plus.login,
 https://www.googleapis.com/auth/plus.me,
-https://www.googleapis.com/auth/siteverification,
-https://www.google.com/m8/feeds/contacts
+https://www.googleapis.com/auth/siteverification
+
 ````
 
 ### Service Account API scopes
-
 ````
 https://mail.google.com/,
 https://sites.google.com/feeds,
-https://www.google.com/m8/feeds/contacts,
+https://www.google.com/m8/feeds,
 https://www.googleapis.com/auth/activity,
 https://www.googleapis.com/auth/calendar,
 https://www.googleapis.com/auth/drive,
