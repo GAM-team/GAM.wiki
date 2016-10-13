@@ -682,7 +682,11 @@ Display a formatted report of user Gmail profile data.
 
 # Legacy General Settings
 ```diff
-Google has deprecated the old Email Settings API that allowed modification of these settings and will not be offering replacements. These commands have been removed as of GAM 3.8. If you wish to use these commands, keep a copy of GAM 3.72 or older around. No support is offered for them and they will cease to work when Google turns the Email Settings API off.</font>
+- Google has deprecated the old Email Settings API that allowed modification
+- of these settings and will not be offering replacements. These commands 
+- have been removed as of GAM 3.8. If you wish to use these commands, keep a
+- copy of GAM 3.72 or older around. No support is offered for them and they
+- will cease to work when Google turns the Email Settings API off.
 ```
 
 ## Set User Language
