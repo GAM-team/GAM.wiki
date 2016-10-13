@@ -26,12 +26,15 @@
   - [Decrypting Downloaded Files with GPG](#decrypting-downloaded-files-with-gpg)
 
 # About Google Apps Audits
-GAM now gives admins the ability to audit users accounts using the [newly announced Google Apps Audit API](http://googleappsupdates.blogspot.com/2010/05/new-api-released-google-apps-audit-api.html). With Auditing, you can monitor current emails and chats to and from a user, you can get an user activity log showing login, login failures and logouts for the past 30 days and you can export a user's mailbox for discovery purposes.
-
-You, the Google Apps Administrator, are responsible for using Audits legally and ethically according to your country, state and organization's rules. The [Google Apps API Terms](http://www.google.com/apps/intl/en/terms/api_terms.html) Section 10 specifies that **_The Audit API is not designed and should not be used for general backup, archival, or journaling purposes. Google reserves the right to prevent a customer from using the Audit API in ways that might adversely impact the performance or usability of the Audit API._** You the Administrator take all responsibility for using GAM to make Audit requests for your domain(s).
+```diff
+- Most of the Email Audit API's functionality has been replaced/improved upon
+- by Google's Vault and email routing functionality. GAM 3.8+ no longer supports
+- the email audit commands listed below. If you need to use these audit commands,
+- use GAM 3.72 or older. No support is provided for these commands going forward.
 
 # Audit Monitors
 ## Create a Audit Monitor
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
 ### Syntax
 ```
 gam audit monitor create <source user> <destination user> [begin <begin date>] [end <end date>]  [incoming_headers]
@@ -62,6 +65,8 @@ gam audit monitor create jsmith fthomas nochats nodrafts
 
 
 ## List Audit Monitors
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ```
 gam audit monitor list <source user>
 ```
@@ -86,6 +91,8 @@ jsmith has the following monitors:
 
 
 ## Delete an Audit Monitor
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ```
 gam audit monitor delete <source user> <destination user>
 ```
@@ -101,6 +108,8 @@ gam audit monitor delete jsmith fthomas
 
 # Managing the GPG Key
 ## Updating the GPG Key on Google's Servers
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ```
 gam audit uploadkey
 ```
@@ -115,6 +124,8 @@ gpg --export --armor | gam audit uploadkey
 
 
 # User Account Activity
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ## Request an Account's Activity
 ```
 gam audit activity request <user>
@@ -130,6 +141,8 @@ gam audit activity request jsmith
 
 
 ## Retrieving Current Status of Activity Request(s)
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ```
 gam audit activity status [user] [request_id]
 ```
@@ -144,6 +157,8 @@ gam audit activity status
 
 
 ## Downloading the Results of a Completed Activity Request
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ```
 gam audit activity download <user> <request_id>
 ```
@@ -158,6 +173,8 @@ gam audit activity download jsmith 234342
 
 
 ## Deleting a Completed Activity Request
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ```
 gam audit activity delete <user> <request_id>
 ```
@@ -172,6 +189,8 @@ gam audit activity delete jsmith 234342
 
 
 # User Mailbox Exports
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ## Request an Export of a User's Mailbox
 ```
 gam audit export request <user> [begin <Begin Date>] [end <End Date>] [search <Search Query>] [headersonly] [includedeleted]
@@ -199,6 +218,8 @@ gam audit export request jsmith search "subject:secret"
 
 
 ## Retrieving Current Status of Export(s)
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ```
 gam audit export status [user] [request_id]
 ```
@@ -213,6 +234,8 @@ gam audit export status
 
 
 ## Downloading the Results of a Completed Export Request
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ```
 gam audit export download <user> <request_id>
 ```
@@ -227,6 +250,8 @@ gam audit export download jsmith 344920
 
 
 ## Deleting a Completed Export Request
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 ```
 gam audit export delete <user> <request_id>
 ```
@@ -240,6 +265,8 @@ gam audit export delete jsmith 344920
 
 # Using GPG with Audits
 ## Creating/Uploading a GPG Key
+**This command is deprecated and will not work in GAM 3.8+**. [Details](#about-google-apps-audits)
+### Syntax
 Google's Servers use GPG to encrypt files that you request via the Audit API for account activity and mailbox export. Before you can successfully request a user account activity log or mailbox export, you need to create a GPG and upload it to Google's Servers for their use.
 ### Downloading GPG
 #### Windows Users
