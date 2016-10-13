@@ -1,11 +1,3 @@
-- [General Settings](#general-settings)
-  - [Set User Language](#set-user-language)
-  - [Set Messages Per Page](#set-messages-per-page)
-  - [Enable/Disable Keyboard Shortcuts](#enabledisable-keyboard-shortcuts)
-  - [Enable/Disable Personal Indicator Arrows](#enabledisable-personal-indicator-arrows)
-  - [Enable/Disable Email Snippets](#enabledisable-email-snippets)
-  - [UTF-8 (Unicode) for outgoing mail](#utf-8-unicode-for-outgoing-mail)
-  - [Enable/Disable Webclips](#enabledisable-webclips)
 - [Signatures and Away Messages](#signatures-and-away-messages)
   - [Setting a Signature](#setting-a-signature)
   - [Retrieving a Signature](#retrieving-a-signature)
@@ -61,119 +53,14 @@
 - [Print/Show User Google+ Profile](#print-show-user-google-profile)
   - [Print User Google+ Profile](#print-user-google-profile)
   - [Show User Google+ Profile](#show-user-google-profile)
-
-# General Settings
-## Set User Language
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users language <language code>
-```
-set the display language used for the user. A full list of language codes can be found [here.](https://developers.google.com/admin-sdk/email-settings/?csw=1#language_tags) Note that language changes can take several hours to appear in the user's interface and may require the user to log out and log back in.
-
-### Example
-This example sets the user's language to UK English
-```
-gam user jlennon language en-GB
-```
-
----
-
-
-## Set Messages Per Page
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users pagesize 25|50|100
-```
-determine how many messages a user will see on a web page when viewing their Inbox or other labels.
-
-### Example
-This example sets the page size to 50 for the user
-```
-gam user jhendrix pagesize 50
-```
-
----
-
-
-## Enable/Disable Keyboard Shortcuts
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users shortcuts on|off
-```
-enable/disable keyboard shortcuts for the given users. List of shortcuts can be found [here.](http://mail.google.com/support/bin/answer.py?hl=en&answer=6594)
-
-### Example
-This example turns keyboard shortcuts on for all users
-```
-gam all users shortcuts on
-```
-
----
-
-
-## Enable/Disable Personal Indicator Arrows
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users arrows on|off
-```
-enable/disable personal indicator arrows for the given users. Personal indicator arrows are described [here.](http://mail.google.com/support/bin/answer.py?hl=en&answer=8156)
-
-### Example
-This example turns personal indicator arrows off for the user
-```
-gam user jamesdean arrows off
-```
-
----
-
-
-## Enable/Disable Email Snippets
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users snippets on|off
-```
-enable/disable message snippets in Inbox and other message lists.
-
-### Example
-This example turns snippets off for the group newbies
-```
-gam group newbies snippets off
-```
-
----
-
-
-## UTF-8 (Unicode) for outgoing mail
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users utf on|off
-```
-turn UTF-8 (Unicode) encoding of outgoing mail on or off.
-
-### Example
-This example sets UTF-8 outgoing mail encoding on for members of the faculty group
-```
-gam group faculty utf on
-```
-
----
-
-
-## Enable/Disable Webclips
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users webclips on|off
-```
-enable or disable webclips for the given users. Webclips are described [here](http://mail.google.com/support/bin/answer.py?hl=en&answer=18219).
-
-### Example
-This example disables webclips for all users
-```
-gam all users webclips off
-```
-
----
-
+- [ Legacy General Settings](#general-settings)
+  - [Set User Language](#set-user-language)
+  - [Set Messages Per Page](#set-messages-per-page)
+  - [Enable/Disable Keyboard Shortcuts](#enabledisable-keyboard-shortcuts)
+  - [Enable/Disable Personal Indicator Arrows](#enabledisable-personal-indicator-arrows)
+  - [Enable/Disable Email Snippets](#enabledisable-email-snippets)
+  - [UTF-8 (Unicode) for outgoing mail](#utf-8-unicode-for-outgoing-mail)
+  - [Enable/Disable Webclips](#enabledisable-webclips)
 
 # Signatures and Away Messages
 ## Setting a Signature
@@ -792,3 +679,124 @@ Display or upload to Google Drive a CSV report of user Google+ profile data. The
 gam user <username>|group <groupname>|ou <ouname>|all users print gplusprofile
 ```
 Display a formatted report of user Gmail profile data. 
+
+# Legacy General Settings
+***Google has deprecated the old Email Settings API that allowed modification of these settings and will not be offering replacements. These commands have been removed as of GAM 3.8. If you wish to use these commands, keep a copy of GAM 3.72 or older around. No support is offered for them and they will cease to work when Google turns the Email Settings API off.***
+
+## Set User Language
+***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users language <language code>
+```
+set the display language used for the user. A full list of language codes can be found [here.](https://developers.google.com/admin-sdk/email-settings/?csw=1#language_tags) Note that language changes can take several hours to appear in the user's interface and may require the user to log out and log back in.
+
+### Example
+This example sets the user's language to UK English
+```
+gam user jlennon language en-GB
+```
+
+---
+
+
+## Set Messages Per Page
+***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users pagesize 25|50|100
+```
+determine how many messages a user will see on a web page when viewing their Inbox or other labels.
+
+### Example
+This example sets the page size to 50 for the user
+```
+gam user jhendrix pagesize 50
+```
+
+---
+
+
+## Enable/Disable Keyboard Shortcuts
+***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users shortcuts on|off
+```
+enable/disable keyboard shortcuts for the given users. List of shortcuts can be found [here.](http://mail.google.com/support/bin/answer.py?hl=en&answer=6594)
+
+### Example
+This example turns keyboard shortcuts on for all users
+```
+gam all users shortcuts on
+```
+
+---
+
+
+## Enable/Disable Personal Indicator Arrows
+***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users arrows on|off
+```
+enable/disable personal indicator arrows for the given users. Personal indicator arrows are described [here.](http://mail.google.com/support/bin/answer.py?hl=en&answer=8156)
+
+### Example
+This example turns personal indicator arrows off for the user
+```
+gam user jamesdean arrows off
+```
+
+---
+
+
+## Enable/Disable Email Snippets
+***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users snippets on|off
+```
+enable/disable message snippets in Inbox and other message lists.
+
+### Example
+This example turns snippets off for the group newbies
+```
+gam group newbies snippets off
+```
+
+---
+
+
+## UTF-8 (Unicode) for outgoing mail
+***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users utf on|off
+```
+turn UTF-8 (Unicode) encoding of outgoing mail on or off.
+
+### Example
+This example sets UTF-8 outgoing mail encoding on for members of the faculty group
+```
+gam group faculty utf on
+```
+
+---
+
+
+## Enable/Disable Webclips
+***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users webclips on|off
+```
+enable or disable webclips for the given users. Webclips are described [here](http://mail.google.com/support/bin/answer.py?hl=en&answer=18219).
+
+### Example
+This example disables webclips for all users
+```
+gam all users webclips off
+```
+
+----
