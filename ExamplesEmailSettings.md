@@ -681,7 +681,9 @@ gam user <username>|group <groupname>|ou <ouname>|all users print gplusprofile
 Display a formatted report of user Gmail profile data. 
 
 # Legacy General Settings
-<span style="color:red">Google has deprecated the old Email Settings API that allowed modification of these settings and will not be offering replacements. These commands have been removed as of GAM 3.8. If you wish to use these commands, keep a copy of GAM 3.72 or older around. No support is offered for them and they will cease to work when Google turns the Email Settings API off.</span>
+```
+<font color="red">Google has deprecated the old Email Settings API that allowed modification of these settings and will not be offering replacements. These commands have been removed as of GAM 3.8. If you wish to use these commands, keep a copy of GAM 3.72 or older around. No support is offered for them and they will cease to work when Google turns the Email Settings API off.</font>
+```
 
 ## Set User Language
 <span style="color:red">This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)</span>
