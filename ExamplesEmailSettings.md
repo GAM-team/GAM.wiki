@@ -53,7 +53,7 @@
 - [Print/Show User Google+ Profile](#print-show-user-google-profile)
   - [Print User Google+ Profile](#print-user-google-profile)
   - [Show User Google+ Profile](#show-user-google-profile)
-- [ Legacy General Settings](#general-settings)
+- [ Legacy General Settings](#legacy-general-settings)
   - [Set User Language](#set-user-language)
   - [Set Messages Per Page](#set-messages-per-page)
   - [Enable/Disable Keyboard Shortcuts](#enabledisable-keyboard-shortcuts)
@@ -681,10 +681,10 @@ gam user <username>|group <groupname>|ou <ouname>|all users print gplusprofile
 Display a formatted report of user Gmail profile data. 
 
 # Legacy General Settings
-***Google has deprecated the old Email Settings API that allowed modification of these settings and will not be offering replacements. These commands have been removed as of GAM 3.8. If you wish to use these commands, keep a copy of GAM 3.72 or older around. No support is offered for them and they will cease to work when Google turns the Email Settings API off.***
+<span style="color:red">Google has deprecated the old Email Settings API that allowed modification of these settings and will not be offering replacements. These commands have been removed as of GAM 3.8. If you wish to use these commands, keep a copy of GAM 3.72 or older around. No support is offered for them and they will cease to work when Google turns the Email Settings API off.</span>
 
 ## Set User Language
-***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+<span style="color:red">This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)</span>
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users language <language code>
@@ -701,7 +701,7 @@ gam user jlennon language en-GB
 
 
 ## Set Messages Per Page
-***This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)
+<span style="color:red">This command is deprecated and will not work in GAM 3.8+***. [Details](#legacy-general-settings)</span>
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users pagesize 25|50|100
