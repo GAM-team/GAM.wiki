@@ -6,7 +6,7 @@
 # Grant a User an Admin Role
 ## Syntax
 ```
-gam create admin <user> <role> <customer|org_unit <OU>>
+gam create admin <user> <role> customer|org_unit <OU>
 ```
 Grants the given user account rights as the given admin role. The command must specify whether the rights are to be granted to the entire customer Google Apps domain or to a certain org_unit and it's children org unit's. Note that some roles cannot be granted to org units, they must specify customer.
 
