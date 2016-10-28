@@ -17,7 +17,7 @@
  * [Managing Product Licenses](LicenseExamples)
  * [Managing Organizations](ExamplesOrganizations)
  * [OAuth Authentication Related Commands](OAuthKeyManagement)
- * [*OLD* Admin Settings](AdminSettingsExamples)
+ * [*OLD* Admin Settings](AdminSettingsExamples#about-admin-settings)
  * [*OLD* Auditing User Accounts](ExamplesAccountAuditing#about-google-apps-audits)
 * [Bulk Operations](BulkOperations)
 * [Questions? Visit the GAM Discussion Forum](https://groups.google.com/forum/#!forum/google-apps-manager)
