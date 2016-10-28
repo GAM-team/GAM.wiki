@@ -1,3 +1,4 @@
+- [About Admin Settings](#about-admin-settings)
 - [Retrieving Domain Settings](#retrieving-domain-settings)
 - [Downloading the Domain Logo](#downloading-the-domain-logo)
 - [Changing the Domain Default Language](#changing-the-domain-default-language)
@@ -12,6 +13,13 @@
 - [Outbound Email Gateway Settings](#outbound-email-gateway-settings)
 - [Email Routing](#email-routing)
 
+# About Admin Settings
+```diff
+- Google has deprecated the Admin Settings API and it has been removed from GAM 3.8 and newer.
+- https://gsuite-developers.googleblog.com/2016/08/saying-goodbye-to-gdata-admin-settings.html
+- If you still use these commands, keep a copy of GAM 3.72 or older around, the commands should
+- continue to work until Google turns the API off.
+```
 # Retrieving Domain Settings
 ## Syntax
 ```
