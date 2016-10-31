@@ -50,53 +50,15 @@ Use the archive extraction tool of your choice to extract the files from the GAM
 Google enforces quotas on the number of API operations a program can run. The client\_secrets.json file is used to register your GAM program with Google and provide you with your own API quota. Instructions for generating and downloading client\_secrets.json are [on this page](CreatingClientSecretsFile). Please note that despite the name, client\_secrets.json does not provide authorized access to Google Apps, it only identifies your GAM install to Google for quota management. It is perfectly safe to use one client\_secrets.json file with multiple Google Apps domains.
 
 # Running GAM for the First Time
-## Windows Users
-Open a command prompt on your computer. You can do this by going to Start -> Programs -> Accessories -> Command Prompt or by opening the Run... dialog on the start menu and typing CMD then enter. Now change to the directory where you extracted GAM. The command to change directories looks like:
-```html
+Open a command prompt, shell or terminal on your computer. On Windows, you can do this by going to Start -> Programs -> Accessories -> Command Prompt. Now run:
 
-cd \gam
 ```
-this works if you extracted GAM to c:\gam. If you extracted it elsewhere, specify that location instead. Now type:
-```html
-
 gam info user
 ```
-You'll be asked to specify which "scopes" you'd like the OAuth token to support. For now, select the last option to continue, all scopes will be selected. Next GAM will open up a web page in order for you to grant access to retrieve data and make changes to your Google Apps account. Make sure you are logged in to a Google Apps Administrator account before granting access. Once you've granted access, switch back to the command prompt window, GAM should already be working to display information about your user account.
+
+You'll be asked to specify which "scopes" you'd like the OAuth token to support. For now, select the last option to continue, all scopes will be selected. Next GAM will open up a web page in order for you to grant access to retrieve data and make changes to your Google Apps account. Make sure you are logged in to a Google G Suite Administrator account before granting access. Once you've granted access, switch back to the command prompt window, GAM should already be working to display information about your user account.
 
 Congrats, you're up and running with GAM.
-
-## Mac and Linux Users
-Open up a terminal window on your computer. On Linux, this is generally under Accessories -> Terminal. On Mac, it's under Applications -> Utilities -> Terminal. Now change to the directory where you extracted GAM. Try:
-```html
-
-cd ~/gam
-```
-this will work if you extracted the gam files to a subfolder named gam in your home directory. If you extracted them elsewhere, replace ~/gam with the full path to them. Now run:
-```html
-
-python gam.py info user
-```
-Be aware that Python 3.x is not supported, use Python 2.7.x.
-
-If you get an error about python not being a valid program, make sure you have the Python interpreter installed on your machine. All Macs and most Linux installs should include Python but if not, you may need to research how to install it on your OS/Distribution. If everything works, you'll be asked to specify which "scopes" you'd like the OAuth token to support. For now, just select the last option to continue, all scopes will be selected.
-
-Next GAM will open up a web page in order for you to grant GAM access to retrieve data and make changes to your Google Apps account. Make sure you are logged in to a Google Apps Administrator account before granting access. Once you've granted access, switch back to the command prompt window and hit enter. If no errors are printed, you should see details about your Google user if everything is working.
-
-If you're running GAM on a machine that doesn't have a browser installed (for example, a headless Linux box), you won't be able to open a browser on the machine running GAM in order to authorize. In this case, you should first create a file called ` nobrowser.txt ` in the same location as gam.py ( [[other option files|gam options files]].) Then, after running ` gam info user `, GAM will simply display a link which you can copy and open from a computer running a browser in order to manually authorize.
-
-Instead of needing to type "python gam.py for every command, we can use the alias command to shorten it to just "gam":
-```html
-
-alias gam="python ~/gam/gam.py"
-```
-Now when we can just type commands like:
-```html
-
-gam info user
-```
-you'll need to type the alias command each time you open a Terminal to run GAM or add it to your .bashrc file (or .bash_profile file on OS X).
-
-Congratulations, you now have a working GAM install.
 
 # More simple GAM commands
 
