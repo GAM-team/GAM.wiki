@@ -1,10 +1,7 @@
 - [Introduction](#introduction)
-- [Download GAM](#download-gam)
+- [Download and Configure GAM](#download-and-configure-gam)
   - [Windows Users](#windows-users)
   - [Mac and Linux Users](#mac-and-linux-users)
-- [Extract GAM](#extract-gam)
-  - [Windows Users](#windows-users-1)
-  - [Mac and Linux Users](#mac-and-linux-users-1)
 - [Generating your own client\_secrets.json file](#generating-your-own-client\_secretsjson-file)
 - [Running GAM for the First Time](#running-gam-for-the-first-time)
   - [Windows Users](#windows-users-2)
@@ -17,12 +14,30 @@ GAM is a command line tool that allows administrators to manage many aspects of 
 
 GAM requires Google Apps Business, Education, Partner or Government Edition.  Google Apps Free Edition has limited API support and not all GAM commands work.
 
-# Download GAM
+# Download and Configure GAM
 ## Windows Users
-Head to the [Releases page](https://github.com/jay0lee/GAM/releases) and download the latest Windows version of GAM, do not download the Python Source version (unless you know what you're doing).
+Head to the [Releases page](https://git.io/gamreleases) and download the latest Windows MSI version of GAM. The filename should look like `gam-3.8-windows-x64.msi` (where 3.8 is the latest GAM version). Run the MSI installer. By default, GAM will install to `C:\GAM` but you can change this to wherever you prefer. GAM will also be added to your path so you can run GAM even if you're not in the GAM folder. To confirm GAM is installed, open up a command prompt and type:
+
+```
+gam version
+```
+
+GAM will run and display information about it's version and your OS.
 
 ## Mac and Linux Users
-Head to the [Releases page](https://github.com/jay0lee/GAM/releases) and download the latest Python source version of GAM, do not download the Windows version.
+Open a shell prompt (Mac OS terminal app) and run:
+
+```
+bash <(curl -s -S -L https://raw.githubusercontent.com/jay0lee/GAM/master/src/gam-install.sh)
+```
+
+make sure you type the command exactly as above (best to use copy and paste). The script will download the latest release of GAM and install it to your `$HOME/bin/gam` directory. Now close and restart your shell prompt. To confirm GAM is installed and working try running:
+
+```
+gam version
+```
+
+GAM should run and display information about it's version and your OS.
 
 # Extract GAM
 ## Windows Users
