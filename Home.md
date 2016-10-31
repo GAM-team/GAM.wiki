@@ -4,8 +4,6 @@
   - [Mac and Linux Users](#mac-and-linux-users)
 - [Generating your own client\_secrets.json file](#generating-your-own-client\_secretsjson-file)
 - [Running GAM for the First Time](#running-gam-for-the-first-time)
-  - [Windows Users](#windows-users-2)
-  - [Mac and Linux Users](#mac-and-linux-users-2)
 - [More simple GAM commands](#more-simple-gam-commands)
 
 # Introduction
