@@ -177,20 +177,15 @@ https://www.googleapis.com/auth/siteverification
 ````
 
 ### Service Account API scopes
-````
+```
 https://mail.google.com/,
-https://sites.google.com/feeds,
-https://www.google.com/m8/feeds,
 https://www.googleapis.com/auth/activity,
 https://www.googleapis.com/auth/calendar,
 https://www.googleapis.com/auth/drive,
-https://www.googleapis.com/auth/gmail.settings.basic,
-https://www.googleapis.com/auth/gmail.settings.sharing,
-https://www.googleapis.com/auth/plus.login,
 https://www.googleapis.com/auth/plus.me,
-https://www.googleapis.com/auth/userinfo.email,
-https://www.googleapis.com/auth/userinfo.profile
-````
-
+https://www.googleapis.com/auth/drive,
+https://www.googleapis.com/auth/gmail.settings.basic,
+https://www.googleapis.com/auth/gmail.settings.sharing
+```
 
 From time to time, Google changes one or more of the tools used in this process.  Some of the steps may change, or what you see on the screen may differ from what is shown here.  Please post a comment in the discussion forum if you find an outdated or incorrect instruction (or just fix it - anyone can edit the wiki).
