@@ -1,8 +1,11 @@
 - [Introduction](#introduction)
-- [Download and Configure GAM](#download-and-configure-gam)
+- [Download GAM](#download-gam)
   - [Windows Users](#windows-users)
   - [Mac and Linux Users](#mac-and-linux-users)
-- [Generating your own client\_secrets.json file](#generating-your-own-client\_secretsjson-file)
+- [Configure GAM](#configure-gam)
+  - [Create a Project](#create-a-project)
+  - [Authorize Admin Access](#authorize-admin-access)
+  - [Authorize User Data and Settings Access](#authorize-user-data-and-settings-access)
 - [Running GAM for the First Time](#running-gam-for-the-first-time)
 - [More simple GAM commands](#more-simple-gam-commands)
 
@@ -12,40 +15,54 @@ GAM is a command line tool that allows administrators to manage many aspects of 
 
 GAM requires Google Apps Business, Education, Partner or Government Edition.  Google Apps Free Edition has limited API support and not all GAM commands work.
 
-# Download and Configure GAM
+# Download GAM
 ## Windows Users
-Head to the [Releases page](https://git.io/gamreleases) and download the latest Windows MSI version of GAM. The filename should look like `gam-3.8-windows-x64.msi` (where 3.8 is the latest GAM version). Run the MSI installer. By default, GAM will install to `C:\GAM` but you can change this to wherever you prefer. GAM will also be added to your path so you can run GAM even if you're not in the GAM folder. To confirm GAM is installed, open up a command prompt and type:
+Head to the [Releases page](https://git.io/gamreleases) and download the latest Windows MSI version of GAM. The filename should look like `gam-4.02-windows-x64.msi` (where 4.02 is the latest GAM version). Run the MSI installer. By default, GAM will install to `C:\GAM` but you can change this to wherever you prefer. GAM will also be added to your path so you can run GAM even if you're not in the GAM folder. 
 
-```
-gam version
-```
-
-GAM will run and display information about it's version and your OS.
+At the end of the MSI install process, GAM will open a command prompt to allow you to [setup a project and authorize GAM for admin management and user data/config access](#create-a-project-for-gam).
 
 ## Mac and Linux Users
 Open a shell prompt (Mac OS terminal app) and run:
 
 ```
-bash <(curl -s -S -L https://raw.githubusercontent.com/jay0lee/GAM/master/src/gam-install.sh)
+bash <(curl -s -S -L https://raw.githubusercontent.com/jay0lee/GAM/master/src/gam-install.sh) -v prerelease
 ```
 
-make sure you type the command exactly as above (best to use copy and paste). The script will download the latest release of GAM and install it to your `$HOME/bin/gam` directory. Now close and restart your shell prompt. To confirm GAM is installed and working try running:
+make sure you type the command exactly as above (best to use copy and paste). The script will download the latest release of GAM and install it to your `$HOME/bin/gam` directory. 
 
+After the script has downloaded and installed GAM it will prompt you to [setup a project and authorize GAM for admin management and user data/config access](#create-a-project-for-gam).
+
+# Configure GAM
+To run all commands properly, GAM needs three things:
+* An API project which identifies your install of GAM to Google and keeps track of API quotas.
+* Authorization to act as your G Suite Administrator in order to perform management functions like add users, modify group settings and membership and pull domain reports.
+* A special service account that is authorized to act on behalf of your users in order to modify user-specific settings and data such as Drive files, Calendars and Gmail messages and settings like signatures.
+
+## Creating a Project
+If GAM isn't already prompting you to create a project, you can run:
 ```
-gam version
+gam create project
 ```
+to get started.
+* GAM will prompt you for your G Suite admin email address. Enter the address of a super admin in your Google Apps instance.
+* Depending on your choices, either a website will open automatically or you'll be given a URL to go to to authorize GAM to create projects as the admin you specified. Click allow, copy the code if given one and switch back to the GAM window.
+* GAM will now create the project, turn on necessary Google APIs for the project such as Drive, Gmail, Admin SDK, etc and finally create a service account.
+* Next, you'll be asked to go to a URL and perform a few actions to create a "OAuth client ID". Follow the steps as provided and copy the client ID and secret back into GAM when prompted.
+* Now you are asked to return to the browser window and make a change to your new service account. Once you've enabled G Suite Domain-wide Delegation, return to the GAM console window.
 
-GAM should run and display information about it's version and your OS.
+## Authorize Admin Access
+* If you're not already prompted to authorize an admin as part of the install and configure process above, you can manually start the authorization by running `gam create ouath`. You'll be prompted for the email address of a super admin in your G Suite domain.
+* You'll be presented a long list of APIs that GAM can use. By default, the most important APIs are selected. Unless you know what you are doing you can leave this selection as is and press C to continue to authorization.
+* GAM will either open a web page for you or prompt you with a URL to visit in order to authorize admin access. Visit the URL and Authorize. You may need to copy a code from the browser back to the GAM window.
+* That's it, GAM is now authorized to perform admin actions.
 
-# Extract GAM
-## Windows Users
-Use the archive extraction tool of your choice to extract the files from the GAM .zip you downloaded. Windows XP and higher have a built in tool that works just fine. When specifying where to extract GAM, I suggest extracting directly to C:\ so that the files will reside in C:\GAM. Once completed, you should have a folder with gam.exe and a few text files in it.
+## Authorize User Data and Settings Access
+* If you're not already prompted to authorize user data access as part of the install and configure process above, you can manually start the authorization process by running `gam user a_user@example.com check serviceaccount`.
+* GAM will prompt you for the email address of a regular, non-admin user in your G Suite domain. Make sure this user has the Gmail, Drive and Calendar services enabled. If the service is not enabled, GAM will fail to connect to that service for the user.
+* Now GAM will attempt to authenticate with each service / scope via the service account and acting on behalf of the user you specified above. It's expected that the first time through these attempts will FAIL. GAM will provide you with a URL to visit, a "Client name" and a list of scopes. Visit the URL and copy the "Client name" and scopes. Pay special attention when copying the scopes that you don't accidentally cut off the full list of URLs.
+* Once you've authorized the Client name for the scopes in the admin console, re-run the check by saying Y or running `gam user a_user@example.com check serviceaccount` again. It may take a few minutes after authorizing the scopes for all tests to PASS. If you've confirmed the Client name and scopes are listed properly on the website, grab a coffee and then try again.
 
-## Mac and Linux Users
-Use the archive extraction tool of your choice to extract the files from the GAM .zip you downloaded. I suggest first creating a sub-folder in your home directory (something like ~/gam/) and then extracting the GAM archive there.
-
-# Generating your own client\_secrets.json file
-Google enforces quotas on the number of API operations a program can run. The client\_secrets.json file is used to register your GAM program with Google and provide you with your own API quota. Instructions for generating and downloading client\_secrets.json are [on this page](CreatingClientSecretsFile). Please note that despite the name, client\_secrets.json does not provide authorized access to Google Apps, it only identifies your GAM install to Google for quota management. It is perfectly safe to use one client\_secrets.json file with multiple Google Apps domains.
+That's it! GAM is now setup and ready to run.
 
 # Running GAM for the First Time
 Open a command prompt, shell or terminal on your computer. On Windows, you can do this by going to Start -> Programs -> Accessories -> Command Prompt. Now run:
