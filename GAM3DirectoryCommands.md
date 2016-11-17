@@ -126,7 +126,7 @@ Line breaks are for readability, when run, command should be one long line.
 ```
 gam create|update user <email address>
  [relation <relation type> <relation value>]
- [externalid <id type> <id value>]
+ [externalID <id type> <id value>]
  [phone type <phone type> value <phone value> primary|notprimary]
  [organization name <org name> title <org title>
   type <org type> department <org dept> symbol <org symbol>
@@ -142,7 +142,7 @@ gam create|update user <email address>
  [im type <im type> protocol <im protocol> primary <im value>]
 ```
 
-Updates the rich profile information for a user at the same time the user is created or updated (single API call). These additional attributes can all be specified in one GAM command but are separated in the documentation for clarity. All attributes are optional and will show in the user's directory information assuming they have not been hidden from the Global Address List (gal off). The relation attribute allows you to set a relation of the user (e.g. manager). Relation value should be the relations email address in most cases. externalid allows you to specify other identification attributes or numbers for the user. Note that these are visible within the directory so private information like social security numbers or unique org identifiers should not be used. The phone attribute allows you to set phone numbers where the user can be reached. The organization attribute allows you to describe organizations which the member is a part of as well as their role and placement in the org, note that this is entirely unrelated to the Google Apps org setting. The address attribute allows you to set the addresses of a user. The address can be structured with each field separated or unstructured (one large address not broken into fields). The im attribute allows you to set instant messaging addresses for the user.
+Updates the rich profile information for a user at the same time the user is created or updated (single API call). These additional attributes can all be specified in one GAM command but are separated in the documentation for clarity. All attributes are optional and will show in the user's directory information assuming they have not been hidden from the Global Address List (gal off). The relation attribute allows you to set a relation of the user (e.g. manager). Relation value should be the relations email address in most cases. externalID allows you to specify other identification attributes or numbers for the user. Note that these are visible within the directory so private information like social security numbers or unique org identifiers should not be used. The phone attribute allows you to set phone numbers where the user can be reached. The organization attribute allows you to describe organizations which the member is a part of as well as their role and placement in the org, note that this is entirely unrelated to the Google Apps org setting. The address attribute allows you to set the addresses of a user. The address can be structured with each field separated or unstructured (one large address not broken into fields). The im attribute allows you to set instant messaging addresses for the user.
 
 ### Examples
 This example will set multiple organizations, addresses, relations, managers and phones for the user.
@@ -151,7 +151,7 @@ This example will set multiple organizations, addresses, relations, managers and
 gam.py update user jsmith@acme.org
  relation manager admin@acme.org
  relation spouse psmith@mymail.com
- externalid employeeID 1234567
+ externalID employeeID 1234567
  externalID "Frequent Flyer Number" ac321905
  phone type mobile value 321-654-0987 notprimary
  phone type work value 123-457-7890 primary
