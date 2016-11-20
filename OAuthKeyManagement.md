@@ -19,7 +19,7 @@ $env:OAUTHFILE="oauth.txt-mydomain.com"
 Linux / OSX:
 export OAUTHFILE=oauth.txt-mydomain.com
 ```
-By default, GAM saves OAuth credentials to a file named oauth.txt. This works fine if you only have one Google Apps instance to admin but if you have multiple, juggling this file can get complicated. If the environment variable OAUTHFILE is set, GAM will use that filename instead of oauth.txt for creating and reading OAuth authentication.
+By default, GAM saves OAuth credentials to a file named oauth.txt. This works fine if you only have one G Suite instance to admin but if you have multiple, juggling this file can get complicated. If the environment variable OAUTHFILE is set, GAM will use that filename instead of oauth.txt for creating and reading OAuth authentication.
 
 Note that the file name can be whatever you prefer, and the file *must* be stored in the same location as gam.exe or gam.py.
 
@@ -29,7 +29,7 @@ This DOS shell example switches between OAuth files for multi GAM runs.
 set OAUTHFILE=oauth.txt-mydomain.com
 gam info domain
 
-Google Apps Domain:  mydomain.com
+G Suite Domain:  mydomain.com
 Default Language: en
 Organization Name: My Domain
 Maximum Users: 15
@@ -38,7 +38,7 @@ Maximum Users: 15
 set OAUTHFILE=oauth.txt-mypalsdomain.com
 gam info domain
 
-Google Apps Domain:  mypalsdomain.com
+G Suite Domain:  mypalsdomain.com
 Default Language: en
 Organization Name: My Pal's Domain
 Maximum Users: 5
@@ -58,7 +58,7 @@ This example displays information about the current token
 gam oauth info
 
 OAuth File: /home/jay/bin/gam/oauth.txt-mydomain.com
-Google Apps Domain: mydomain.com
+G Suite Domain: mydomain.com
 Client ID: 01010101010.apps.googleusercontent.com
 Secret: XYZXXYZZZZZZZ
 Scopes:
@@ -75,7 +75,7 @@ Scopes:
   https://www.google.com/m8/feeds
   https://www.google.com/calendar/feeds/
   https://www.google.com/hosted/services/v1.0/reports/ReportingData
-Google Apps Admin: jay@mydomain.com
+G Suite Admin: jay@mydomain.com
 ```
 
 ## Revoking an OAuth Token
@@ -83,7 +83,7 @@ Google Apps Admin: jay@mydomain.com
 ```
 gam oauth revoke
 ```
-Revokes the current OAuth token (de-authorizing it from Google's end) and deletes the current OAuth file. **There is no undo from this operation!** Once revoked, you'll need to re-authorize using a Google Apps admin account. Note that you can also revoke OAuth tokens from the [Google Accounts page](https://accounts.google.com/b/0/IssuedAuthSubTokens) of the admin who created the token. Tokens can also be revoked in the Google Apps Control Panel by opening the security tab of the authorizing user.
+Revokes the current OAuth token (de-authorizing it from Google's end) and deletes the current OAuth file. **There is no undo from this operation!** Once revoked, you'll need to re-authorize using a G Suite admin account. Note that you can also revoke OAuth tokens from the [Google Accounts page](https://accounts.google.com/b/0/IssuedAuthSubTokens) of the admin who created the token. Tokens can also be revoked in the G Suite Control Panel by opening the security tab of the authorizing user.
 
 ### Example
 This example revokes (destroys) and deletes current OAuth token
