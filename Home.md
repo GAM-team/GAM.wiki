@@ -25,7 +25,7 @@ At the end of the MSI install process, GAM will open a command prompt to allow y
 Open a shell prompt (Mac OS terminal app) and run:
 
 ```
-bash <(curl -s -S -L https://raw.githubusercontent.com/jay0lee/GAM/master/src/gam-install.sh)
+bash <(curl -s -S -L https://git.io/install-gam)
 ```
 
 make sure you type the command exactly as above (best to use copy and paste). The script will download the latest release of GAM and install it to your `$HOME/bin/gam` directory. 
