@@ -8,7 +8,7 @@
 ```
 gam create admin <user> <role> customer|org_unit <OU>
 ```
-Grants the given user account rights as the given admin role. The command must specify whether the rights are to be granted to the entire customer Google Apps domain or to a certain org_unit and it's children org unit's. Note that some roles cannot be granted to org units, they must specify customer.
+Grants the given user account rights as the given admin role. The command must specify whether the rights are to be granted to the entire customer G Suite domain or to a certain org_unit and it's children org unit's. Note that some roles cannot be granted to org units, they must specify customer.
 
 ## Examples
 This example makes admin@acme.com a super admin
@@ -46,7 +46,7 @@ gam print admins user oldadmin@acme.com | gam csv - gam delete admin ~roleAssign
 ```
 gam print admins [user <user>] [role <role>] [todrive]
 ```
-Prints all admin role assignments in the Google Apps instance. Note that one user account can be assigned multiple roles and can be assigned one role on multiple orgs so a single user may be returned in multiple rows. The optional user argument limits returned role assignments to those granted to the given user. The optional role argument limits returned role assignments to those of the given role. The optional todrive argument tells GAM to create a Google Docs Spreadsheet instead of outputting the results to CSV.
+Prints all admin role assignments in the G Suite instance. Note that one user account can be assigned multiple roles and can be assigned one role on multiple orgs so a single user may be returned in multiple rows. The optional user argument limits returned role assignments to those granted to the given user. The optional role argument limits returned role assignments to those of the given role. The optional todrive argument tells GAM to create a Google Docs Spreadsheet instead of outputting the results to CSV.
 
 ## Examples
 This example prints out all admin role assignments
@@ -70,7 +70,7 @@ gam print admins role _SEED_ADMIN_ROLE
 ```
 gam print roles [todrive]
 ```
-Prints all admin roles created within the Google Apps Instance. The optional argument todrive causes GAM to create a Google Docs Spreadsheet of results instead of outputting CSV.
+Prints all admin roles created within the G Suite Instance. The optional argument todrive causes GAM to create a Google Docs Spreadsheet of results instead of outputting CSV.
 
 ## Examples
 This example creates a spreadsheet of all admin roles for a domain.
