@@ -4,7 +4,7 @@
 
 GAM 3.04 and later allows admins to generate the details for domain verification as well as attempt the actual verify and print out existing verifications.
 
-In order to use a domain with Google Apps, all primary, secondary and alias domains must be verified. Once an admin verifies a domain, they will be able to add it and it's subdomains as secondary and alias domains in Google Apps.
+In order to use a domain with G Suite, all primary, secondary and alias domains must be verified. Once an admin verifies a domain, they will be able to add it and it's subdomains as secondary and alias domains in G Suite.
 
 It's important to understand that the verification codes are unique to each user. If admin A generates the verification codes and admin B attempts to verify those codes, it will fail.
 
@@ -69,7 +69,7 @@ Type: INET_DOMAIN
 All Owners:
  admin@jay.powerposters.org
 
-You can now add jay.powerposters.org or it's subdomains as secondary or domain aliases of the jay.powerposters.org Google Apps Account.
+You can now add jay.powerposters.org or it's subdomains as secondary or domain aliases of the jay.powerposters.org G Suite Account.
 ```
 
 ---
