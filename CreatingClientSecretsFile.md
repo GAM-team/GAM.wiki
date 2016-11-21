@@ -92,11 +92,11 @@ This step requires a domain super-admin account or an account with delegated Sec
       1.  in the main part of the screen, the section labeled `OAuth 2.0 client IDs` now has two lines: one for the OAuth2 client (`Other`) and one for the `Service account client`.  The column to the far right lists the Client ID for each client.  These Client IDs will be used in the next step. 
 ![gam-92](https://cloud.githubusercontent.com/assets/1683475/14229299/1c5cbdde-f8f6-11e5-862d-afbd2f3f132f.png)
 
-### Authorize the API scopes for use with GAM in the Admin Console
+### Authorize the Service Account API scopes for use with GAM in the Admin Console
 
   1. In this step, you will switch between the Developer's console and the domain's Admin console.  To access the Admin console, you must use an account with domain super-admin account or an account with delegated Security rights.  The Developer's console window must be logged in to the account in which the project was created.  These can be the same account or different accounts.
-  1. Authorize scopes for OAuth2
-    1. select the `Client ID` for the OAuth client (type `Other`) and copy it (Control/Command-C).<br />
+  1. Authorize scopes for the service account
+    1. in the `OAuth 2.0 Client IDs` section, click and drag to select the Service Account's client ID and copy it (Control/Command-C).  The client ID is a long string of numbers and/or letters (but is not the same client ID as the OAuth client ID).<br />
 ![gam-60](https://cloud.githubusercontent.com/assets/1683475/11798259/d2b077ce-a28e-11e5-992c-4d3e044ac610.png)
     1. in another browser window or tab, login to G Suite using a domain super-admin account
       1. go to the [G Suite Admin Console](http://admin.google.com)
@@ -104,21 +104,29 @@ This step requires a domain super-admin account or an account with delegated Sec
 ![gam23](https://cloud.githubusercontent.com/assets/1683475/11096322/07bd8492-885f-11e5-9365-55a2dead8455.png)
     1. in the Admin Console, go to the Security section, click on `Show more`, then `Advanced settings`, then `Manage API client access`
       1. near the top of the screen, paste the Client ID into the field labeled `Client Name`
-      1. Select the entire list of [OAuth 2.0 Scopes](#oauth-20-scopes) below, copy it (Control/Command-C) and paste it into the field labeled `One or More API Scopes` on the Admin Console screen
+      1. Select the entire list of [Service Account API scopes](#service-account-api-scopes) below, copy it (Control/Command-C) and paste it into the field labeled `One or More API Scopes` on the Admin Console screen
       1. click the `Authorize` button 
 ![gam26](https://cloud.githubusercontent.com/assets/1683475/11096329/07c82474-885f-11e5-9741-90121987b508.png)
       1. in the list of projects and scopes, the OAuth2 Client ID will appear in the left column and the list of API scopes will appear in the right column<br />
-![gam-61](https://cloud.githubusercontent.com/assets/1683475/11919919/2953b4de-a725-11e5-9c00-dd8cc49d2d4c.png)
-  1. Authorize scopes for the service account
-    1. in the Developer's Console, return to the screen with the project's credentials listed
-      1. in the `OAuth 2.0 Client IDs` section, click and drag to select the Service Account's client ID and copy it (Control/Command-C).  The client ID is a long string of numbers and/or letters (but is not the same client ID as the OAuth client ID)
-      1. switch to the Admin Console and paste the client ID into the field labeled `Client Name`
-      1. select the entire list of [Service Account API scopes](#service-account-api-scopes) below, copy it (Control/Command-C) and paste it into the field labeled `One or More API Scopes` on the Admin Console screen
-      1. click the `Authorize` button
-      1. in the list of projects and scopes, the Service Account ID will appear in the left column and the list of API scopes will appear in the right column<br />
 ![gam-62](https://cloud.githubusercontent.com/assets/1683475/12075487/fda9ef9c-b147-11e5-8d7c-a2a417078f64.png)
 
-### Run GAM to authorize the configuration
+### Service Account API scopes
+```
+https://mail.google.com/,
+https://sites.google.com/feeds,
+https://www.google.com/m8/feeds,
+https://www.googleapis.com/auth/activity,
+https://www.googleapis.com/auth/calendar,
+https://www.googleapis.com/auth/drive,
+https://www.googleapis.com/auth/gmail.settings.basic,
+https://www.googleapis.com/auth/gmail.settings.sharing,
+https://www.googleapis.com/auth/plus.login,
+https://www.googleapis.com/auth/plus.me,
+https://www.googleapis.com/auth/userinfo.email,
+https://www.googleapis.com/auth/userinfo.profile,
+```
+
+### Run GAM to authorize the Client API Scopes
 
   1. open a command line window and navigate to the file gam.exe or gam.py
   1. If you are running on a headless system (e.g. ssh'd to a server) then create a file called nobrowser.txt (e.g. `touch nobrowser.txt` )
@@ -149,46 +157,5 @@ gam oauth request
 
 
 GAM is now ready for use.
-
-
-### OAuth 2.0 Scopes
-
-````
-https://mail.google.com/,
-https://sites.google.com/feeds,
-https://www.google.com/m8/feeds,
-https://www.googleapis.com/auth/activity,
-https://www.googleapis.com/auth/admin.datatransfer,
-https://www.googleapis.com/auth/admin.directory.customer,
-https://www.googleapis.com/auth/admin.directory.domain,
-https://www.googleapis.com/auth/admin.directory.resource.calendar,
-https://www.googleapis.com/auth/apps.groups.migration,
-https://www.googleapis.com/auth/apps.groups.settings,
-https://www.googleapis.com/auth/apps.licensing,
-https://www.googleapis.com/auth/calendar,
-https://www.googleapis.com/auth/classroom.courses,
-https://www.googleapis.com/auth/classroom.guardianlinks.students,
-https://www.googleapis.com/auth/classroom.profile.emails,
-https://www.googleapis.com/auth/classroom.profile.photos,
-https://www.googleapis.com/auth/classroom.rosters,
-https://www.googleapis.com/auth/cloudprint,
-https://www.googleapis.com/auth/drive,
-https://www.googleapis.com/auth/plus.login,
-https://www.googleapis.com/auth/plus.me,
-https://www.googleapis.com/auth/siteverification
-
-````
-
-### Service Account API scopes
-```
-https://mail.google.com/,
-https://www.googleapis.com/auth/activity,
-https://www.googleapis.com/auth/calendar,
-https://www.googleapis.com/auth/drive,
-https://www.googleapis.com/auth/plus.me,
-https://www.googleapis.com/auth/drive,
-https://www.googleapis.com/auth/gmail.settings.basic,
-https://www.googleapis.com/auth/gmail.settings.sharing
-```
 
 From time to time, Google changes one or more of the tools used in this process.  Some of the steps may change, or what you see on the screen may differ from what is shown here.  Please post a comment in the discussion forum if you find an outdated or incorrect instruction (or just fix it - anyone can edit the wiki).
