@@ -51,7 +51,7 @@ to get started.
 * Now you are asked to return to the browser window and make a change to your new service account. Once you've enabled G Suite Domain-wide Delegation, return to the GAM console window.
 
 ## Authorize Admin Access
-* If you're not already prompted to authorize an admin as part of the install and configure process above, you can manually start the authorization by running `gam create ouath`. You'll be prompted for the email address of a super admin in your G Suite domain.
+* If you're not already prompted to authorize an admin as part of the install and configure process above, you can manually start the authorization by running `gam oauth create`. You'll be prompted for the email address of a super admin in your G Suite domain.
 * You'll be presented a long list of APIs that GAM can use. By default, the most important APIs are selected. Unless you know what you are doing you can leave this selection as is and press C to continue to authorization.
 * GAM will either open a web page for you or prompt you with a URL to visit in order to authorize admin access. Visit the URL and Authorize. You may need to copy a code from the browser back to the GAM window.
 * That's it, GAM is now authorized to perform admin actions.
