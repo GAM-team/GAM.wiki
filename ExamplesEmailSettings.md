@@ -535,7 +535,7 @@ Prints the delegates that have access to the given user accounts.
 ### Example
 This example prints delegates across the entire domain.
 ```
-gam all users print delegates<br>
+gam all users print delegates
 ```
 
 
