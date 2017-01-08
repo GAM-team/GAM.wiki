@@ -35,9 +35,9 @@ make sure you type the command exactly as above (best to use copy and paste). Th
 After the script has downloaded and installed GAM it will prompt you to [setup a project and authorize GAM for admin management and user data/config access](#create-a-project-for-gam).
 
 # Configure GAM
-To run all commands properly, GAM needs three things:
+To run any of the commands, GAM needs three things to complete the configuration:
 * An API project which identifies your install of GAM to Google and keeps track of API quotas.
-* Authorization to act as your G Suite Administrator in order to perform management functions like add users, modify group settings and membership and pull domain reports.
+* Authorization to act as your G Suite Administrator.
 * A special service account that is authorized to act on behalf of your users in order to modify user-specific settings and data such as Drive files, Calendars and Gmail messages and settings like signatures.
 
 ## Creating a Project
