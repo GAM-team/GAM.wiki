@@ -15,6 +15,8 @@ GAM is a command line tool that allows administrators to manage many aspects of 
 
 GAM requires Google Apps Business, Education, Partner or Government Edition.  Google Apps Free Edition has limited API support and not all GAM commands work.
 
+While many GAM functions do not require domain administrative privileges, the setup does.
+
 # Download GAM
 ## Windows Users
 Head to the [Releases page](https://git.io/gamreleases) and download the latest Windows MSI version of GAM. The filename should look like `gam-4.02-windows-x64.msi` (where 4.02 is the latest GAM version). Run the MSI installer. By default, GAM will install to `C:\GAM` but you can change this to wherever you prefer. GAM will also be added to your path so you can run GAM even if you're not in the GAM folder. 
