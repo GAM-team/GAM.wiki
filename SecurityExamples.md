@@ -213,7 +213,8 @@ gam user charles delete backupcodes
 ---
 
 
-- Two Step Verification Status
+## Two Step Verification Status
+
 ### Syntax
 ```
 gam print users is2svenrolled is2svenforced
