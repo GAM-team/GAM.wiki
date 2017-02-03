@@ -222,7 +222,6 @@ gam print users is2svenrolled is2svenforced
 Print all users and their respective 2-step verification status (2SV enrolled, 2SV enforced)
 
 ### Example
-This example deletes all backup codes for Charles.
 ```
 gam print users is2svenrolled is2svenforced
 
