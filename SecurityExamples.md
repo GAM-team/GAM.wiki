@@ -5,6 +5,7 @@
 - [Application Specific Passwords](#application-specific-passwords)
   - [Listing Application Specific Passwords For Users](#listing-application-specific-passwords-for-users)
   - [Delete Application Specific Passwords For Users](#delete-application-specific-passwords-for-users)
+- [Two Step Verification Status](#two-step-verification-status)
 - [Two Step Verification Backup Codes](#two-step-verification-backup-codes)
   - [List Backup Codes For Users](#list-backup-codes-for-users)
   - [Generate New Backup Codes For Users](#generate-new-backup-codes-for-users)
@@ -208,6 +209,27 @@ This example deletes all backup codes for Charles.
 ```
 gam user charles delete backupcodes
 ```
+
+---
+
+
+- Two Step Verification Status
+### Syntax
+```
+gam print users is2svenrolled is2svenforced
+```
+Print all users and their respective 2-step verification status (2SV enrolled, 2SV enforced)
+
+### Example
+This example deletes all backup codes for Charles.
+```
+gam print users is2svenrolled is2svenforced
+
+larry@acme.com,True,True
+sally@acme.com,True,False
+
+```
+
 
 ---
 
