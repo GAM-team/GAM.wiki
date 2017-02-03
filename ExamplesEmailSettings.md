@@ -84,7 +84,12 @@ gam all users signature
 
 This example reads the signature from a file:
 ```
-gam user bob@example.com signature file bobs-html-sig.txt
+gam user bob@example.com signature file bobs-sig.txt
+```
+
+This example reads the signature from an HTML file:
+```
+gam user sue@example.com signature file sues-html-sig.html html
 ```
 ----
 
