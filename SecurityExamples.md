@@ -213,7 +213,7 @@ gam user charles delete backupcodes
 ---
 
 
-## Two Step Verification Status
+# Two Step Verification Status
 
 ### Syntax
 ```
