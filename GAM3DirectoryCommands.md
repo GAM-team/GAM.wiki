@@ -148,7 +148,7 @@ Updates the rich profile information for a user at the same time the user is cre
 This example will set multiple organizations, addresses, relations, managers and phones for the user.
 
 ```
-gam.py update user jsmith@acme.org
+gam update user jsmith@acme.org
  relation manager admin@acme.org
  relation spouse psmith@mymail.com
  externalID employeeID 1234567
