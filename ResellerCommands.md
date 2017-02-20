@@ -1,3 +1,4 @@
+- [Overview](#overview)
 - [Create A Resold Customer](#create-a-resold-customer)
 - [Update A Resold Customer](#update-a-resold-customer)
 - [Get Info About A Resold Customer](#get-info-about-a-resold-customer)
@@ -5,6 +6,10 @@
 - [Update A Resold Subscription](#update-a-resold-subscription)
 - [Get Info About Resold Subscriptions](#get-info-about-resold-subscriptions)
 - [Delete A Resold Subscription](#delete-a-resold-subscription)
+- [Perform Admin Actions For A Resold Customer)[#perform-admin-actions-for-a-resold-customer]
+
+# Overview
+GAM 4.12 and newer support the G Suite Reseller API. To use these GAM commands, you must authorize GAM using a reseller account.
 
 # Create A Resold Customer
 ## Syntax
@@ -170,5 +175,29 @@ Delete's a resold subscription for a customer. The domain argument specifies the
 This example cancels Chrome Device Management for acme.com.
 ```
 gam delete resoldsubscription acme.com Google-Chrome-Device-Management cancel
+```
+----
+
+# Perform Admin Actions For A Resold Customer
+## Syntax
+```
+export CUSTOMER_ID=<customer id>
+gam print users
+```
+If your customer has authorized you to [perform actions on their behalf in the admin console](https://support.google.com/work/reseller/answer/6182366?hl=en), you can perform some of these actions via GAM. When authorized as your admin account, use the "gam info resoldcustomer <domain>" command to learn the customerId of the customer. Then set the CUSTOMER_ID environment variable to that value. Once, set GAM admin commands you run will act against the customer's G Suite account instead of your reseller account.
+
+## Example
+This example allows you to act on behalf of acme.com and create a new admin for acme.com.
+```
+gam info resoldcustomer acme.com
+ customerDomainVerified: False
+ alternateEmail: acmecorp@gmail.com
+ customerDomain: acme.com
+ ...
+ ...
+ customerId: C03rqrnca
+
+export CUSTOMER_ID=C03rqrnca
+gam create user admin@acme.com firstname Admin lastname User password Sup3rS3cr3t admin on
 ```
 ----
