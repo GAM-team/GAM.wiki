@@ -6,7 +6,7 @@
 - [Update A Resold Subscription](#update-a-resold-subscription)
 - [Get Info About Resold Subscriptions](#get-info-about-resold-subscriptions)
 - [Delete A Resold Subscription](#delete-a-resold-subscription)
-- [Perform Admin Actions For A Resold Customer)[#perform-admin-actions-for-a-resold-customer]
+- [Perform Admin Actions For A Resold Customer](#perform-admin-actions-for-a-resold-customer)
 
 # Overview
 GAM 4.12 and newer support the G Suite Reseller API. To use these GAM commands, you must authorize GAM using a reseller account.
