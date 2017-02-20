@@ -38,7 +38,7 @@
   - [Deleting a delegate](#deleting-a-delegate)
   - [Print delegates](#print-delegates)
   - [Show delegates](#show-delegates)
-- [Managing S/MIME Certificates](#managing-smime-certificates
+- [Managing S/MIME Certificates](#managing-smime-certificates)
   - [Adding S/MIME Certificates](#adding-smime-certificates)
   - [Updating S/MIME Certificates](#updating-smime-certificates)
   - [Deleting S/MIME Certificates](#deleting-smime-certificates)
