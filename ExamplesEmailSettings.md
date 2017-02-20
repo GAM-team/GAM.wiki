@@ -46,6 +46,7 @@
   - [Getting Profile Photos](#getting-profile-photos)
   - [Deleting Profile Photos](#deleting-profile-photos)
 - [Managing User Email](#managing-user-email)
+  - [Modifying User Emails](#modifying-user-emails)
   - [Deleting or Trashing User Emails](#deleting-or-trashing-user-email)
 - [Print/Show User Gmail Profile](#print-show-user-gmail-profile)
   - [Print User Gmail Profile](#print-user-gmail-profile)
@@ -632,13 +633,33 @@ This example will delete the profile photo for all members of the group named ab
 gam group abused-the-system delete photo
 ```
 
-# Managing User Email
-## Deleting Or Trashing User Email
+
+# Managing User Emails
+## Modifying User Emails
 ### Syntax
 ```
-gam user <username>|group <groupname>|ou <ouname>|all users delete|trash messages query <gmail search> [doit] [max_to_delete <number>]
+gam user <username>|group <groupname>|ou <ouname>|all users modify messages|threads query <gmail search> [doit] [maxtomodify <number>] [addlabel <label>] [removelabel <label>] 
 ```
-Delete or move to trash messages for a user or group of users. The query parameter is required and uses Gmail search syntax. See the [Advanced Gmail Search help article](https://support.google.com/mail/answer/7190?hl=en) for some tips on complex searches. By default, GAM will not delete/trash any messages for users, it only shows what messages will be deleted. The doit parameter is needed to tell GAM to actually perform the delete/trash operation. By default, GAM will only delete one matching message per a user. If more than one message matches the search query, GAM will refuse to delete ANY messages. The max_to_delete parameter sets the maximum number of messages that GAM should delete per-user. If the search matches more messages than max_to_delete, NO messages will be deleted for that user.
+Modify user Gmail messages or threads. If you specify messages, the search will be done against individual messages and only individual messages that match the query will be modified. If you specify threads then all messages in all threads that match the query will be modified. The addlabel argument specifies labels that should be added to matching messages/threads. The removelabel argument specifies labels that should be added to matching messages/threads. The query parameter is required and uses Gmail search syntax. See the [Advanced Gmail Search help article](https://support.google.com/mail/answer/7190?hl=en) for some tips on complex searches. By default, GAM will not modify any messages/threads for users. The doit parameter is needed to tell GAM to actually perform the modify operation. By default, GAM will only modify one matching message/thread per a user. If more than one message matches the search query, GAM will refuse to modify ANY messages. The maxtomodify parameter sets the maximum number of messages that GAM should modify per-user.
+
+### Example
+This example moves all matching messages to the Spam folder.
+```
+gam user joe@acme.com modify messages query 'subject:"buy viagra"' addlabel SPAM removelabel INBOX doit maxtomodify 10
+```
+
+This example marks all messages from president@acme.com as Important and Starred.
+```
+gam all users modify messages query from:president@acme.com addlabel IMPORTANT addlabel STARRED doit maxtomodify 500
+```
+----
+
+## Deleting, Trashing or Untrashing User Emails
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users delete|trash|untrash messages|threads query <gmail search> [doit] [max_to_modify <number>]
+```
+Delete or move to trash messages or threads for a user or group of users. If you specify messages, the search will be done against individual messages and only individual messages that match the query will be deleted/trashed/undeleted. If you specify threads then all messages in all threads that match the query will be deleted/trashed/undeleted. The query parameter is required and uses Gmail search syntax. See the [Advanced Gmail Search help article](https://support.google.com/mail/answer/7190?hl=en) for some tips on complex searches. By default, GAM will not delete/trash/untrash any messages for users, it only shows what messages will be impacted. The doit parameter is needed to tell GAM to actually perform the delete/trash/untrash operation. By default, GAM will only impact one matching message per a user. If more than one message matches the search query, GAM will refuse to modify ANY messages. The max_to_modify parameter sets the maximum number of messages that GAM should modify per-user. If the search matches more messages than max_to_delete, NO messages will be deleted for that user.
 
 ### Examples
 This example gets a count of how many messages a user has with PDF attachments but doesn't actually do anything to them.
@@ -649,6 +670,11 @@ gam user joe@acme.org delete messages query filename:pdf
 This example will delete the message that has this exact [RFC822 Message ID header](https://support.google.com/groups/answer/75960?hl=en) for all users. Only one message at most will be deleted for all users (they should have only one copy). This example is useful if an email is sent to a large number of people and you wish to remove it from their mailbox quickly.
 ```
 gam all users delete messages query rfc822msgid:CAGoYzwvzepSfbHB8mBoOx4VqsiotTmRjvBSFjz8NMg2VXeHTrA@mail.gmail.com doit
+```
+
+This example will trash the thread that has a message from internal.leaker@gmail.com. This means that if users have replied to the message or forwarded it, those messages should also be deleted from the user mailbox.
+```
+gam all users delete threads query from:internal.leaker@gmail.com maxtodelete 10 doit
 ```
 
 This example will trash all messages older than 7 years for members of the group. **BE CAREFUL!** There is no undo button. This command could be run on a regular basis (once a day or so) in order to ensure messages older than 7 years are trashed for the user.
