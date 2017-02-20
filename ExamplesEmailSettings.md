@@ -38,7 +38,7 @@
   - [Deleting a delegate](#deleting-a-delegate)
   - [Print delegates](#print-delegates)
   - [Show delegates](#show-delegates)
-- [Managing User S/MIME Certificates]
+- [Managing S/MIME Certificates](#managing-smime-certificates
   - [Adding S/MIME Certificates](#adding-smime-certificates)
   - [Updating S/MIME Certificates](#updating-smime-certificates)
   - [Deleting S/MIME Certificates](#deleting-smime-certificates)
@@ -584,6 +584,41 @@ gam user jim@acme.com add smime file jim.pfx password p@ssw3rd default
 gam user <email> update smime [id <id>] [sendas <email>] <default>
 ```
 Updates a S/MIME certificate for a user. Currently the only update operation is to mark the certificate as the default. The id argument specifies the id of the S/MIME certificate to update. If ID is not specified then all existing certificates will be listed. The sendas argument specifies the sendas address which owns the certificate to be updated. If sendas is not specified, the user's primary address is assumed. The default argument updates the selected certificate to be the default. Currently default is required since it's the only update operation.
+
+### Example
+This example sets a certificate to be the default for John's primary address.
+```
+gam user john@acme.com update smime id 84833830 default
+```
+----
+
+## Deleting S/MIME Certificates
+### Syntax
+```
+gam user <email> delete smime <id <id>> [sendas <email>]
+```
+Deletes a S/MIME certificate for a user. The id argument specfies which S/MIME certificate should be deleted. The optional sendas argument specifies the sendas address which the certificate is associated with. If sendas is not specified then the user's primary address is used.
+
+### Example
+This example delete's the user's certificate.
+```
+gam user john@acme.com delete smime id 34394348349
+```
+----
+
+## Show/Print S/MIME Certificates
+### Syntax
+```
+gam user <email> show|print smime primaryonly todrive
+```
+Show or print the S/MIME certificates of the specified user(s). Show displays the certificates on the screen while print outputs CSV format. The optional argument primaryonly skips looking up additional sendas addresses for user and only pulls certificates associated with the user's primary address. The optional argument todrive specifies that printed output should be uploaded to a Google Drive Spreadsheet instead of displaying the CSV to the screen.
+
+### Example
+This example creates a spreadsheet with all user primary certificates.
+```
+gam all users print smime primaryonly todrive
+```
+----
 
 <h1>Hiding/Unhiding users from the domain contacts</h1>
 Individual user profiles can be hidden/unhidden from the domain contacts list (sometimes called the Global Address List or GAL).<br>
