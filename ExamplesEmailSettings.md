@@ -38,6 +38,11 @@
   - [Deleting a delegate](#deleting-a-delegate)
   - [Print delegates](#print-delegates)
   - [Show delegates](#show-delegates)
+- [Managing User S/MIME Certificates]
+  - [Adding S/MIME Certificates](#adding-smime-certificates)
+  - [Updating S/MIME Certificates](#updating-smime-certificates)
+  - [Deleting S/MIME Certificates](#deleting-smime-certificates)
+  - [Show/Print S/MIME Certificates](#show-print-smime-certificates)
 - [Hiding/Unhiding users from the domain contacts](#hidingunhiding-users-from-the-domain-contacts)
   - [Changing a users profile to hidden/unhidden](#changing-a-users-profile-to-hiddenunhidden)
   - [Showing users profile hidden/unhidden status](#showing-users-profile-hiddenunhidden-status)
@@ -557,7 +562,28 @@ This example shows delegates for users in the technology group.
 ```
 gam group technology show delegates
 ```
+----
+# Managing S/MIME Certificates
+## Adding S/MIME Certificates
+### Syntax
+```
+gam user <email> add smime <file <filename>> <password <password>> [default] [sendas <email>]
+```
+Uploads an S/MIME certificate for the user. The file argument specifies the local file which contains the S/MIME Certificate to be uploaded. The password argument specifies the password used to encrypt the S/MIME certificate. The optional argument default specifies that if user has multiple certificates for this sendas, this one should be the default. The optional argument sendas specifies the sendas email address that the S/MIME certificate should be used with. If sendas is not specified, the user's primary address is assumed.
 
+### Example
+This example uploads the file jim.pfx for Jim and marks it as default.
+```
+gam user jim@acme.com add smime file jim.pfx password p@ssw3rd default
+```
+----
+
+## Updating S/MIME Certificates
+### Syntax
+```
+gam user <email> update smime [id <id>] [sendas <email>] <default>
+```
+Updates a S/MIME certificate for a user. Currently the only update operation is to mark the certificate as the default. The id argument specifies the id of the S/MIME certificate to update. If ID is not specified then all existing certificates will be listed. The sendas argument specifies the sendas address which owns the certificate to be updated. If sendas is not specified, the user's primary address is assumed. The default argument updates the selected certificate to be the default. Currently default is required since it's the only update operation.
 
 <h1>Hiding/Unhiding users from the domain contacts</h1>
 Individual user profiles can be hidden/unhidden from the domain contacts list (sometimes called the Global Address List or GAL).<br>
