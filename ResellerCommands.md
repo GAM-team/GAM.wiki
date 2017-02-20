@@ -4,6 +4,7 @@
 - [Create A Resold Subscription](#create-a-resold-subscription)
 - [Update A Resold Subscription](#update-a-resold-subscription)
 - [Get Info About Resold Subscriptions](#get-info-about-resold-subscriptions)
+- [Delete A Resold Subscription](#delete-a-resold-subscription)
 
 # Create A Resold Customer
 ## Syntax
@@ -155,5 +156,19 @@ subscriptions:
    subscriptionId: 86079802
    billingMethod: ONLINE
    customerId: C03rqrnca
+```
+----
+
+# Delete A Resold Subscription
+## Syntax
+```
+gam delete resoldsubscription <domain> <sku> <deletiontype>
+```
+Delete's a resold subscription for a customer. The domain argument specifies the domain of the customer. The SKU argument specifies the license SKU of the subscription. The deletiontype argument specifies the deletion type and can be one of cancel, downgrade, suspend or transfer_to_direct.
+
+## Example
+This example cancels Chrome Device Management for acme.com.
+```
+gam delete resoldsubscription acme.com Google-Chrome-Device-Management cancel
 ```
 ----
