@@ -1,7 +1,9 @@
 - [Create A Resold Customer](#create-a-resold-customer)
 - [Update A Resold Customer](#update-a-resold-customer)
-- [Get Info About a Resold Customer](#get-info-about-a-resold-customer)
-- [Delete A Resold Customer](#delete-a-resold-customer)
+- [Get Info About A Resold Customer](#get-info-about-a-resold-customer)
+- [Create A Resold Subscription](#create-a-resold-subscription)
+- [Update A Resold Subscription](#update-a-resold-subscription)
+- [Get Info About Resold Subscriptions](#get-info-about-resold-subscriptions)
 
 # Create A Resold Customer
 ## Syntax
@@ -61,3 +63,97 @@ gam info resoldcustomer acme.com
 ```
 ----
 
+# Create A Resold Subscription
+## Syntax
+```
+gam create resoldsubscription <domain> [dealcode <code>] [plan <plan>] [purchaseorderid <po>] [seats <number> [max]] [sku <sku>] [transfertoken <token]
+```
+Create a new subscription for a resold customer. The domain argument specifies the domain of the resold customer. The optional dealcode argument specifies a special dealcode provided by Google. The plan argument specifies the plan for the subscription and can be one of ANNUAL_MONTHLY_PAY, ANNUAL_YEARLY_PAY, FLEXIBLE and TRIAL. The seats arguments specifies the number of seats and (optional) max number of seats. The SKU argument specifies the license SKU for the subscription. [SKUs are listed in Google's documentation](https://developers.google.com/admin-sdk/reseller/v1/how-tos/products). The optional argument transfertoken indicates the customer already has Google subscriptions from another reseller or direct and has provided the transfer token. Transfer token generation is explained in [Google's help article](https://support.google.com/work/reseller/answer/6182435?hl=en).
+
+## Example
+This example creates a trial G Suite Basic subscription for acme.com
+```
+gam create resoldsubscription acme.com plan TRIAL seats 10 sku "G Suite Basic"
+```
+----
+
+# Update A Resold Subscription
+## Syntax
+```
+gam update resoldsubscription <domain> <sku> [activate] [suspend] [startpaidservice] [renewal <renewaltype>] [seats <number> [max]] [plan <plan> [seats <number> [max]] [purchaseorderid <po>] [dealcode <code>]]
+```
+Updates an existing subscription for a resold customer. The domain argument specifies the customer's domain. The SKU argument specifies the license SKU of the existing subscription. The optional arguments activate, suspend and startpaidservice change the status of the subscription as indicated. The optional argument renewal sets the renewal type of the subscription with possible values AUTO_RENEW_MONTHLY_PAY, AUTO_RENEW_YEARLY_PAY, CANCEL, RENEW_CURRENT_USERS_MONTHLY_PAY, RENEW_CURRENT_USERS_YEARLY_PAY or SWITCH_TO_PAY_AS_YOU_GO. The optional argument seats sets the number of seats as well as an optional max number of seats. The optional argument plan changes the subscription plan. Plan types include ANNUAL_MONTHLY_PAY, ANNUAL_YEARLY_PAY, FLEXIBLE and TRIAL. When modifying the plan you must also set seats and can optional set purchaseorderid and dealcode.
+
+## Example
+This example suspend's acme.com's G Suite Basic trial
+```
+gam update resoldsubscription acme.com "G Suite Basic" suspend
+```
+----
+
+# Get Info About Resold Subscriptions
+## Syntax
+```
+gam info resoldsubscriptions <domain> [transfertoken <token>]
+```
+Prints detailed information about a resold customer's subscriptions. The domain argument specifies the domain of the customer. The optional argument transfertoken indicates the customer already has Google subscriptions from another reseller or direct and has provided the transfer token. Transfer token generation is explained in [Google's help article](https://support.google.com/work/reseller/answer/6182435?hl=en).
+
+## Example
+This example shows the subscriptions for acme.com.
+```
+gam info resoldsubscriptions acme.com
+
+subscriptions: 
+
+   status: ACTIVE
+   skuId: Google-Apps-For-Business
+   trialSettings: 
+
+    trialEndTime: 1488403594252
+    isInTrial: True
+   resourceUiUrl: https://www.google.com/a/cpanel/acme.com/AdminHome#DomainSettings/notab=1&subtab=subscriptions
+   creationTime: 1485811594377
+   customerDomain: acme.com
+   plan: 
+
+    planName: TRIAL
+    isCommitmentPlan: False
+   seats: 
+
+    maximumNumberOfSeats: 10
+    licensedNumberOfSeats: 1
+   subscriptionId: 86064838
+   billingMethod: ONLINE
+   customerId: C03rqrnca
+
+   renewalSettings: 
+
+    renewalType: SWITCH_TO_PAY_AS_YOU_GO
+   skuId: Google-Chrome-Device-Management
+   trialSettings: 
+
+    trialEndTime: 1486223725958
+    isInTrial: False
+   resourceUiUrl: https://www.google.com/a/cpanel/acme.com/AdminHome#DomainSettings/notab=1&subtab=subscriptions
+   purchaseOrderId: 1234
+   creationTime: 1485824537320
+   customerDomain: acme.com
+   status: ACTIVE
+   plan: 
+
+    planName: ANNUAL
+    commitmentInterval: 
+
+     endTime: 1517759725958
+     startTime: 1486223725958
+    isCommitmentPlan: True
+   seats: 
+
+    numberOfSeats: 11
+    maximumNumberOfSeats: 50000
+    licensedNumberOfSeats: 11
+   subscriptionId: 86079802
+   billingMethod: ONLINE
+   customerId: C03rqrnca
+```
+----
