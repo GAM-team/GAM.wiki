@@ -8,12 +8,24 @@ GAM supports the licenses listed in the "Product SKU ID" column of [Google's Doc
 
 | license                  | abbreviation  |
 |--------------------------|---------------|
-| Google-Apps-For-Business |  gafw or apps |
-| Google-Apps-Unlimited    | gau           |
-| Google-Apps-For-Postini  | gams          |
-| Google-Vault             | vault         |
-| Google-Vault-Former-Employee | vfe       |
-
+| G Suite Basic |  gsuitebasic |
+| G Suite Business    | gsuitebusiness           |
+| G Suite Message Security  | postini          |
+| G Suite Lite | gsuitelite                      |
+| G Suite Enterprise | gsuiteenterprise          |
+| G Suite Government | gsuitegov          |
+| Google Vault             | vault         |
+| Google Vault Former Employee | vfe       |
+| Google Drive Storage 20gb | 20gb |
+| Google Drive Storage 50gb | 50gb |
+| Google Drive Storage 200gb | 200gb |
+| Google Drive Storage 1tb | 1tb |
+| Google Drive Storage 2tb | 2tb |
+| Google Drive Storage 4tb | 4tb |
+| Google Drive Storage 8tb | 8tb |
+| Google Drive Storage 16tb | 16tb |
+| Google Coordinate | coordinate |
+| Google Chrome Device Management | cdm |
 # Adding a License for Users
 ## Syntax
 ```
