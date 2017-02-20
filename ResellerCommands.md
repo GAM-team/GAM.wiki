@@ -7,6 +7,7 @@
 - [Get Info About Resold Subscriptions](#get-info-about-resold-subscriptions)
 - [Delete A Resold Subscription](#delete-a-resold-subscription)
 - [Perform Admin Actions For A Resold Customer](#perform-admin-actions-for-a-resold-customer)
+- [Perform User Data Actions For A Resold Customer](#perform-user-data-actions-for-a-resold-customer)
 
 # Overview
 GAM 4.12 and newer support the G Suite Reseller API. To use these GAM commands, you must authorize GAM using a reseller account.
@@ -201,3 +202,11 @@ export CUSTOMER_ID=C03rqrnca
 gam create user admin@acme.com firstname Admin lastname User password Sup3rS3cr3t admin on
 ```
 ----
+
+# Perform User Data Actions For A Resold Customer
+## Syntax
+```
+gam user <email> check serviceaccount
+gam user <email> add drivefile localfile <filepath>
+```
+If your customer authorizes your service account, you can perform user data actions for your customer such as managing Gmail, Drive and Calendar. Use the gam user <email> check serviceaccount command to see if your service account has rights to manage customer user data. Follow the provided instructions to configure authorization. Then run regular user data GAM commands.
