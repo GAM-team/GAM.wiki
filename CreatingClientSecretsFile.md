@@ -76,7 +76,8 @@ This step requires a domain super-admin account or an account with delegated Sec
     1. click the `Create` button<br />
 ![gam-82a](https://cloud.githubusercontent.com/assets/1683475/14229633/ad94f22e-f8fd-11e5-9e9e-2c2724baa41a.png)
     1. when it says your service account has no role, just click "Create without a role".
-    1. a file download will start automatically.  Save the file to the same folder as GAM.exe or GAM.py and rename the file to *`oauth2service.json`*<br />
+    1. a file download will start automatically.  Save the file to the same folder as GAM.exe or GAM.py and rename the file to *`oauth2service.json`*.  Note the message that says this is your only chance to save this key.  You will not ever get another opportunity to download it, and if you lose the file, you'll need to generate a new key.  The "Download JSON"
+ button this page does not download the same type of file.<br />
 ![gam19](https://cloud.githubusercontent.com/assets/1683475/11096321/07bd277c-885f-11e5-9aeb-07df368265e2.png)
     1. in the pop-up dialog, click `Close`
   1. There are now two sections in the screen - `OAuth 2.0 client IDs` and `Service account keys`.  At the far right of the `Service account keys` section, click on `Manage service accounts`.
