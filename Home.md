@@ -66,6 +66,8 @@ to get started.
 
 That's it! GAM is now setup and ready to run.
 
+**Note :** If you're getting a 401 error "client not found" from Google OAuth Authorisation, please check that the client_secrets.json file inside your gam directory matches your GSuite API client id and customer secrets (recursive creation of projects creates new files on the filesystem instead of overwriting the default one)
+
 # Running GAM for the First Time
 Open a command prompt, shell or terminal on your computer. On Windows, you can do this by going to Start -> Programs -> Accessories -> Command Prompt. Now run:
 
