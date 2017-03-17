@@ -46,7 +46,7 @@ Tokens for admin@acme.com:
   https://www.googleapis.com/auth/drive.file
   https://www.googleapis.com/auth/admin.directory.group
   https://apps-apis.google.com/a/feeds/calendar/resource/
- displayText: Dito GAM
+ displayText: GAM
  userKey: 105809295792492927768
 ```
 
