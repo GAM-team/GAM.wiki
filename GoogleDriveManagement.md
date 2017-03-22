@@ -333,6 +333,7 @@ This example changes the name of Team Drive ID dfdfaskfd23 to "2016 Sales Report
 ```
 gam user jsalesguy@acme.com update teamdrive dfdfaskfd23 name "2016 Sales Reports"
 ```
+----
 ## Delete Team Drives
 ### Syntax
 ```
@@ -343,9 +344,10 @@ Deletes the Team Drive specified by the id argument.
 ### Example
 This example deletes the dfdfaskfd23 Team Drive
 ```
+----
 gam user jsalesguy@acme.com delete teamdrive dfdfaskfd23
 ```
-
+----
 ## Showing/Printing Team Drives
 ### Syntax
 ```
