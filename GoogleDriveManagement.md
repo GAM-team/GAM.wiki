@@ -16,7 +16,7 @@
   - [Creating Team Drives](#creating-team-drives)
   - [Updating Team Drives](#updating-team-drives)
   - [Deleting Team Drives](#deleting-team-drives)
-  - [Showing/Printing Team Drives](#showing-printing-team-drives)
+  - [Showing/Printing Team Drives](#showingprinting-team-drives)
 
 GAM now supports Google Drive Management with the ability to add, update, view and delete Drive files and folders for users as well as adding, updating, viewing and deleting file and folder permissions.
 
@@ -334,7 +334,7 @@ This example changes the name of Team Drive ID dfdfaskfd23 to "2016 Sales Report
 gam user jsalesguy@acme.com update teamdrive dfdfaskfd23 name "2016 Sales Reports"
 ```
 ----
-## Delete Team Drives
+## Deleting Team Drives
 ### Syntax
 ```
 gam user <email> delete teamdrive <id>
