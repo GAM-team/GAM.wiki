@@ -12,7 +12,11 @@
   - [Adding permissions to a file/folder for a user](#adding-permissions-to-a-filefolder-for-a-user)
   - [Updating permissions to a file/folder for a user](#updating-permissions-to-a-filefolder-for-a-user)
   - [Removing permissions to a file/folder for a user](#removing-permissions-to-a-filefolder-for-a-user)
-- [Add Resources Folder in My Drive for Users - EDU](#add-resources-folder-in-my-drive-for-users---edu)
+- [Managing Team Drives](#managing-team-drives)
+  - [Creating Team Drives](#creating-team-drives)
+  - [Updating Team Drives](#updating-team-drives)
+  - [Deleting Team Drives](#deleting-team-drives)
+  - [Showing/Printing Team Drives](#showing-printing-team-drives)
 
 GAM now supports Google Drive Management with the ability to add, update, view and delete Drive files and folders for users as well as adding, updating, viewing and deleting file and folder permissions.
 
@@ -300,12 +304,57 @@ This example removes Sally's access to Tim's file
 ```
 gam user tim@acme.org delete drivefileacl 0B8aCWH-xLi2NckxXOEp5REUtNEE sally@acme.org
 ```
+# Managing Team Drives
+GAM 4.2 and newer support Team Drive Management. You can create, update, delete and list Team Drives for users. Team Drives can be shared in the same way [Google Drive Files/Folders are shared](#managing-google-drive-permissions-for-users).
 
-#Add Resources Folder in My Drive for Users - EDU
-Adds a shared drive folder to a user's "My Drive" (root). This is helpful for EDU when administration would like to share Files, Docs, etc. in a central place for the user. 
+## Creating Team Drives
+### Syntax
+```
+gam user <email> add teamdrive <name>
+```
+Creates a new Team Drive. The name argument specifies the name of the Team Drive. The specified user will be the first organizer.
 
 ### Example
-This example adds a shared folder to a user's My Drive.
+This example creates a "Sales Reports" Team Drive and makes jsalesguy@acme.com the first organizer of the Drive.
 ```
-gam user targetUser@domain.org update drivefile id  0B8aCWH-xLi2NckxXOEp5REUtNEE parentid root
+gam user jsalesguy@acme.com add teamdrive "Sales Reports"
+```
+----
+
+## Updating Team Drives
+### Syntax
+```
+gam user <email> update teamdrive <id> [name <name>]
+```
+Updates the Team Drive specified by the id argument. The only field that can currently be updated is the Team Drive's name.
+
+### Example
+This example changes the name of Team Drive ID dfdfaskfd23 to "2016 Sales Reports"
+```
+gam user jsalesguy@acme.com update teamdrive dfdfaskfd23 name "2016 Sales Reports"
+```
+## Delete Team Drives
+### Syntax
+```
+gam user <email> delete teamdrive <id>
+```
+Deletes the Team Drive specified by the id argument.
+
+### Example
+This example deletes the dfdfaskfd23 Team Drive
+```
+gam user jsalesguy@acme.com delete teamdrive dfdfaskfd23
+```
+
+## Showing/Printing Team Drives
+### Syntax
+```
+gam <users> print|show teamdrives [todrive]
+```
+Prints to CSV or screen the Team Drives the given user(s) can access. The print argument will output CSV format or, if todrive is specified, a Google Sheet. The show argument will output a user-legible list of Team Drives to the screen.
+
+### Example
+This example creates a Google Sheet of the Team Drives accessible to all users in the domain. It will require at least 1 API call per-user.
+```
+gam all users print teamdrives todrive
 ```
