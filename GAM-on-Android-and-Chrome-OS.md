@@ -1,4 +1,4 @@
-1. Install GNURoot Debian from Play Store.
+1. Install [GNURoot Debian](https://play.google.com/store/apps/details?id=com.gnuroot.debian) from Play Store.
 1. On first startup, GNURoot will initialize a whole bunch of stuff,  let it do it’s thing.
 1. Run
 
