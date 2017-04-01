@@ -6,6 +6,7 @@
 - [Print All Domains and Domain Aliases](#print-all-domains-and-domain-aliases)
 - [Print Mobile Devices](#print-mobile-devices)
 - [Print Chrome OS Devices](#print-chrome-os-devices)
+- [Print Chrome OS Device Activity](#print-chrome-os-device-activity)
 - [Print Licenses](#print-licenses)
 - [Reports](#reports)
   - [User Report](#users-report)
@@ -161,6 +162,19 @@ gam print cros query "user:jsmith@acme.org"
 
 ---
 
+# Print Chrome OS Device Activity
+### Syntax
+```
+gam print crosactivity [query <query>] [todrive] [times] [users] [start <yyyy-mm-dd>] [end <yyyy-mm-dd>]
+```
+Print information about Chrome OS device activity and recent users. Outputs one line per device per daily usage and one line per device with recent users. The optional parameter `query` specifies a query to perform, limiting the results to matching devices. The query format is described in Google's [help article](http://support.google.com/chrome/a/bin/answer.py?hl=en&answer=1698333). The optional `todrive` argument will upload the CSV data to a Google Docs Spreadsheet file in the Administrators Google Drive rather than displaying it locally. The optional times and users arguments specify whether only times or users should be output. By default, both times and users are included in the CSV output. The optional start and end date parameters specify the oldest and newest activity dates that should be included in the output, be default all dates returned by the API are included (usually max 14 entries).
+
+### Example
+This example prints all Chrome OS activity times to a spreadsheet.
+```
+gam print crosactivity todrive
+```
+----
 
 # Print Licenses
 ### Syntax
