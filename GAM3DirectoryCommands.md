@@ -370,7 +370,7 @@ gam update group <group email> [name <Group Name>]
 ```
 modifying a groups name, description or email address. When changing a group's email address, the new address must not already be in use.
 
-When renaming a group, the group's old address is retained as an alias to ensure continuous mail delivery. (Note: verified on 2015-01-10.) If you prefer not to have the alias in place after the rename, you'll need to [Delete the Alias](ExamplesProvisioning#deleting-an-alias).
+When renaming a group, the group's old address is retained as an alias to ensure continuous mail delivery. (Note: verified on 2017-04-04.) If you prefer not to have the alias in place after the rename, you'll need to [Delete the Alias](ExamplesProvisioning#deleting-an-alias).
 
 
 If the Google Groups for Business (user-managed groups) service is enabled for the Google Apps domain, additional groups security settings are available and can be set with the same GAM command as described on the [Groups Settings page](GAM3GroupSettings#Updating__Group_Settings).
