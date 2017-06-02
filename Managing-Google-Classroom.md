@@ -167,7 +167,7 @@ removes the given email address from the course as a student or teacher.
 ### Example
 This example removes John from the course.
 ```
-gam update course the-republic-s01 remove student john@athens.edu
+gam course the-republic-s01 remove student john@athens.edu
 ```
 ----
 
