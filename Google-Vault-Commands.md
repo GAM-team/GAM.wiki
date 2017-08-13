@@ -63,7 +63,9 @@ matterId: 3ce96012-4598-4bc6-96c5-603a47420965
 ----
 
 ## Deleting Matters
-For details, see [Updating Matters](#updating-matters) and [Google's help article](https://support.google.com/vault/answer/2462419). Matters must be closed before they can be deleted.
+
+
+See [Updating Matters](#updating-matters) and [Google's help article](https://support.google.com/vault/answer/2462419). Matters must be closed before they can be deleted.
 ----
 
 ## Printing Matters
