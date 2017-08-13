@@ -1,0 +1,13 @@
+- [Vault Matters](#vault-matters)
+  - [Creating Matters](#creating-matters)
+  - [Updating Matters](#updating-matters)
+  - [Getting Info About A Matter](#getting-info-about-a-matter)
+  - [Deleting Matters](#deleting-matters)
+  - [Printing Matters](#printing-matters)
+- [Vault Holds](#vault-holds)
+  - [Creating Holds](#creating-holds)
+  - [Updating Holds](#updating-holds)
+  - [Deleting Holds](#deleting-holds)
+  - [Getting Info About A Hold](#getting-info-about-a-hold)
+  - [Printing Holds](#printing-holds)
+
