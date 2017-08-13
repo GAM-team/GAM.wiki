@@ -24,6 +24,7 @@ This example creates a new matter regarding rgeller's sandwich
 ```
 gam create vaultmatter name "My Sandwich" description "Concerning the 9/3/17 investigation of rgeller's sandwich"
 ```
+----
 
 ## Updating Matters
 ### Syntax
@@ -32,5 +33,49 @@ gam update vaultmatter <nameOrId> [name <name>] [description <description>] [add
 ```
 Updates the given matter. nameOrId should be the matter's name or unique ID prefixed with "uid:". The optional arguments name and description specify a new name and/or description for the matter. The optional arguments addcollaborators and removecollaborators specify comma separated lists of users to add/remove from the matter management. The optional argument action specifies an action to take on the matter (close, reopen, delete, undelete).
 
+### Example
+This example updates the sandwich matter.
+```
+gam update vaultmatter "My Sandwich" addcollaborators "cbing@acme.com,joeyt@acme.com"
+```
+----
 
+## Getting Info About a Matter
+### Syntax
+```
+gam info vaultmatter <nameOrId>
+```
+Retrieves information about the vaultmatter specified by nameOrId. If the matter unique ID is specified it should be prefixed by "uid:".
 
+### Example
+This example shows details about the "My Sandwich" matter.
+```
+gam info matter "My Sandwich"
+matterId: 3ce96012-4598-4bc6-96c5-603a47420965
+ matterPermissions: 
+   role: OWNER
+   email: rgeller@acme.com
+   accountId: 101937355872607653089
+ state: OPEN
+ name: My Sandwich
+ description: Concerning the 9/3/17 investigation of rgeller's sandwich
+```
+----
+
+## Deleting Matters
+See [Updating Matters](#updating-matters) and [Google's help article](https://support.google.com/vault/answer/2462419). Matters must be closed before they can be deleted.
+----
+
+## Printing Matters
+### Syntax
+```
+gam print vaultmatters [todrive] [basic]
+```
+Outputs a CSV list of Vault Matters. The optional argument todrive specifies that a Google Spreadsheet should be created instead of outputting the CSV data. The optional argument basic specifies that less details (like collaborators) should be included in the output.
+
+### Example
+This example creates a Google Spreadsheet with basic information about all matters
+```
+gam print vaultmatters todrive basic
+```
+----
