@@ -80,3 +80,11 @@ This example creates a Google Spreadsheet with basic information about all matte
 gam print vaultmatters todrive basic
 ```
 ----
+
+# Vault Holds
+## Creating Holds
+### Syntax
+```
+gam create vaulthold <matter nameOrId> [name <nane>] [corpus mail|drive|groups] [query <query>] [accounts <emails>] [orgunit <orgunit>] [starttime YYYY-MM-DD] [endtime YYYY-MM-DD]
+```
+Creates a [Vault Hold](https://support.google.com/vault/answer/2473591). The required argument matter specifies the name or ID (prefixed with "uid:") of the matter with which the hold will be associated. The argument name specifies a name for the Vault Hold. The required argument corpus specifies the corpus of data for which the hold will apply and can be one of mail, drive or groups. The optional argument query specifies a query that will determine which data to hold. 
