@@ -17,6 +17,7 @@
  * [Managing Product Licenses](LicenseExamples)
  * [Managing Organizations](ExamplesOrganizations)
  * [OAuth Authentication Related Commands](OAuthKeyManagement)
+ * [Vault Commands (Google-Vault-Commands)
  * [*OLD* Admin Settings](AdminSettingsExamples#about-admin-settings)
  * [*OLD* Auditing User Accounts](ExamplesAccountAuditing#about-google-apps-audits)
 * [Bulk Operations](BulkOperations)
