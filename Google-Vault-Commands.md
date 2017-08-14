@@ -134,7 +134,6 @@ Prints information about a given hold. The required argument matter specifies th
 ### Example
 This example displays information about a hold
 ```
-```
 gam.py info hold uid:3w261t744tsa0u matter uid:fd2860ad-4790-4d6f-9d15-a7cbea11dfaf
 
  updateTime: 2017-06-28T19:02:37.665Z
