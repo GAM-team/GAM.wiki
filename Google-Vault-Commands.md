@@ -85,6 +85,83 @@ gam print vaultmatters todrive basic
 ## Creating Holds
 ### Syntax
 ```
-gam create vaulthold <matter nameOrId> [name <nane>] [corpus mail|drive|groups] [query <query>] [accounts <emails>] [orgunit <orgunit>] [starttime YYYY-MM-DD] [endtime YYYY-MM-DD]
+gam create vaulthold <matter nameOrId> [name <name>] [corpus mail|drive|groups] [query <query>] [accounts <emails>] [orgunit <orgunit>] [starttime YYYY-MM-DD] [endtime YYYY-MM-DD]
 ```
-Creates a [Vault Hold](https://support.google.com/vault/answer/2473591). The required argument matter specifies the name or ID (prefixed with "uid:") of the matter with which the hold will be associated. The argument name specifies a name for the Vault Hold. The required argument corpus specifies the corpus of data for which the hold will apply and can be one of mail, drive or groups. The optional argument query specifies a query that will determine which data to hold. 
+Creates a [Vault Hold](https://support.google.com/vault/answer/2473591). The required argument matter specifies the name or ID (prefixed with "uid:") of the matter with which the hold will be associated. The argument name specifies a name for the Vault Hold. The required argument corpus specifies the corpus of data for which the hold will apply and can be one of mail, drive or groups. The optional argument query specifies a query that will determine which data is held. If corpus type is drive, the only valid query is the string '{"includeTeamDriveFiles": true}'. If corpus type is gmail or groups, query should be a [valid search string](https://support.google.com/vault/answer/2474474). The optional arguments accounts and orgunit are mutually exclusive (you can't create a hold that covers both specific accounts and an orgunit). Accounts should be separated by commas. The optional arguments starttime and endtime specify the start/end date of the held data.
+
+### Example
+This example creates a hold of all Student Drive data
+```
+gam create vaulthold matter "My Sandwich" name "Hold All Student Drive Files" corpus drive query '{"includeTeamDriveFiles": true}' orgunit "/Students"
+```
+----
+
+## Updating Holds
+### Syntax
+```
+gam update hold <HoldNameOrId> <matter <MatterNameOrId>> [query <query>] [orgunit <orgunit>] [addaccounts <emails>] [removeaccounts <emails>] [starttime YYYY-MM-DD] [endtime YYYY-MM-DD]
+```
+Updates the specified Hold. The required argument matter specifies the matter which the hold is associated with. The optional argument query updates the query terms of the hold. The optional arguments orgunit, addaccounts and removeaccounts specify updates to the hold's orgunit or accounts. Once a matter is created, it cannot be changed from orgunit to accounts but you can change the orgunit or accounts being held. The optional arguments starttime and endtime specify new dates for the hold.
+
+### Example
+This example updates the hold for all student drive data to only cover drive data between the given dates.
+```
+gam update vaulthold "Hold All Student Drive Files" matter "My Sandwich" starttime 2017-01-01 endtime 2017-08-13
+```
+----
+
+## Deleting Holds
+### Syntax
+```
+gam delete vaulthold <HoldNameOrId> matter <MatterNameOrId>
+```
+Deletes the given hold. The required argument matter specifies the matter which the hold is associated with.
+
+### Example
+This example deletes the hold on student drive data
+```
+gam delete vaulthold "Hold All Student Drive Files" matter "My Sandwich"
+```
+----
+
+## Getting Info About A Hold
+### Syntax
+```
+gam info vaulthold <HoldNameOrId> matter <MatterNameOrId>
+```
+Prints information about a given hold. The required argument matter specifies the matter which the hold is associated with.
+
+### Example
+This example displays information about a hold
+```
+```
+gam.py info hold uid:3w261t744tsa0u matter uid:fd2860ad-4790-4d6f-9d15-a7cbea11dfaf
+
+ updateTime: 2017-06-28T19:02:37.665Z
+ name: Broken Arrow
+ accounts: 
+   holdTime: 2017-06-28T19:02:39.051Z
+   email: me@u.jaylee.us
+   accountId: 101937355872607653089
+ query: 
+  mailQuery: 
+   endTime: 2014-05-12T00:00:00Z
+   terms: subject:BrokenArrow
+   startTime: 2012-08-01T00:00:00Z
+ corpus: MAIL
+ holdId: 3w261t744tsa0u
+```
+----
+
+## Printing Holds
+### Syntax
+```
+gam print vaultholds [matters <matters>] [todrive]
+```
+Outputs CSV information about holds. By default, GAM will retrieve the holds for all open matters. The optional argument matters specifies a comma seperated list of matters for which holds should be retrieved. The optional argument todrive creates a Google Spreadsheet of the data rather than CSV output.
+
+### Example
+This example creates a spreadsheet of all hold data
+```
+gam print vaultholds todrive
+```
