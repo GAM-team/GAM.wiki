@@ -63,8 +63,15 @@ matterId: 3ce96012-4598-4bc6-96c5-603a47420965
 ----
 
 ## Deleting Matters
+### Syntax
 See [Updating Matters](#updating-matters) and [Google's help article](https://support.google.com/vault/answer/2462419). Matters must be closed before they can be deleted.
 
+### Example
+This example closes a matter and then deletes it. Note that you may prefer to just keep matters closed rather than deleting them.
+```
+gam update matter "My Sandwich" action close
+gam update matter "My Sandwich" action delete
+```
 ----
 
 ## Printing Matters
