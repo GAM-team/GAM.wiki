@@ -56,6 +56,18 @@ or if you wanted to prevent regular member users from leaving any of your Google
 gam print groups | gam csv - gam update group ~Email who_can_leave_group ALL_MANAGERS_CAN_LEAVE
 ```
 
+When GAM sees an argument named something like:
+
+~Variable
+
+it will replace the entire argument with the Variable column value from the CSV row.
+
+~~Variable~~ is partial replacement. So if you used:
+
+"/Students/~~Description~~"
+
+it should combine /Students/ with the variable in the Description column.
+
 ## Using A Text File to Batch Run GAM Commands
 Sometimes you have a text file with a whole bunch of GAM commands you want to run in a batch. You can do this with the batch command:
 ```
