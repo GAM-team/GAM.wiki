@@ -62,9 +62,9 @@ When GAM sees an argument named something like:
 
 it will replace the entire argument with the Variable column value from the CSV row.
 
-~~ Variable ~~ <without the space between the ~'s, GitHub is treating 2 ~ as a Strike Through formatting> is partial replacement. So if you used:
+~~ Variable ~~ <without the space between the variable and the ~'s, GitHub is treating this as a Strike Through formatting> is partial replacement. So if you used:
 
-"/Students/~ ~ Description ~ ~" <without the space between the ~'s, GitHub is treating 2 ~ as a Strike Through formatting>
+"/Students/~~ Description ~~" <without the space between the variable and the ~'s, GitHub is treating this as a Strike Through formatting>
 
 it should combine /Students/ with the variable in the Description column.
 
