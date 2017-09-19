@@ -62,11 +62,9 @@ When GAM sees an argument named something like:
 
 it will replace the entire argument with the Variable column value from the CSV row.
 
-~~ Variable ~~ <without the space between the variable and the ~'s, GitHub is treating this as a Strike Through formatting> is partial replacement. So if you used:
+\~\~Variable\~\~ is partial replacement. So if you used:
 
-"/Students/~~ Description ~~" <without the space between the variable and the ~'s, GitHub is treating this as a Strike Through formatting>
-
-it should combine /Students/ with the variable in the Description column.
+"/Students/\~\~Description\~\~" it should combine /Students/ with the variable in the Description column.
 
 ## Using A Text File to Batch Run GAM Commands
 Sometimes you have a text file with a whole bunch of GAM commands you want to run in a batch. You can do this with the batch command:
