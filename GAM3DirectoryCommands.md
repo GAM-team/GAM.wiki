@@ -168,7 +168,8 @@ gam update user jsmith@acme.org
 
 This example sets a desk location for the user
 ```
-gam update user jsmith@acme.org location type desk building NYC-10 desk 2D118C floor 2 section D endlocation
+gam update user jsmith@acme.org
+  location type desk building NYC-10 desk 2D118C floor 2 section D endlocation
 ```
 ---
 
