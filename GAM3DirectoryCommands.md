@@ -169,7 +169,7 @@ gam update user jsmith@acme.org
 This example sets a desk location for the user
 ```
 gam update user jsmith@acme.org location type desk 
-
+```
 ---
 
 ## Setting Custom User Schema Fields at Create or Update
