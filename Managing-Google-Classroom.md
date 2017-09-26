@@ -36,14 +36,22 @@ gam create course alias the-republic-s01 name "The Republic" section s01 heading
 ## Updating A Course
 ### Syntax
 ```
-gam update course <id or alias> [name <name>] [section <section>] [heading <heading>] [description <description>] [room <room>] [status <PROVISIONED|ACTIVE|ARCHIVED|DECLINED>]
+gam update course <id or alias> [name <name>] [section <section>]
+  [heading <heading>] [description <description>] [room <room>]
+  [status <PROVISIONED|ACTIVE|ARCHIVED|DECLINED>]
+  [owner <teacher email>
 ```
-Updates an existing course. The id or alias of the course is needed to identify the exact course to be updated. The optional name, section, heading, description and room parameters provide additional details for the course. The optional status parameter sets the status of the course.
+Updates an existing course. The id or alias of the course is needed to identify the exact course to be updated. The optional name, section, heading, description and room parameters provide additional details for the course. The optional status parameter sets the status of the course. The optional owner argument sets a new owner teacher for the course. The owner email address must already be a teacher of the course and the old owner will remain a teacher of the course.
 
 ### Example
 This example updates an existing course to make it active
 ```
 gam update course the-republic-s01 status ACTIVE
+```
+
+This example sets a new owner for the course.
+```
+gam update course the-republic-s01 owner aristotle@athens.edu
 ```
 ----
 ## Getting Course Info
