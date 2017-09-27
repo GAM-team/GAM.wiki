@@ -69,5 +69,7 @@ gam print datatransfers status failed todrive
 ```
 gam print transferapps
 ```
+
 Prints information about all apps which support data transfer.
+
 ---
