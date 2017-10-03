@@ -21,7 +21,7 @@ While many GAM functions do not require domain administrative privileges, the se
 ## Windows Users
 Head to the [Releases page](https://git.io/gamreleases) and download the latest Windows MSI version of GAM. The filename should look like `gam-4.02-windows-x64.msi` (where 4.02 is the latest GAM version). Run the MSI installer. By default, GAM will install to `C:\GAM` but you can change this to wherever you prefer. GAM will also be added to your path so you can run GAM even if you're not in the GAM folder. 
 
-At the end of the MSI install process, GAM will open a command prompt to allow you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project-for-gam).
+At the end of the MSI install process, GAM will open a command prompt to allow you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project).
 
 ## Mac and Linux Users
 Open a shell prompt (Mac OS terminal app) and run:
@@ -32,7 +32,7 @@ bash <(curl -s -S -L https://git.io/install-gam)
 
 make sure you type the command exactly as above (best to use copy and paste). The script will download the latest release of GAM and install it to your `$HOME/bin/gam` directory. 
 
-After the script has downloaded and installed GAM it will prompt you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project-for-gam).
+After the script has downloaded and installed GAM it will prompt you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project).
 
 # Configure GAM
 To run any of the commands, GAM needs three things to complete the configuration:
