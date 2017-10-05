@@ -249,9 +249,9 @@ gam print guardians student johnny.smith@acme.edu
 ## Printing Courses
 ### Syntax
 ```
-gam print courses [teacher <email>] [student <email>] [todrive] [aliases] [delimiter <String>]
+gam print courses [teacher <email>] [student <email>] [state <states>] [todrive] [aliases] [delimiter <String>]
 ```
-Output CSV format details of courses. By default, all courses in the organization will be returned. The optional `teacher` and `student` parameters limit the results to courses where the given user is a participant in the course of the given type. The optional `todrive` argument creates a Google Drive spreadsheet of the results rather than outputting the information to the console. The optional `aliases` argument uses an additional API call per course to get the course aliases. By default, multiple aliases are delimited by spaces, if you would like a different delimiter, e.g., comma, use the `delimiter <String>` argument.
+Output CSV format details of courses. By default, all courses in the organization will be returned. The optional `teacher` and `student` parameters limit the results to courses where the given user is a participant in the course of the given type. The optional state parameter specifies a comma separated list of states (active, archived, provisioned, declined, suspended). Only courses in those states will be included in the results. The optional `todrive` argument creates a Google Drive spreadsheet of the results rather than outputting the information to the console. The optional `aliases` argument uses an additional API call per course to get the course aliases. By default, multiple aliases are delimited by spaces, if you would like a different delimiter, e.g., comma, use the `delimiter <String>` argument.
 
 ### Examples
 This example creates a CSV file of all courses
@@ -261,6 +261,11 @@ gam print courses
 this example creates a Google Spreadsheet of all the courses Mr. Smith is teaching
 ```
 gam print courses teacher mrsmith@acme.edu todrive
+```
+
+this example limits the CSV output to provisioned and active courses
+```
+gam print courses state active,provisioned
 ```
 ----
 
