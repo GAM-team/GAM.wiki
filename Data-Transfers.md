@@ -19,9 +19,9 @@ This example transfers only Drive files shared by terminated@acme.com to manager
 ```
 gam create datatransfer terminated@acme.com gdrive manager@acme.com privacy_level shared
 ```
-This example transfers the Google+ pages for sarah@acme.com to announce@acme.com
+This example transfers Calendar entries from oldguy to newguy and releases calendar resources booked by oldguy.
 ```
-gam create datatransfer sarah@acme.com google+ announce@acme.com
+gam create datatransfer oldguy@acme.com calendar newguy@acme.com release_resources true
 ```
 ---
 
