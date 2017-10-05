@@ -274,7 +274,7 @@ gam print courses state active,provisioned
 ```
 gam print course-participants [course <id or alias>] [student <email>] [teacher <email>] [todrive]
 ```
-Output CSV format details of course participants. The optional course parameter limits results to the given course. Multiple course parameters can be included to pull participants for a subset of courses. If no course parameter is specified then participants will be retrieved for all courses. The optional student and teacher parameters limit the courses returned to those where the given user is a teacher or student. The optional todrive argument creates a Google Drive spreadsheet of the results rather than outputting the information to the console.
+Output CSV format details of course participants. The optional course parameter limits results to the given course. Multiple course parameters can be included to pull participants for a subset of courses. If no course parameter is specified then participants will be retrieved for all courses. The optional student and teacher parameters limit the courses returned to those where the given user is a teacher or student. The optional state parameter specifies a comma separated list of states (active, archived, provisioned, declined, suspended). Only courses in those states will be included in the results. The optional todrive argument creates a Google Drive spreadsheet of the results rather than outputting the information to the console.
 
 ### Examples
 This example prints all course participants in all courses.
