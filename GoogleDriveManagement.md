@@ -351,7 +351,7 @@ gam user jsalesguy@acme.com delete teamdrive dfdfaskfd23
 ## Showing/Printing Team Drives
 ### Syntax
 ```
-gam <users> print|show teamdrives [todrive]
+gam user <email> print|show teamdrives [todrive]
 ```
 Prints to CSV or screen the Team Drives the given user(s) can access. The print argument will output CSV format or, if todrive is specified, a Google Sheet. The show argument will output a user-legible list of Team Drives to the screen.
 
