@@ -45,6 +45,11 @@
   - [Updating a Resource Calendar](#updating-a-resource-calendar)
   - [Retrieving Resource Calendar Information](#retrieving-resource-calendar-information)
   - [Deleting a Resource Calendar](#deleting-a-resource-calendar)
+- [Buildings](#buildings)
+  - [Creating a Building](#creating-a-building)
+  - [Updating a Building](#updating-a-building)
+  - [Retrieving Building Information](#retrieving-building-information)
+  - [Deleting a Building](#deleting-a-building)
 
 # Users
 ## Creating a User
@@ -981,3 +986,59 @@ delete a calendar resource. Required argument id is the short name of the calend
 ```
 gam delete resource ed101
 ```
+
+# Buildings
+## Creating a Building
+### Syntax
+```
+gam create building <name> [id <id>] [latitude <latitude>] [longitude <longitude>] [description <description>] [floors <floors>]
+```
+Creates a new building. The name argument specifies a name by which the building will be titled in the Calendar UI. The optional id argument specifies an ID by which the building can be managed with the API. If no ID is specified GAM will generate a random ID. The optional arguments latitude and longitude specify the physical location of the building. The optional argument floors specify a comma-separated lists of floors in the building. If floors are not specified the building will default to 1 floor.
+
+### Example
+This example creates a building at Google's NYC Office location.
+```
+gam create building "Google NYC 9th" id google-nyc-9th latitude 40.7416009 longitude -74.004487 description "Google NYC Main Building" floors 1,M,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16
+```
+----
+## Updating a Building
+### Syntax
+```
+gam update building <name or id:id> [name <name>] [latitude <latitude>] [longitude <longitude>] [description <description>] [floors <floors>]
+```
+Updates an existing building. The name or id argument specifies the building to update. When specifying an id make sure it is prefixed by "id:". Names are case-sensitive. The optional argument name specifies a new name for the building. The optional arguments latitude and longitude specify the physical location of the building. The optional argument floors specify a comma-separated lists of floors in the building.
+
+### Example
+This example updates the description of an existing building specified by id:
+```
+gam update building id:bffa1c34-8b43-4f16-bb39-c832a0358f96 description "Google NYC Office near Chelsea Market"
+```
+----
+
+## Retrieving Building Information
+### Syntax
+```
+gam info building <name or id:id>
+```
+Prints information about an existing building. The name or id argument specifies the building to update. When specifying an id make sure it is prefixed by "id:". Names are case-sensitive.
+
+### Example
+This example retrieves information for an existing building by name.
+```
+gam info building "Google NYC 9th"
+```
+----
+
+## Deleting a Building
+### Syntax
+```
+gam delete building <name or id:id>
+```
+Deletes an existing building. The name or id argument specifies the building to update. When specifying an id make sure it is prefixed by "id:". Names are case-sensitive.
+
+### Example
+This example deletes an existing building.
+```
+gam delete building id:google-nyc-9th
+```
+----
