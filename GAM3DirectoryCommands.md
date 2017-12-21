@@ -50,6 +50,10 @@
   - [Updating a Building](#updating-a-building)
   - [Retrieving Building Information](#retrieving-building-information)
   - [Deleting a Building](#deleting-a-building)
+- [Features](#features)
+  - [Creating a Feature](#creating-a-feature)
+  - [Updating a Feature](#updating-a-feature)
+  - [Deleting a Feature](#deleting-a-feature)
 
 # Users
 ## Creating a User
@@ -1040,5 +1044,48 @@ Deletes an existing building. The name or id argument specifies the building to 
 This example deletes an existing building.
 ```
 gam delete building id:google-nyc-9th
+```
+----
+
+# Features
+## Creating a Feature
+### Syntax
+```
+gam create feature name <name>
+```
+Creates a feature named as specified.
+
+### Example
+This example creates a Jamboard feature.
+```
+gam create feature name Jamboard
+```
+----
+
+## Updating a Feature
+### Syntax
+```
+gam update feature <name> name <newname>
+```
+Updates an existing feature. Currently only the feature name can be updated.
+
+### Example
+This example renames the Jamboard feature to "Google Jamboard".
+```
+gam update feature Jamboard name "Google Jamboard"
+```
+----
+
+## Deleting a Feature
+### Syntax
+```
+gam delete feature <name>
+```
+Deletes an existing feature.
+
+### Example
+This example deletes the Jamboard feature.
+```
+gam delete feature Jamboard
 ```
 ----
