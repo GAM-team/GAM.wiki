@@ -931,9 +931,9 @@ gam info cros 647cf127-ab85-4c2b-b07e-63ad1b705c19
 ### Syntax
 ```
 gam create resource <id> <Common Name>
- [description <description>] [type <type>]
+ [description <description>] [type <type>] [building <building>] [capacity <number>] [features <features>] [floor <floor>] [floorsection <floorsection>]
 ```
-create a calendar resource. id is the short name of the calendar and is used to identify it. Common Name is a longer more detailed name, use quotes around the common name if it contains spaces. The optional argument description allows you enter further details about the calendar resource. The optional argument type allows you to classify the resource. For details on using the type argument to organize your resource calendars, see Google's [guidance on organizing resource calendars](https://developers.google.com/google-apps/calendar-resource/#developing_a_naming_strategy_for_your_calendar_resources).
+create a calendar resource. id is the short name of the calendar and is used to identify it. Common Name is a longer more detailed name, use quotes around the common name if it contains spaces. The optional argument description allows you enter further details about the calendar resource. The optional argument type allows you to classify the resource. For details on using the type argument to organize your resource calendars, see Google's [guidance on organizing resource calendars](https://developers.google.com/google-apps/calendar-resource/#developing_a_naming_strategy_for_your_calendar_resources). The optional argument building specifies the [building](#buildings) where the resource is physically located. The optional argument capacity specifies the seating capacity of the resource. The optional argument features is a comma separated list of [features](#features) of the resource (e.g. tele-conference, CfM, Jamboard, whiteboard, etc). The optional arguments floor and floorsection specify the physical location of the resource within the building.
 
 ### Example
 This example will create a calendar resource
@@ -951,9 +951,9 @@ gam create resource ed101 "ED101 Conference Room" description "Conference Room c
 ### Syntax
 ```
 gam update resource <id> [name <Name>]
- [description <Description>] [type <Type>]
+ [description <Description>] [type <Type>] [building <building>] [capacity <number>] [features <features>] [floor <floor>] [floorsection <floorsection>]
 ```
-update a calendar resource. Required argument id is the short name of the calendar and is used to identify it. Optional argument name is the resources Common Name and allows you to change the resource calendar name that users see. The optional argument description allows you enter further details about the calendar resource. The optional argument type allows you to classify the resource. For details on using the type argument to organize your resource calendars, see Google's [guidance on organizing resource calendars](http://code.google.com/googleapps/domain/calendar_resource/docs/1.0/calendar_resource_developers_guide_protocol.html#naming_strategy).
+update a calendar resource. Required argument id is the short name of the calendar and is used to identify it. Optional argument name is the resources Common Name and allows you to change the resource calendar name that users see. The optional argument description allows you enter further details about the calendar resource. The optional argument type allows you to classify the resource. For details on using the type argument to organize your resource calendars, see Google's [guidance on organizing resource calendars](http://code.google.com/googleapps/domain/calendar_resource/docs/1.0/calendar_resource_developers_guide_protocol.html#naming_strategy).  The optional argument building specifies the [building](#buildings) where the resource is physically located. The optional argument capacity specifies the seating capacity of the resource. The optional argument features is a comma separated list of [features](#features) of the resource (e.g. tele-conference, CfM, Jamboard, whiteboard, etc). The optional arguments floor and floorsection specify the physical location of the resource within the building.
 
 ### Example
 This will update the calendar resource, changing the common name, description and type
