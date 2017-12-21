@@ -204,9 +204,9 @@ gam group technology@acme.com empty drivetrash
 ## Showing the Permissions of a File/Folder for a user
 ### Syntax
 ```
-gam user <email> show drivefileacl <file id>
+gam user <email> show drivefileacl <file id> [asadmin]
 ```
-shows the current permissions of a file or folder owned or shared with a given user.
+shows the current permissions of a file or folder owned or shared with a given user. The optional asadmin argument specifies that the super admin should use special access to manage a team drive which they do not normally have access to. This argument may not work on non team drive resources.
 
 ### Example
 This example shows the permissions of one of jsmith's files
@@ -268,9 +268,9 @@ gam user tim@acme.org add drivefileacl 0B8aCWH-xLi2NckxXOEp5REUtNEE anyone role 
 ## Updating permissions to a file/folder for a user
 ### Syntax
 ```
-gam user <user email> update drivefileacl <file id> <permission id> [withlink] [role <reader|commenter|writer|owner|organizer>] [transferownership <true|false>]
+gam user <user email> update drivefileacl <file id> <permission id> [withlink] [role <reader|commenter|writer|owner|organizer>] [transferownership <true|false>] [asadmin]
 ```
-Changes a user or groups permissions to the given Drive file/folder. The permisson id parameter can be an email address or a numeric id as shown when listing a file's permissions. If an email address is used, GAM must first look up the permission id of that email address before updating (2 API calls instead of 1). If using numeric id, you must prefix it with "id:". The role parameter determines the level of access the given user(s) have to the file and can be one of reader, commenter, writer, owner or organizer. Specifying owner will change ownership of the file/folder and only works when the source and target accounts are in the same Google Apps instance. Organizer replaces and is the equivalent to the owner role for Team Drives. The optional withlink parameter specifies that the file is not "discoverable" or indexed. It is only available if the accessing user knows the exact URL. The optional transferownership parameter indicates whether changing a role to 'owner' downgrades the current owners to writers. 
+Changes a user or groups permissions to the given Drive file/folder. The permisson id parameter can be an email address or a numeric id as shown when listing a file's permissions. If an email address is used, GAM must first look up the permission id of that email address before updating (2 API calls instead of 1). If using numeric id, you must prefix it with "id:". The role parameter determines the level of access the given user(s) have to the file and can be one of reader, commenter, writer, owner or organizer. Specifying owner will change ownership of the file/folder and only works when the source and target accounts are in the same Google Apps instance. Organizer replaces and is the equivalent to the owner role for Team Drives. The optional withlink parameter specifies that the file is not "discoverable" or indexed. It is only available if the accessing user knows the exact URL. The optional transferownership parameter indicates whether changing a role to 'owner' downgrades the current owners to writers. The optional asadmin argument specifies that the super admin should use special access to manage a team drive which they do not normally have access to. This argument may not work on non team drive resources.
 
 ### Example
 This example changes Sally from a reader to a writer for the file.
@@ -295,9 +295,9 @@ gam user tim@acme.org update drivefileacl 0B8aCWH-xLi2NckxXOEp5REUtNEE sally@acm
 ## Removing permissions to a file/folder for a user
 ### Syntax
 ```
-gam user <user email> delete drivefileacl <file id> <permission id>
+gam user <user email> delete drivefileacl <file id> <permission id> [asadmin]
 ```
-Removes the given permission from the file. The permisson id parameter can be an email address or a numeric id as shown when listing a file's permissions. If an email address is used, GAM must first look up the permission id of that email address before updating (2 API calls instead of 1). If using numeric id, you must prefix it with "id:".
+Removes the given permission from the file. The permisson id parameter can be an email address or a numeric id as shown when listing a file's permissions. If an email address is used, GAM must first look up the permission id of that email address before updating (2 API calls instead of 1). If using numeric id, you must prefix it with "id:". The optional asadmin argument specifies that the super admin should use special access to manage a team drive which they do not normally have access to. This argument may not work on non team drive resources.
 
 ### Example
 This example removes Sally's access to Tim's file
@@ -351,9 +351,9 @@ gam user jsalesguy@acme.com delete teamdrive dfdfaskfd23
 ## Showing/Printing Team Drives
 ### Syntax
 ```
-gam user <email> print|show teamdrives [todrive]
+gam user <email> print|show teamdrives [todrive] [asadmin]
 ```
-Prints to CSV or screen the Team Drives the given user(s) can access. The print argument will output CSV format or, if todrive is specified, a Google Sheet. The show argument will output a user-legible list of Team Drives to the screen.
+Prints to CSV or screen the Team Drives the given user(s) can access. The print argument will output CSV format or, if todrive is specified, a Google Sheet. The show argument will output a user-legible list of Team Drives to the screen. The optional asadmin argument specifies that the super admin should use special access to manage a team drive which they do not normally have access to. This argument may not work on non team drive resources.
 
 ### Example
 This example creates a Google Sheet of the Team Drives accessible to all users in the domain. It will require at least 1 API call per-user.
