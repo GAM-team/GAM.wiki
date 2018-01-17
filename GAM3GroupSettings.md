@@ -405,7 +405,7 @@ gam update group <group> include_in_global_address_list true|false
 ```
 Include or remove this group's address from the Google Apps Global Address List (GAL). This setting is the group equivalent of the [Hide/Unhide user profile setting](ExamplesEmailSettings#Changing_a_users_profile_to_hidden/unhidden).  If a group is included (true), they'll show up in autocomplete and contact searches for addresses. If a group is not included (false), users will not be able to discover the groups's address and detailed contact info via autocomplete or contacts search.
 
-**Note:** this setting and the [Show in Groups Directory](GroupSettingsExamples#Show_In_Groups_Directory) setting are not the same. To hide a group completely you should set both to false.
+**Note:** this setting and the [Show in Groups Directory](GAM3GroupSettings#show-in-groups-directory) setting are not the same. To hide a group completely you should set both to false.
 
 ### Example
 This example hides the group topsecret@newwidgets.com from the Global Address List.
