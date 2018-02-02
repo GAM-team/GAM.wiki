@@ -331,7 +331,7 @@ Update the characteristics of  `<EmailAddress>` as one of the given users' send 
 ### Example
 This example updates mtodd as one of alincoln's send as addresses.
 ```
-gam user alincoln add sendas mtodd name "Abe's Wife"
+gam user alincoln update sendas mtodd name "Abe's Wife"
 ```
 
 ## Delete a Send As Address
