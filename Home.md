@@ -8,6 +8,7 @@
   - [Authorize User Data and Settings Access](#authorize-user-data-and-settings-access)
 - [Running GAM for the First Time](#running-gam-for-the-first-time)
 - [More simple GAM commands](#more-simple-gam-commands)
+- [Running GAM on Chrome](#running-gam-on-chrome)
 
 # Introduction
 
@@ -108,3 +109,6 @@ gam user crashtestdummy imap on
 ```
 
 these are just a few examples, more are available under the topics to the right. Have fun!
+
+# Running GAM on Chrome
+If you only have a Chromebook available (and let's face it, this is the G Suite environment, so most likely you do!) then you can use the [G Suite Cloud Shell](https://console.cloud.google.com/cloudshell), and follow the normal GAM install process.  
