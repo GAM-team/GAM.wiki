@@ -8,7 +8,7 @@
   - [Authorize User Data and Settings Access](#authorize-user-data-and-settings-access)
 - [Running GAM for the First Time](#running-gam-for-the-first-time)
 - [More simple GAM commands](#more-simple-gam-commands)
-- [Running GAM on Chrome](#running-gam-on-chrome)
+- [Running GAM on a Chromebook](#running-gam-on-chrome)
 
 # Introduction
 
