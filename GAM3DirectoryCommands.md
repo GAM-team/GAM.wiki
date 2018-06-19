@@ -422,7 +422,10 @@ This example adds a manager to the group
 ```
 gam update group beatles add manager user rstarr@beatles.com
 ```
-
+This example adds a group (inside) into another group (outside) as nested member, the key is to describe inside as a user instead of group
+```
+gam update group outside add member user inside@example.com
+```
 This example adds all members in the Google Apps domain to a group
 ```
 gam update group everyone add member all users
