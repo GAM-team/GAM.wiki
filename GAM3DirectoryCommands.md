@@ -137,7 +137,7 @@ gam create|update user <email address>
  [relation <relation type> <relation value>]
  [externalID <id type> <id value>]
  [phone type <phone type> value <phone value> primary|notprimary]
- [organization name <org name> organization title <org title>
+ [organization name <org name> title <org title>
   type <org type> department <org dept> symbol <org symbol>
   costcenter <org cost center> location <org location>
   description <org desc> domain <org domain>
