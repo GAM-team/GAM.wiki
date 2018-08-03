@@ -10,6 +10,10 @@
   - [Deleting Holds](#deleting-holds)
   - [Getting Info About A Hold](#getting-info-about-a-hold)
   - [Printing Holds](#printing-holds)
+- [Vault Exports](#vault-exports)
+  - [Creating Exports](#creating-exports)
+  - [Getting Info About An Export](#getting-info-about-an-export)
+  - [Downloading An Export](#downloading-an-export)
 
 # Vault Matters
 ## Creating Matters
@@ -171,3 +175,48 @@ This example creates a spreadsheet of all hold data
 ```
 gam print vaultholds todrive
 ```
+# Vault Exports
+## Creating Exports
+### Syntax
+```
+gam create export [matter <matter>] [name <name>] [corpus <drive|mail|groups|hangouts_chat>] [scope <all_data|held_data|unprocessed_data>] [accounts <emails> | orgunit <orgunit> | teamdrives <teamdrives> | rooms <rooms> | everyone] [terms <terms>] [start <date>] [end <date>] [timezone <timezone>] [format mbox|pst] [excludedrafts true|false] [driveversiondate <date>] [includeteamdrives] [includerooms] [includeaccessinfo true|false]
+```
+Create a new Google Vault export request. The required parameter matter specifies the matter name or ID the export should be associated with. The optional parameter name specifies a name for the export, if unspecified, the export name will be of the format "GAM <corpus> <datetime>". The required parameter corpus specifies the body of data the export should be performed against and should be one of drive, mail, groups or hangouts_chat. The optional parameter scope specified the type of data to include in the export results and should be one of all_data, held_data or unprocessed_data. By default, scope is all_data. It's required to specify one (and only one) of the accounts, orgunit, teamdrives, rooms or everyone parameters to further narrow the export results. accounts is a comma separated list of email addresses (users or groups depending on the corpus). The orgunit parameter specifies the Org Unit where all users in that Org Unit should be included in export results. The rooms argument specifies chat rooms to include in export results. Everyone specifies that all users in your G Suite account should be included in export results. The optional terms parameter specifies the [search operators](https://support.google.com/vault/answer/2474474) to further scope your export results. The optional start, end and timezone parameters specify date range and timezone information to scope your export results. The optional format parameter specifies the export format of mail, group mail and chat messages and should be mbox or pst. The efault is mbox. The optional excludedrafts, driveversiondate, includeteamdrives, includerooms and includeaccessinfo parameters further scope your export results.
+
+### Examples
+This example exports all mail for 3 troublemaker users to mbox files
+```
+gam create export matter 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 corpus mail accounts moe@acme.com,larry@acme.com,curly@acme.com
+```
+This example exports Drive files for students if the file contains homework in the title
+```
+gam create export matter 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 corpus drive orgunit /Students terms title:homework includeaccessinfo
+```
+----
+
+## Getting Info About An Export
+### Syntax
+```
+gam info export <matter> <export>
+```
+prints info about an existing export. matter and export specify the matter/export name or ID to retrieve info for.
+
+### Example
+This example shows information about an existing export
+```
+gam info export 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 exportly-fff0461a-ff07-41c7-9e19-2037784eb007
+```
+----
+## Downloading An Export
+### Syntax
+```
+gam download export <matter> <export>
+```
+Downloads the export file results for a given export. The downloaded files will be verified against Google's checksum value to confirm they are not corrupt and then .zip files will be extracted. Note that export status must be COMPLETED before you can download.
+
+### Example
+This example downloads an export
+```
+gam download export 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 exportly-fff0461a-ff07-41c7-9e19-2037784eb007
+```
+----
