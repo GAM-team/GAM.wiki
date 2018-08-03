@@ -5,6 +5,7 @@
   - [Setting Custom User Schema Fields at Create or Update](#setting-custom-user-schema-fields-at-create-or-update)
   - [Get User Info](#get-user-info)
   - [Delete a User](#delete-a-user)
+  - [Remove a User from All Groups](#remove-a-user-from-all-groups)
   - [Undelete a User](#undelete-a-user)
   - [Transfer Drive Documents](#transfer-drive-documents)
 - [Groups](#groups)
@@ -346,6 +347,14 @@ Undeletes a user account deleted in the last 5 days. In order to undelete a user
 
 ---
 
+## Remove a User from All Groups
+### Syntax
+```
+gam user <email address> delete groups
+```
+Removes a user from all groups they are members of.
+
+---
 ## Transfer Drive Documents
 ### Syntax
 ```
