@@ -35,6 +35,11 @@ make sure you type the command exactly as above (best to use copy and paste). Th
 
 After the script has downloaded and installed GAM it will prompt you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project).
 
+If you're only _updating_ your GAM install instead run this command.
+```
+bash <(curl -s -S -L https://git.io/install-gam) -l
+```
+
 # Configure GAM
 To run any of the commands, GAM needs three things to complete the configuration:
 * An API project which identifies your install of GAM to Google and keeps track of API quotas.
