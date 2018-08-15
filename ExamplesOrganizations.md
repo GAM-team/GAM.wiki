@@ -92,16 +92,20 @@ Users:
 # Deleting an Organization Unit
 ## Syntax
 ```
-gam delete org <name>
+gam delete org <orgUnitPath>
 ```
 delete the given organization unit.
 
 **Important:** The organization unit must be completely emptied of users and sub-organizations before it can be deleted.
 
 ## Example
-This example will delete the already emptied organization unit
+This example will delete the already emptied organization unit Sub-faculty and then afterwards delete the emptied organization unit Faculty.
+
 ```
-gam delete org Faculty
+gam delete org /Faculty/Sub-faculty
 ```
 
+```
+gam delete org /Faculty
+```
 ---
