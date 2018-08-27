@@ -77,11 +77,10 @@ gam create user droth
  password 'MightAsWellJump!'
 ```
 
-This example creates a user who is hidden from the GAL, forced to change their password after first login and a super admin.
+This example creates a user who is hidden from the GAL, forced to change their password after first login.
 
 ```
 gam create user jsmith gal off changepassword on
- admin on
 ```
 ---
 
