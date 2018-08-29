@@ -3,7 +3,7 @@
   - [Windows Users](#windows-users)
   - [Mac and Linux Users](#mac-and-linux-users)
 - [Configure GAM](#configure-gam)
-  - [Create a Project](#create-a-project)
+  - [Create a Project](#creating-a-project)
   - [Authorize Admin Access](#authorize-admin-access)
   - [Authorize User Data and Settings Access](#authorize-user-data-and-settings-access)
 - [Running GAM for the First Time](#running-gam-for-the-first-time)
