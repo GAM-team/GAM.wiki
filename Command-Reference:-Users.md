@@ -4,7 +4,7 @@ Adapted with love from the [GAM Cheat Sheet](https://gamcheatsheet.com/)
 
 ***
 
-## gam **create** | **update** user \<user email\> [options]
+## gam **create** | **update** user [\<user email\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#user-email) [options]
 
 ## gam [\<who\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#who) **update** user [options]
 
@@ -78,7 +78,7 @@ Extended options for update only:
 * [customerid \<string\>]
 * [otheremail home|work|other|\<custom\> \<email address\>]
 
-## gam **info** user \<user email\>
+## gam **info** user [\<user email\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#user-email)
 * [nogroups]
 * [noaliases]
 * [nolicenses]
@@ -87,9 +87,9 @@ Extended options for update only:
 * [userview]
 * [skus \<list,of,skus\>]
 
-## gam delete user \<user email\>
+## gam delete user [\<user email\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#user-email)
 
-## gam undelete user \<user email\> [org \<org Name\>]
+## gam undelete user [\<user email\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#user-email) [org \<org Name\>]
 
 ## gam [\<who\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#who) print
 
