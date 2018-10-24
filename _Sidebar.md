@@ -1,6 +1,8 @@
+GAM Basics
 * [Getting Started with GAM](../wiki)
 * [Creating client_secrets.json and oauth2service.json](CreatingClientSecretsFile)
-* GAM Command Reference
+
+GAM Command Reference
  * [Managing Users, Groups, Aliases, Domains, Mobile and Chrome Devices, and Resource Calendars](GAM3DirectoryCommands)
  * [Group Settings](GAM3GroupSettings)
  * [Data Transfers](Data-Transfers)
