@@ -6,7 +6,7 @@ Adapted with love from the [GAM Cheat Sheet](https://gamcheatsheet.com/)
 
 ## gam **create** | **update** user \<user email\> [options]
 
-## gam \<who\> **update** user [options]
+## gam [\<who\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#who) **update** user [options]
 
 Common options:
 * [firstname \<First Name\>]
@@ -91,7 +91,7 @@ Extended options for update only:
 
 ## gam undelete user \<user email\> [org \<org Name\>]
 
-## gam \<who\> print
+## gam [\<who\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#who) print
 
 ## gam print users
 * [allfields]
@@ -129,4 +129,4 @@ Extended options for update only:
 * [ismailboxsetup]
 * [todrive]
 
-## gam \<who\> show gmailprofile|gplusprofile [todrive]
+## gam [\<who\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#who) show gmailprofile|gplusprofile [todrive]
