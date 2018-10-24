@@ -2,7 +2,7 @@ GAM Basics
 * [Getting Started with GAM](../wiki)
 * [Creating client_secrets.json and oauth2service.json](CreatingClientSecretsFile)
 
-GAM Command Reference
+GAM Tutorials
 * [Managing Users, Groups, Aliases, Domains, Mobile and Chrome Devices, and Resource Calendars](GAM3DirectoryCommands)
 * [Group Settings](GAM3GroupSettings)
 * [Data Transfers](Data-Transfers)
@@ -23,6 +23,9 @@ GAM Command Reference
 * [*OLD* Admin Settings](AdminSettingsExamples#about-admin-settings)
 * [*OLD* Auditing User Accounts](ExamplesAccountAuditing#about-google-apps-audits)
 * [Bulk Operations](BulkOperations)
+
+GAM Command Reference
+* [Users](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Users)
 
 Resources
 * [Questions? Visit the GAM Discussion Forum](https://groups.google.com/forum/#!forum/google-apps-manager)
