@@ -1,6 +1,6 @@
 GAM Variable Definitions
 
-Adapted with love from the GAM Cheat Sheet
+Adapted with love from the [GAM Cheat Sheet](https://gamcheatsheet.com/)
 
 ***
 
