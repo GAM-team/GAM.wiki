@@ -28,6 +28,7 @@ GAM Command Reference
 * [Users](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Users)
 * [Email](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Email)
 * [Groups](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Groups)
+* [Groups](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Group-Attributes)
 * [Definitions](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions)
 
 Resources
