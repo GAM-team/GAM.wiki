@@ -4,12 +4,12 @@ Adapted with love from the [GAM Cheat Sheet](https://gamcheatsheet.com/)
 
 ***
 
-## gam **create** group [\<group email\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#group-email) \<GroupAttributes\>
+## gam **create** group [\<group email\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#group-email) [\<GroupAttributes\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Group-Attributes)
 
 ## gam **update** group [\<group email\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#group-email)
 * [admincreated true|false]
 * [email [\<EmailAddress\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#email-address)]
-* \<GroupAttributes\>
+* [\<GroupAttributes\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Group-Attributes)
 
 ## gam **info** group [\<group email\>](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions#group-email)
 * [nousers]
