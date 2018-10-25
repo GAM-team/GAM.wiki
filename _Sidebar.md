@@ -29,6 +29,8 @@ GAM Command Reference
 * [Email](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Email)
 * [Groups](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Groups)
 * [Group Attributes](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Group-Attributes)
+* [Calendars](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Calendars)
+* [Calendar Resources](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Calendar-Resources)
 * [Definitions](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions)
 
 Resources
