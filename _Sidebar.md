@@ -27,6 +27,7 @@ GAM Tutorials
 GAM Command Reference
 * [Users](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Users)
 * [Email](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Email)
+* [Groups](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Groups)
 * [Definitions](https://github.com/jay0lee/GAM/wiki/Command-Reference:-Definitions)
 
 Resources
