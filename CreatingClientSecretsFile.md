@@ -160,3 +160,19 @@ gam oauth request
 GAM is now ready for use.
 
 From time to time, Google changes one or more of the tools used in this process.  Some of the steps may change, or what you see on the screen may differ from what is shown here.  Please post a comment in the discussion forum if you find an outdated or incorrect instruction (or just fix it - anyone can edit the wiki).
+
+
+# Common Issues
+If you are having trouble getting GAM to work, be sure to check these things.
+
+## Re-Authorize GAM
+You can de-authorize and re-authorize GAM's oauth status using the following commands:  
+De-Authorize  
+`gam oauth revoke`  
+Authorize  
+`gam oauth create`  
+
+## Verify API Scopes are set
+Ensure all scopes "PASS".  If scopes "FAIL", follow the instructions.  
+`gam user \<user email\> check serviceaccount`  
+It should be noted that the Authorized API clients are shared among all users of the domain, so deleting "unknown" clients may lock your co-worker out!
