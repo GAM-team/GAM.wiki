@@ -14,6 +14,7 @@
   - [Add Members, Managers, Owners to a Group](#add-members-managers-owners-to-a-group)
   - [Update Members, Managers, Owners in a Group](#update-members-managers-owners-in-a-group)
   - [Sync Members, Managers, Owners to a Group](#sync-members-managers-owners-to-a-group)
+  - [See Delivery Settings for a Member](#see-delivery-setings-for-a-member)
   - [Remove Users from a Group](#remove-users-from-a-group)
   - [Remove Members, Managers, Owners from a Group by Role](#remove-members-managers-owners-from-a-group-by-role)
   - [Get Group Info](#get-group-info)
@@ -419,10 +420,10 @@ gam update group beatles
 ## Add Members, Managers, Owners to a Group
 ### Syntax
 ```
-gam update group <group email> add owner|member|manager [notsuspended]
+gam update group <group email> add owner|member|manager [allmail|nomail|daily|digest] [notsuspended]
   {user <email address> | group <group address> | ou|ou_and_children <org name> | file <file name> | all users}
 ```
-Add members, owners or managers to a group. You can specify a single user, a group of users, an org of users, a file with users (one per line), or "all users" for all users in Google Apps. The `notsuspended` argument is used in conjunction with the `ou` and `ou_and_children` arguments to prevent suspended users in the specified Org Unit from being added to the group.
+Add members, owners or managers to a group. You can specify a single user, a group of users, an org of users, a file with users (one per line), or "all users" for all users in Google Apps. The optional arguments allmail, nomail, daily and digest set the email delivery options for the group member. The `notsuspended` argument is used in conjunction with the `ou` and `ou_and_children` arguments to prevent suspended users in the specified Org Unit from being added to the group.
 
 ### Example
 This example adds a manager to the group
@@ -443,10 +444,10 @@ gam update group everyone add member all users
 ### Syntax
 ```
 gam update group <group email>
- update owner|member|manager
+ update owner|member|manager allmail|nomail|daily|digest
   {user <email address> | group <group address> | org <org name> | file <file name> | all users}
 ```
-update members, owners or managers in a group. You can specify a single user, a group of users, an org of users, a file with users (one per line), or "all users" for all users in Google Apps. The specified users who are already a member of the group will have their membership type changed to the specified level.
+update members, owners or managers in a group. You can specify a single user, a group of users, an org of users, a file with users (one per line), or "all users" for all users in Google Apps. The specified users who are already a member of the group will have their membership type changed to the specified level. The optional allmail, nomail, daily and digest options set the delivery options for the group member.
 
 ### Example
 This example makes a user who is currently a manager of a group an owner
@@ -458,11 +459,11 @@ gam update group beatles update owner user rstarr@beatles.com
 ## Sync Members, Managers, Owners to a Group
 ### Syntax
 ```
-gam update group <group email> sync owner|member|manager [notsuspended]
+gam update group <group email> sync owner|member|manager [notsuspended] allmail|nomail|daily|digest
   {user <email address> | group <group address> | ou|ou_and_children <org name> | file <file name> | all users}
 ```
 
-Adds/removes users from the specified group in order to sync membership with the specified entity. The sync operation should result in a minimal amount of API calls when some of the specified users are already in the group. When adding users, their membership type (member, manager, owner) will be set as specified in the command but existing members not being removed will not see their membership type change. The `notsuspended` argument is used in conjunction with the `ou` and `ou_and_children` arguments to prevent suspended users in the specified Org Unit from being added to the group and will cause them to be removed from the group if they are already members.
+Adds/removes users from the specified group in order to sync membership with the specified entity. The sync operation should result in a minimal amount of API calls when some of the specified users are already in the group. When adding users, their membership type (member, manager, owner) will be set as specified in the command but existing members not being removed will not see their membership type change. The `notsuspended` argument is used in conjunction with the `ou` and `ou_and_children` arguments to prevent suspended users in the specified Org Unit from being added to the group and will cause them to be removed from the group if they are already members. The optional allmail, nomail, daily and digest options set the delivery options for the group member.
 
 ### Example
 This example syncs the students@acme.edu group membership with the "Students" Org Unit in Google.
@@ -474,6 +475,20 @@ This example syncs the faculty@acme.edu group membership with the "Faculty" Org 
 gam update group faculty@acme.edu sync member ou_and_children "Faculty"
 ```
 ---
+
+## See Delivery Settings for a Member
+### Syntax
+```
+gam info member <memberemail> <groupemail>
+```
+Shows the settings for a given member of a group including their mail delivery setting.
+
+### Example
+This will show user@acme.com’s membership info including delivery_settings
+```
+gam info member user@acme.com sales@acme.com
+```
+----
 
 ## Remove Users from a Group
 ### Syntax
