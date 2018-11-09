@@ -778,7 +778,7 @@ Display or upload to Google Drive a CSV report of user Google+ profile data. The
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users print gplusprofile
 ```
-Display a formatted report of user Gmail profile data. 
+Display a formatted report of user Google+ profile data. 
 
 # Legacy General Settings
 ```diff
