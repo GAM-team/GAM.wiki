@@ -7,31 +7,35 @@ To use GAM, you need to create your own client\_secrets.json and oauth2service.j
 ### Enable API access for G Suite and Login.
 
 This step requires a domain super-admin account or an account with delegated Security rights
-  1. In the domain's Admin Console, go to the `Security` section, then click on `API reference`<br>
+1. In the domain's Admin Console, go to the `Security` section, then click on `API reference`<br>
 ![gam-30](https://cloud.githubusercontent.com/assets/1683475/11548007/02d69214-991e-11e5-8595-3ea6083776ab.png)
-  1. If API access is not already enabled:
-    1. click to check the box for `Enable API access`
-    1. click the `Save` button
+1. If API access is not already enabled:
+
+    * Click to check the box for `Enable API access`
+    * Click the `Save` button
+
   1. Login to a Google account. The account does not need to be in your G Suite domain or have any special rights.
 
 ### Create a Google API Project. 
 
   1. Go to <a href="https://console.developers.google.com/flows/enableapi?apiid=admin,appsactivity,calendar,classroom,drive,gmail,groupssettings,licensing,plus,contacts" target="_blank">**this link**</a> to start.  This link will begin the project creation process, and specifies the APIs that must be included in the project.<br />
 ![gam-101](https://cloud.githubusercontent.com/assets/1683475/14234019/b7cfce9e-f99d-11e5-8ee0-9022f71c0301.png)
-    1. Verify that `Create a new project` is selected
-    1. click the `Continue` button
-    1. within a few seconds, your project will be created and the screen will display a confirmation message. On the confirmation screen, verify that all of the required APIs listed below are included.  (Other APIs may also be enabled.  You may ignore them.)<br>
-    Required APIs:
-      * Admin SDK
-      * Apps Activity API
-      * Contacts API
-      * Enterprise License Manager API
-      * Gmail API
-      * Google Calendar API
-      * Google Classroom API (Google for Education domains only)
-      * Google Drive API
-      * Google+ API
-      * Groups Settings API
+    
+* Verify that `Create a new project` is selected
+* Click the `Continue` button
+* Within a few seconds, your project will be created and the screen will display a confirmation message. On the confirmation screen, verify that all of the required APIs listed below are included.  (Other APIs may also be enabled.  You may ignore them.)<br>
+
+Required APIs:
+* Admin SDK
+* Apps Activity API
+* Contacts API
+* Enterprise License Manager API
+* Gmail API
+* Google Calendar API
+* Google Classroom API (Google for Education domains only)
+* Google Drive API
+* Google+ API
+* Groups Settings API
 
   1. Click on `Go to credentials`.<br />
 ![gam-103](https://cloud.githubusercontent.com/assets/1683475/14234014/b7c827d4-f99d-11e5-9fd9-75f9f08566a0.png)
@@ -83,6 +87,9 @@ This step requires a domain super-admin account or an account with delegated Sec
   1. There are now two sections in the screen - `OAuth 2.0 client IDs` and `Service account keys`.  At the far right of the `Service account keys` section, click on `Manage service accounts`.
 ![gam-83](https://cloud.githubusercontent.com/assets/1683475/14229293/1c131454-f8f6-11e5-917f-2fa47ad47ffd.png)
     1. on the next screen, find the line with the name of the service account you just created.  At the far right of that line, click on the 3-dots button and select `Edit`.
+
+Click the 3-line menu in upper left corner, then "IAM & Admin", then "Service accounts".
+
 ![gam-84](https://cloud.githubusercontent.com/assets/1683475/14229294/1c1ebc3c-f8f6-11e5-9aab-8d9e6a9095c2.png)
     1. in the pop-up dialog, check the box to `Enable G Suite Domain-wide Delegation` and then click `Save`.<br />
 ![gam-85](https://cloud.githubusercontent.com/assets/1683475/14229295/1c2b2396-f8f6-11e5-83d1-bd66b5ef703c.png)
