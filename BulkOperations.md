@@ -177,7 +177,7 @@ since we've defined the action, we can both add and remove users with one run th
 
 ## Bulk Operations on Linux
 
-Recently I needed to create 300,000 Google Apps user accounts for a client as quickly as possible. The users were spread across multiple LDAP and non-LDAP authentication sources so [GADS](http://support.google.com/a/bin/answer.py?hl=en&answer=106368) was out of the question and [Google's Bulk Upload Control Panel feature](http://support.google.com/a/bin/answer.py?hl=en&answer=40057) maxes out at a few thousand accounts. But GAM was up to the challenge. I was able to create the 300,000 accounts in less than 11 hours time using a single computer, GAM and a little bit of Linux Bash shell scripting. Here's the script along with some comments:
+Recently I needed to create 300,000 Google Apps user accounts for a client as quickly as possible. The users were spread across multiple LDAP and non-LDAP authentication sources so [GCDS](http://support.google.com/a/bin/answer.py?hl=en&answer=106368) was out of the question and [Google's Bulk Upload Control Panel feature](http://support.google.com/a/bin/answer.py?hl=en&answer=40057) maxes out at a few thousand accounts. But GAM was up to the challenge. I was able to create the 300,000 accounts in less than 11 hours time using a single computer, GAM and a little bit of Linux Bash shell scripting. Here's the script along with some comments:
 
 ```
 #!/bin/bash
