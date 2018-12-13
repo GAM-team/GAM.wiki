@@ -12,9 +12,9 @@
 
 # Introduction
 
-GAM is a command line tool that allows administrators to manage many aspects of their Google Apps Account. This page provides simple instructions for downloading, installing and starting to use GAM.
+GAM is a command line tool that allows administrators to manage many aspects of their G Suite Account. This page provides simple instructions for downloading, installing and starting to use GAM.
 
-GAM requires Google Apps Business, Education, Partner or Government Edition.  Google Apps Free Edition has limited API support and not all GAM commands work.
+GAM requires G Suite Business, Education, Partner or Government Edition.  G Suite Legacy Free Edition has limited API support and not all GAM commands work.
 
 While many GAM functions do not require domain administrative privileges, the setup does.
 
@@ -52,7 +52,7 @@ If GAM isn't already prompting you to create a project, you can run:
 gam create project
 ```
 to get started.
-* GAM will prompt you for your G Suite admin email address. Enter the address of a super admin in your Google Apps instance.
+* GAM will prompt you for your G Suite admin email address. Enter the address of a super admin in your G Suite instance.
 * Depending on your choices, either a website will open automatically or you'll be given a URL to go to to authorize GAM to create projects as the admin you specified. Click allow, copy the code if given one and switch back to the GAM window.
 * GAM will now create the project, turn on necessary Google APIs for the project such as Drive, Gmail, Admin SDK, etc and finally create a service account.
 * Next, you'll be asked to go to a URL and perform a few actions to create a "OAuth client ID". Follow the steps as provided and copy the client ID and secret back into GAM when prompted.
@@ -81,7 +81,7 @@ Open a command prompt, shell or terminal on your computer. On Windows, you can d
 gam info user
 ```
 
-You'll be asked to specify which "scopes" you'd like the OAuth token to support. For now, select the last option to continue, all scopes will be selected. Next GAM will open up a web page in order for you to grant access to retrieve data and make changes to your Google Apps account. Make sure you are logged in to a Google G Suite Administrator account before granting access. Once you've granted access, switch back to the command prompt window, GAM should already be working to display information about your user account.
+You'll be asked to specify which "scopes" you'd like the OAuth token to support. For now, select the last option to continue, all scopes will be selected. Next GAM will open up a web page in order for you to grant access to retrieve data and make changes to your G Suite account. Make sure you are logged in to a Google G Suite Administrator account before granting access. Once you've granted access, switch back to the command prompt window, GAM should already be working to display information about your user account.
 
 Congrats, you're up and running with GAM.
 
