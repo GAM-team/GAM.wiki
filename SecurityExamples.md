@@ -244,15 +244,15 @@ Revokes all application specific passwords, 2SV Backup Codes and OAuth Tokens fo
 This example performs deprovisioning steps for Larry. We'll first reset his password to a random value. Then we'll kill all ASPs, backup codes and tokens and finally we'll delegate his mailbox to his manager Jim. We don't disable the account because we don't want mail to his address to bounce.
 ```
 gam update user larry@acme.com password random
-updating user 4@jay.powerposters.org...
+updating user larry@acme.com...
 
 gam user larry@acme.com deprovision
-Getting Application Specific Passwords for 4@jay.powerposters.org
+Getting Application Specific Passwords for larry@acme.com
 No ASPs
-Invaliating 2SV Backup Codes for 4@jay.powerposters.org
-Getting tokens for 4@jay.powerposters.org...
+Invaliating 2SV Backup Codes for larry@acme.com
+Getting tokens for larry@acme.com...
 No Tokens
-Done deprovisioning 4@jay.powerposters.org
+Done deprovisioning larry@acme.com
 
 gam user larry@acme.com delegate to jim@acme.com
 ```
