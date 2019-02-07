@@ -116,4 +116,4 @@ gam user crashtestdummy imap on
 these are just a few examples, more are available under the topics to the right. Have fun!
 
 # Running GAM on a Chromebook
-If you only have a Chromebook available (and let's face it, this is the G Suite environment, so most likely you do!) then you can use the [G Suite Cloud Shell](https://console.cloud.google.com/cloudshell), and follow the normal GAM install process.  
+If you only have a Chromebook available (and let's face it, this is the G Suite environment, so most likely you do!) then you can use the [G Suite Cloud Shell](https://console.cloud.google.com/cloudshell), and follow the normal GAM install process. If your Chromebook is on the list for [Crostini support](https://chromium.googlesource.com/chromiumos/docs/+/master/containers_and_vms.md#supported-now), another option GAM can be installed in a Linux container on your Chromebook.
