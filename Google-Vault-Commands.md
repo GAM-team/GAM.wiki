@@ -224,4 +224,9 @@ This example downloads an export
 ```
 gam download export 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 exportly-fff0461a-ff07-41c7-9e19-2037784eb007
 ```
+### Example2
+This example downloads an export to specific path using "targetfolder"
+```
+gam download export 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 exportly-fff0461a-ff07-41c7-9e19-2037784eb007 targetfolder <path>
+```
 ----
