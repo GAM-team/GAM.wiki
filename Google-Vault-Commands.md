@@ -215,7 +215,7 @@ gam info export 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 exportly-fff0461a-ff07-41c7
 ## Downloading An Export
 ### Syntax
 ```
-gam download export <matter> <export>
+gam download export <MatterItem> <ExportItem> [noverify] [noextract] [targetfolder <FilePath>]
 ```
 Downloads the export file results for a given export. The downloaded files will be verified against Google's checksum value to confirm they are not corrupt and then .zip files will be extracted. Note that export status must be COMPLETED before you can download.
 
