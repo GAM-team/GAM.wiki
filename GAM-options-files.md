@@ -12,5 +12,4 @@ https://groups.google.com/d/msg/google-apps-manager/RAKFcr7Y7Vs/2obG5hU43hYJ
 Use during initial installation and configuration on a computer without a web browser. GAM will display a link which you can copy and open from a computer running a browser in order to manually authorize.
 
 ` debug.gam `
-Show debugging output
-/google-apps-manager/source/browse/trunk/gam.py - line 166
+Show debugging output. See [the code](https://github.com/jay0lee/GAM/blob/a852c7e5ca06c2fbfc21a5e8921d8c705192aeb1/src/gam.py#L561).
