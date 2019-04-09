@@ -326,18 +326,14 @@ gam user jsalesguy@acme.com add teamdrive "Sales Reports"
 ```
 gam user <user a email> add drivefileacl <DriveFileEntity> user <user b email> role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])] [expires|expiration <Time>] [sendemail] [emailmessage <String>] [showtitles]
 ```
-<TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
-```
-adds a new "user b" to a teamdrive owned by "user a". The specified user will be the set role.
+adds a new "user b" to a teamdrive owned by "user a". The specified "user b" will be the set role.
 
 ### Example
 This example adds jsalesguy@acme.com to the teamdrive owned by jbossguy@acme.com and makes jsalesguy@acme.com a content and permission manager of the Drive.
-0ABXXXXXXXXXX9PVA is gotten by gam user jbossguy@acme.com print teamdrives [todrive]
 ```
 gam user jbossguy@acme.com add drivefileacl 0ABXXXXXXXXXX9PVA user jsalesguy@acme.com role contentmanager
 ```
 ----
-
 ## Updating Team Drives
 ### Syntax
 ```
