@@ -14,6 +14,7 @@
   - [Removing permissions to a file/folder for a user](#removing-permissions-to-a-filefolder-for-a-user)
 - [Managing Team Drives](#managing-team-drives)
   - [Creating Team Drives](#creating-team-drives)
+  - [Adding user permissions to Team Drives](#adding-permissions-to-team-drive-for-a-user)
   - [Updating Team Drives](#updating-team-drives)
   - [Deleting Team Drives](#deleting-team-drives)
   - [Showing/Printing Team Drives](#showingprinting-team-drives)
@@ -318,6 +319,22 @@ Creates a new Team Drive. The name argument specifies the name of the Team Drive
 This example creates a "Sales Reports" Team Drive and makes jsalesguy@acme.com the first organizer of the Drive.
 ```
 gam user jsalesguy@acme.com add teamdrive "Sales Reports"
+```
+----
+## Adding user permissions to Team Drives
+### Syntax
+```
+gam user <user a email> add drivefileacl <DriveFileEntity> user <user b email> role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])] [expires|expiration <Time>] [sendemail] [emailmessage <String>] [showtitles]
+```
+<TeamDriveACLRole> ::= commenter|contentmanager|fileorganizer|organizer|reader|writer
+```
+adds a new "user b" to a teamdrive owned by "user a". The specified user will be the set role.
+
+### Example
+This example adds jsalesguy@acme.com to the teamdrive owned by jbossguy@acme.com and makes jsalesguy@acme.com a content and permission manager of the Drive.
+0ABXXXXXXXXXX9PVA is gotten by gam user jbossguy@acme.com print teamdrives [todrive]
+```
+gam user jbossguy@acme.com add drivefileacl 0ABXXXXXXXXXX9PVA user jsalesguy@acme.com role contentmanager
 ```
 ----
 
