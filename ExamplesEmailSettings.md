@@ -56,11 +56,10 @@
 - [Print/Show User Gmail Profile](#print-show-user-gmail-profile)
   - [Print User Gmail Profile](#print-user-gmail-profile)
   - [Show User Gmail Profile](#show-user-gmail-profile)
-- [Print/Show User Google+ Profile](#print-show-user-google-profile)
-  - [Print User Google+ Profile](#print-user-google-profile)
-  - [Show User Google+ Profile](#show-user-google-profile)
-- [Legacy General Settings](#legacy-general-settings)
+- [Managing User Display Language](#managing-user-display-language)
   - [Set User Language](#set-user-language)
+  - [Get User Language](#get-user-language)
+- [Legacy General Settings](#legacy-general-settings)
   - [Set Messages Per Page](#set-messages-per-page)
   - [Enable/Disable Keyboard Shortcuts](#enabledisable-keyboard-shortcuts)
   - [Enable/Disable Personal Indicator Arrows](#enabledisable-personal-indicator-arrows)
@@ -764,21 +763,32 @@ Display or upload to Google Drive a CSV report of user Gmail profile data. The o
 gam user <username>|group <groupname>|ou <ouname>|all users print gmailprofile
 ```
 Display a formatted report of user Gmail profile data.
-
-# Print/Show User Google+ Profile
-## Print User Google+ Profile
+---
+# Managing User Display Language
+## Set User Language
 ### Syntax
 ```
-gam user <username>|group <groupname>|ou <ouname>|all users print gplusprofile [todrive]
+gam user <username>|group <groupname>|ou <ouname>|all users language <language code>
 ```
-Display or upload to Google Drive a CSV report of user Google+ profile data. The optional `todrive` parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. 
-
-## Show User Google+ Profile
+set the display language used for the user. A full list of language codes can be found [here.](https://developers.google.com/gmail/api/guides/language_settings#display_language).
+### Example
+This example sets the user's language to UK English
+```
+gam user jlennon language en-GB
+```
+---
+## Get User Language
 ### Syntax
 ```
-gam user <username>|group <groupname>|ou <ouname>|all users print gplusprofile
+gam user <username>|group <groupname>|ou <ouname>|all users show language
 ```
-Display a formatted report of user Google+ profile data. 
+get the display language currently set for the user.
+### Example
+This example gets the current language of the user.
+```
+gam user jlennon show language
+```
+---
 
 # Legacy General Settings
 ```diff
@@ -788,23 +798,6 @@ Display a formatted report of user Google+ profile data.
 - copy of GAM 3.72 or older around. No support is offered for them and they
 - will cease to work when Google turns the Email Settings API off.
 ```
-
-## Set User Language
-**This command is deprecated and will not work in GAM 3.8+**. [Details](https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#legacy-general-settings)
-### Syntax
-```
-gam user <username>|group <groupname>|ou <ouname>|all users language <language code>
-```
-set the display language used for the user. A full list of language codes can be found [here.](https://developers.google.com/admin-sdk/email-settings/?csw=1#language_tags) Note that language changes can take several hours to appear in the user's interface and may require the user to log out and log back in.
-
-### Example
-This example sets the user's language to UK English
-```
-gam user jlennon language en-GB
-```
-
----
-
 
 ## Set Messages Per Page
 **This command is deprecated and will not work in GAM 3.8+**. [Details](https://github.com/jay0lee/GAM/wiki/ExamplesEmailSettings#legacy-general-settings)
