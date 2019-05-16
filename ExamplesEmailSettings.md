@@ -198,7 +198,7 @@ gam all users delete label "Old Label"
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users filter
   from <email>|to <email>|subject <words>|haswords <words>|nowords <words>|musthaveattachment
-  label <label name>|markread|archive|star|forward <email address>|trash|neverspam|important|notimnportant
+  label <label name>|markread|archive|star|forward <email address>|trash|neverspam|important|notimportant
 ```
 Create a Filter for the given users. Filter must have one or more conditions (from, to, subject, haswords, nowords or musthaveattachment) and one or more actions (label, markread, archive, star, forward, trash, neverspam, important or notimportant). You do not need to create a label before creating a filter that labels messages, creating a filter that labels messages will automatically create the label. Filters are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=6579'>here.</a>
 
