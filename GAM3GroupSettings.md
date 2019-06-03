@@ -203,7 +203,7 @@ Determine who can view this group including past messages sent to the group if i
 ### Example
 This example sets membersonly@acme.com to only be viewable by members.
 ```
-gam update group <group> who_can_view_group all_members_can_view
+gam update group membersonly@acme.com who_can_view_group all_members_can_view
 ```
 
 ---
