@@ -37,9 +37,11 @@ gam calendar joe@acme.com showacl
 ## Adding Users to a Calendar's ACL
 ### Syntax
 ```
-gam calendar <calendar email> add freebusy|read|editor|owner <user email>
+gam calendar <calendar email> add freebusy|read|editor|owner <user email> [sendnotifications true|false]
 ```
 Gives user email the desired level of access to the given calendar by adding the user to the ACL. freebusy allows the user to see only times whe n the calendar is busy without showing event details. read gives the user rights to view but not edit the calendar. editor gives read/write access to the calendar but not ACL or settings modification rights. owner gives the user full access to the calendar with the ability to modify the ACL and calendar settings.
+
+Use the optional sendnotifications flag to choose whether to send notifications about the calendar sharing change or not. The default is True.
 
 **Note:** The special users domain and default cannot be added to a calendar, they can only be updated or deleted by GAM (see below)
 
