@@ -88,9 +88,9 @@ gam calendar bob@example.com update read default
 ## Deleting Users from a Calendar's ACL
 ### Syntax
 ```
-gam calendar <calendar email> delete user <user email>
+gam calendar <calendar email> delete [user <user email>] [id <ACL id>]
 ```
-Removes user email rights to the given calendar. Note that the user may still have some level of rights (freebusy or read) to the calendar based on the default level of access to calendars set within the domain.
+Removes user email rights to the given calendar. Note that the user may still have some level of rights (freebusy or read) to the calendar based on the default level of access to calendars set within the domain. Specifying the ACL by ID is also supported and takes the id column of the [printacl command](#viewing-a-calenders-acl)
 
 **Note:** deleting the domain and default users disables public sharing of your calendar. domain applies to everyone in your Google Apps domain while default applies to everyone with a Google Account.
 
