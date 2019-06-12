@@ -21,9 +21,9 @@ All Google Calendars have an email address associated with them. All users who h
 ## Viewing a Calender's ACL
 ### Syntax
 ```
-gam calendar <calendar email> showacl
+gam calendar <calendar email> showacl|printacl
 ```
-Prints the ACLs for the given calendar. The ACL list will show who has access to the calendar and what level of access they have.
+Shows the ACLs for the given calendar (showacl) or prints CSV output of the ACLs (printacl). The ACL list will show who has access to the calendar and what level of access they have.
 
 ### Example
 This example displays the Calendar ACLs for joe@acme.com
