@@ -749,6 +749,49 @@ This example will trash all messages older than 7 years for members of the group
 ```
 gam group purge7@acme.org trash messages query older_than:7y doit maxtodelete 999999999
 ```
+## Sending Email as a User
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users sendemail [message <message>] [file <file>] [subject <subject] [recipient <recipient>]
+```
+Sends an email as the given user. The optional argument message specifies the text to use for the email message including headers and body. The optional argument file reads the message including headers and body from a local file. An easy way to create a rich email message is to send it to yourself in Gmail UI and then [Download the original](https://support.google.com/mail/answer/29436?hl=en) to a file. The optional arguments subject and recipient set the message subject / recipient respectively and will override the headers set in message or file.
+
+### Example
+This example sends a quick message to the user and from the user
+```
+gam user test@example.com sendemail subject "from me, to me"
+```
+This example sends a message from the user to an external address
+```
+gam user test@example.com sendemail file c:\gam\test.eml recipient thedude@gmail.com
+```
+## Dropping Emails into a User Mailbox
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users insertemail|importemail [message <message>] [file <file>] [subject <subject] [recipient <recipient>] [labels <labels,>]
+```
+Drops an email into the given users mailbox. Note that unlike sendemail, these commands will always put the email directly into the user's mailbox, no matter who the recipient is set to. insertemail uses the [INSERT API method](https://developers.google.com/gmail/api/v1/reference/users/messages/insert) and is fastest though messages will not be de-duplicated or threaded in the Gmail mailbox. importemail uses the [IMPORT API method](https://developers.google.com/gmail/api/v1/reference/users/messages/import) which is slower but offers more processing options during delivery. By default, messages dropped in a user mailbox receive *no labels* which means they are archived and marked as read. To best grab a user's attention for reading the recommendation is to set labels like INBOX,UNREAD,IMPORTANT,STARRED. The optional argument message specified the message including headers and body. The optional argument file reads the message including headers and body from a local file. The optional arguments subject and recipient set the message subject and recipients overriding message and file. The optional argument labels specifies a comma separated list of labels to apply to the message.
+
+Dropped messages do not get processed by user Gmail filters.
+
+### Example
+This example is the fastest way to get an email in front of a LOT of users quickly
+```
+gam print users | gam csv - gam user ~primaryEmail insertemail subject "ALERT: donuts in the break room" labels INBOX,UNREAD,IMPORTANT,STARRED
+```
+## Drafting Emails for a User
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users draftemail [message <message>] [file <file>] [subject <subject] [recipient <recipient>]
+```
+Places a draft email in the given user's mailbox. The optional argument message specifies the email message including headers and body. The optional argument file reads the message from a local file. The optional argument subject sets the message subject overriding message/file. The optional argument recipient sets the message recipient overriding message/file.
+
+### Example
+This example creates a draft message for a user.
+```
+gam user me@example.com draftemail subject "TPS Report" message "This is my TPS report" recipient boss@example.com
+```
+
 # Print/Show User Gmail Profile
 ## Print User Gmail Profile
 ### Syntax
