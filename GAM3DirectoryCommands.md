@@ -819,6 +819,7 @@ gam delete domainalias g.example.com
 
 # Mobile Devices
 ## Perform Wipe, Approve and Other Actions on Mobile Devices
+## Use the "resourceId" column as the mobile id
 ### Syntax
 ```
 gam update mobile <mobile id>
