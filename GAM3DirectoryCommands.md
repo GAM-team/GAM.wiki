@@ -93,7 +93,7 @@ gam update user <email address>
  [password <Password>]
  [username <New Username>]
  [email <New Email>]
- [gal on|off] [suspended on|off]
+ [gal on|off] [suspended on|off] [archived on|off]
  [sha] [md5] [crypt] [nohash]
  [changepassword on|off] [org <Org Name>]
 ```
