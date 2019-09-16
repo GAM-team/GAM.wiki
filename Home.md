@@ -10,7 +10,7 @@
 - [More simple GAM commands](#more-simple-gam-commands)
 - [Running GAM on a Chromebook](#running-gam-on-a-chromebook)
 
-# Introduction.
+# Introduction
 
 GAM is a command line tool that allows administrators to manage many aspects of their G Suite Account. This page provides simple instructions for downloading, installing and starting to use GAM.
 
