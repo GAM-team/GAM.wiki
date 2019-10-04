@@ -14,7 +14,7 @@
   - [Removing permissions to a file/folder for a user](#removing-permissions-to-a-filefolder-for-a-user)
 - [Managing Team Drives](#managing-team-drives)
   - [Creating Team Drives](#creating-team-drives)
-  - [Adding user permissions to Team Drives](#adding-permissions-to-team-drive-for-a-user)
+  - [Adding user permissions to Team Drives](#adding-user-permissions-to-team-drives)
   - [Updating Team Drives](#updating-team-drives)
   - [Deleting Team Drives](#deleting-team-drives)
   - [Showing/Printing Team Drives](#showingprinting-team-drives)
