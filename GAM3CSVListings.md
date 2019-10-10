@@ -288,7 +288,7 @@ gam report drive todrive
 This example narrows the results down to actions performed by john@acme.com on Christmas Day (GMT).
 
 ```
-gam report drive user john@acme.com start 12-25-2013T00:00:00.000Z end 12-25-2013T23:59:59.999Z
+gam report drive user john@acme.com start 2013-12-25T00:00:00.000Z end 2013-12-25T23:59:59.999Z
 ```
 
 ## Admin Actions Report
@@ -308,7 +308,7 @@ gam report admin todrive
 
 This example shows the admin activities of joe@schmo.com for 6/9/13 through 6/12/13 (GMT).
 ```
-gam report admin todrive user joe@schmo.com start 06-09-2013T00:00:00.000Z end 06-12-2013T11:59:59.999Z
+gam report admin todrive user joe@schmo.com start 2013-06-09T00:00:00.000Z end 2013-06-12T11:59:59.999Z
 ```
 
 ## Calendar Actions Report
@@ -322,7 +322,7 @@ Display or upload to Google Drive a CSV report of calendar activities for the G 
 
 This example shows the calendar activities of joe@schmo.com for 6/9/13 through 6/12/13 (GMT).
 ```
-gam report calendar user joe@schmo.com start 06-09-2013T00:00:00.000Z end 06-12-2013T11:59:59.999Z
+gam report calendar user joe@schmo.com start 2013-06-09T00:00:00.000Z end 2013-06-12T11:59:59.999Z
 ```
 
 ## Group Actions Report
@@ -342,7 +342,7 @@ gam report groups todrive
 
 This example shows the group actions of joe@schmo.com for 6/9/13 through 6/12/13 (GMT).
 ```
-gam report groups user joe@schmo.com start 06-09-2013T00:00:00.000Z end 06-12-2013T11:59:59.999Z
+gam report groups user joe@schmo.com start 2013-06-09T00:00:00.000Z end 2013-06-12T11:59:59.999Z
 ```
 
 ## Login Audit Report
