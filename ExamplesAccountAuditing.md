@@ -114,7 +114,7 @@ gam audit monitor delete jsmith fthomas
 ```
 gam audit uploadkey
 ```
-updates the public GPG key that Google's servers use to encrypt Audit Activity and Export files. The key should be provided on Standard Input. See [Using GPG with Audits](ExamplesAccountAuditing#Using_GPG_with_Audits) for more details on GPG keys.
+updates the public GPG key that Google's servers use to encrypt Audit Activity and Export files. The key should be provided on Standard Input. See [Using GPG with Audits](ExamplesAccountAuditing#using-gpg-with-audits) for more details on GPG keys.
 
 This example tells GPG to print the key on standard output and gam reads the key on standard input
 ```
