@@ -36,3 +36,4 @@ GAM Command Reference
 
 Resources
 * [Questions? Visit the GAM Discussion Forum](https://groups.google.com/forum/#!forum/google-apps-manager)
+* How to run GAM on [Chromebooks / Chrome OS](https://github.com/jay0lee/GAM/wiki/Chrome-OS-Installation) and [Android devices](https://github.com/jay0lee/GAM/wiki/Android-Installation).
