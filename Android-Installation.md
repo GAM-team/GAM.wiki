@@ -1,5 +1,7 @@
 GAM now runs on 64-bit Android devices such as Google's Pixel phones. The installation requires an app that adds the Linux environment to Android such as [UserLAnd](https://play.google.com/store/apps/details?id=tech.ula&hl=en_US).
 
+__Note: Chromebooks / Chrome OS devices should install GAM using [these instructions](https://github.com/jay0lee/GAM/wiki/Chrome-OS-Installation).
+
 1. Install the [UserLAnd](https://play.google.com/store/apps/details?id=tech.ula&hl=en_US) app.
 2. Click Debian to install a Debian environment.
 3. Set a username and password.
