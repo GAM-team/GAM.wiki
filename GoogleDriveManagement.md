@@ -54,7 +54,7 @@ gam ou_and_children Students show filelist query "mimeType = 'application/pdf'"
 This example displays all of Joe Schmo's folders.
 
 ```
-gam ou_and_children Students show filelist query "mimeType = 'application/vnd.google-apps.folder'"
+gam user jschmo@acme.com show filelist query "mimeType = 'application/vnd.google-apps.folder'"
 ```
 
 ---
