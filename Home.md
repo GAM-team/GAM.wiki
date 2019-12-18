@@ -9,6 +9,8 @@
 - [Running GAM for the First Time](#running-gam-for-the-first-time)
 - [More simple GAM commands](#more-simple-gam-commands)
 - [Running GAM on a Chromebook](#running-gam-on-a-chromebook)
+- [Using GAM with a HTTP Proxy](#using-gam-with-a-http-proxy)
+- [Using GAM with SSL / TLS MitM Inspection](#using-gam-with-ssl-tls-mitm-inspection)
 
 # Introduction
 
@@ -117,3 +119,14 @@ these are just a few examples, more are available under the topics to the right.
 
 # Running GAM on a Chromebook
 If you only have a Chromebook available (and let's face it, this is the G Suite environment, so most likely you do!) then you can use the [G Suite Cloud Shell](https://console.cloud.google.com/cloudshell), and follow the normal GAM install process. If your Chromebook is on the list for [Crostini support](https://chromium.googlesource.com/chromiumos/docs/+/master/containers_and_vms.md#supported-now), another option GAM can be installed in a Linux container on your Chromebook.
+
+# Using GAM with a HTTP Proxy
+GAM should be run on a server with direct access to talk to Google servers via the Internet. However, if you must push GAM traffic through an HTTP proxy this can be done by setting the `HTTP_PROXY` environment variable.
+
+```
+export HTTP_PROXY="http://192.168.1.1:3128"
+gam info domain
+```
+
+# Using GAM with SSL / TLS MitM Inspection
+By default, GAM verifies the Google HTTPS servers it talks to use public certificates signed by known certificate authorities. The authorities are listed in [this file](https://github.com/httplib2/httplib2/blob/master/python3/httplib2/cacerts.txt). GAM should be run on a server with direct access to talk to Google servers via the Internet, SSL / TLS inspection should NOT be used. If it must be used, you can tell GAM to check the SSL / TLS certificates against your own certificate authority file by setting the `GAM_CA_FILE` which should point to a PEM formatted file which contains your certificate authority.
