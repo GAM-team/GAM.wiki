@@ -10,7 +10,7 @@
 - [More simple GAM commands](#more-simple-gam-commands)
 - [Running GAM on a Chromebook](#running-gam-on-a-chromebook)
 - [Using GAM with a HTTP Proxy](#using-gam-with-a-http-proxy)
-- [Using GAM with SSL / TLS MitM Inspection](#using-gam-with-ssl-tls-mitm-inspection)
+- [Using GAM with SSL / TLS MitM Inspection](#using-gam-with-ssl--tls-mitm-inspection)
 
 # Introduction
 
