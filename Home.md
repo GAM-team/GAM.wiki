@@ -8,7 +8,7 @@
   - [Authorize User Data and Settings Access](#authorize-user-data-and-settings-access)
 - [Running GAM for the First Time](#running-gam-for-the-first-time)
 - [More simple GAM commands](#more-simple-gam-commands)
-- [Running GAM on a Chromebook](#running-gam-on-a-chromebook)
+- [Running GAM on Android or a Chromebook](#running-gam-on-android-or-a-chromebook)
 - [Using GAM with a HTTP Proxy](#using-gam-with-a-http-proxy)
 - [Using GAM with SSL / TLS MitM Inspection](#using-gam-with-ssl--tls-mitm-inspection)
 
@@ -117,8 +117,8 @@ gam user crashtestdummy imap on
 
 these are just a few examples, more are available under the topics to the right. Have fun!
 
-# Running GAM on a Chromebook
-If you only have a Chromebook available (and let's face it, this is the G Suite environment, so most likely you do!) then you can use the [G Suite Cloud Shell](https://console.cloud.google.com/cloudshell), and follow the normal GAM install process. If your Chromebook is on the list for [Crostini support](https://chromium.googlesource.com/chromiumos/docs/+/master/containers_and_vms.md#supported-now), another option GAM can be installed in a Linux container on your Chromebook.
+# Running GAM on Android or a Chromebook
+See [running GAM on a Chromebook](https://github.com/jay0lee/GAM/wiki/Chrome-OS-Installation) and [running GAM on Android](https://github.com/jay0lee/GAM/wiki/Android-Installation)
 
 # Using GAM with a HTTP Proxy
 GAM should be run on a server with direct access to talk to Google servers via the Internet. However, if you must push GAM traffic through an HTTP proxy this can be done by setting the `HTTP_PROXY` environment variable.
