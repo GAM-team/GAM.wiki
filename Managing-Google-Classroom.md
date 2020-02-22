@@ -272,9 +272,9 @@ gam print courses state active,provisioned
 ## Printing Course Participants
 ### Syntax
 ```
-gam print course-participants [course <id or alias>] [student <email>] [teacher <email>] [todrive]
+gam print course-participants [course <id or alias>] [student <email>] [teacher <email>] [show teachers|students|all] [todrive]
 ```
-Output CSV format details of course participants. The optional course parameter limits results to the given course. Multiple course parameters can be included to pull participants for a subset of courses. If no course parameter is specified then participants will be retrieved for all courses. The optional student and teacher parameters limit the courses returned to those where the given user is a teacher or student. The optional state parameter specifies a comma separated list of states (active, archived, provisioned, declined, suspended). Only courses in those states will be included in the results. The optional todrive argument creates a Google Drive spreadsheet of the results rather than outputting the information to the console.
+Output CSV format details of course participants. The optional course parameter limits results to the given course. Multiple course parameters can be included to pull participants for a subset of courses. If no course parameter is specified then participants will be retrieved for all courses. The optional student and teacher parameters limit the courses returned to those where the given user is a teacher or student. The optional state parameter specifies a comma separated list of states (active, archived, provisioned, declined, suspended). Only courses in those states will be included in the results. The optional show parameter limits the participants to teachers or students, and defaults to all participants. The optional todrive argument creates a Google Drive spreadsheet of the results rather than outputting the information to the console.
 
 ### Examples
 This example prints all course participants in all courses.
@@ -284,5 +284,9 @@ gam print course-participants
 this example creates a spreadsheet of the course participants in all three sections of Chemistry.
 ```
 gam print course-participants course chemistry-101-s01 course chemistry-101-s02 course chemistry-101-s03 todrive
+```
+this example creates a spreadsheet of only the course teachers in all three sections of Chemistry.
+```
+gam print course-participants course chemistry-101-s01 course chemistry-101-s02 course chemistry-101-s03 show teachers todrive
 ```
 ----
