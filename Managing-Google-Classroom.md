@@ -17,6 +17,8 @@
 - [Course And Course Participant Reports](#course-and-course-participant-reports)
   - [Printing Courses](#printing-courses)
   - [Printing Course Participants](#printing-course-participants)
+- [Troubleshooting](#troubleshooting)
+  - [403 Error](#403-error)
 
 # Managing Courses
 ## Creating A Course
@@ -290,3 +292,7 @@ this example creates a spreadsheet of only the course teachers in all three sect
 gam print course-participants course chemistry-101-s01 course chemistry-101-s02 course chemistry-101-s03 show teachers todrive
 ```
 ----
+# Troubleshooting
+## 403 Error
+If you're using the default Super Admin account _(the very first account in your G Suite organization, that has all the permissions by default)_ you can get a `403: The caller does not have permission - 403 error`. In this case you have to create a new account, and assign Super Admin Role to it, and use that with gam. 
+In addition, with the default Super Admin account, the `gam print courses` will not list all the courses in the organization.
