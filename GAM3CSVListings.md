@@ -10,7 +10,7 @@
 - [Print Licenses](#print-licenses)
 - [Reports](#reports)
   - [User Report](#users-report)
-  - [Domain Report](#domain-report)
+  - [Customer Report](#customer-report)
   - [Drive Report](#drive-report)
   - [Admin Actions Report](#admin-actions-report)
   - [Calendar Actions Report](#calendar-actions-report)
@@ -257,17 +257,17 @@ gam report users parameters accounts:drive_used_quota_in_mb,accounts:gmail_used_
 ---
 
 
-## Domain Report
+## Customer Report
 ### Syntax
 ```
-gam report domain [todrive] [date <yyyy-mm-dd>]
+gam report customer [todrive] [date <yyyy-mm-dd>]
 ```
 Display or upload to Google Drive a CSV report of aggregate user data across the G Suite instance (all users). The optional todrive parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. The optional date parameter specifies when the report should be pulled for, when not specified, GAM pulls the most recently available report from Google.
 
 ### Example
-This example uploads to Google Drive the most recent domain report
+This example uploads to Google Drive the most recent customer report
 ```
-gam report domain todrive
+gam report customer todrive
 ```
 
 ## Drive Report
