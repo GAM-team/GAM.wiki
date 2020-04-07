@@ -11,6 +11,8 @@
 - [Reports](#reports)
   - [User Report](#users-report)
   - [Customer Report](#customer-report)
+  - [Usage Reports](#usage-reports)
+  - [Possible Usage Parameters](#possible-usage-parameters)
   - [Drive Report](#drive-report)
   - [Admin Actions Report](#admin-actions-report)
   - [Calendar Actions Report](#calendar-actions-report)
@@ -270,6 +272,31 @@ This example uploads to Google Drive the most recent customer report
 gam report customer todrive
 ```
 
+## Usage Reports
+### Syntax
+```
+gam report usage user|customer parameters <comma separated parameters> [start_date yyyy-mm-dd] [end_date yyyy-mm-dd] [orgunit <ou of users>] [skip_dates yyyy-mm-dd...] [skip_days_of_week mon,tue...] [todrive] [users|group|csvfile]
+```
+Provides CSV output of customer or user service usage. When the optional todrive argument is specified a Google Sheet is created and a chart can easily be added to present a graphical timeline. The parameters argument is required and specifies a comma-separated list of which parameters to retrieve. Possible parameter values can be discovered with the [gam report usageparameters](#possible-usage-parameters) command. The optional start_date and end_date arguments specify the date range to retrieve. When not specified, start_date will be one month ago and end_date will be the most recent report (may be 3-4 days old). The optional orgunit argument specifies a Google Organizational unit of users to retrieve report data against, orgunit works only with user, not customer. The optional arguments skip_dates and skip_days_of_week specify precise dates or days of week when usage should not be retrieved. This allows you to remove weekends or holidays from the usage data reducing "camel humping" of the data. By default with the user usage report, all users are retrieved or, if orgunit is specified users of a given orgunit are retrieved. Optionally you can specify a group, list of users or csvfile of users to retrieve. Note that this option can be very slow as an API call will be made per-user, per date.
+
+### Example
+This example generates a Google Sheet of Google Meet total usage across your users. Once in the Sheet a chart can easily be added to provide a graphical timeline of usage trends. Note that total_call_minutes = sum of all user time spent on a meeting, 5 users in a 10 minute meeting = 50 call minutes and total_meeting_minutes = sum of all meeting times, 5 users in a 10 minute meeting = 10 meeting minutes.
+```
+gam report usage customer parameters meet:total_call_minutes,meet:total_meeting_minutes todrive start_date 2020-03-01 skip_days_of_week sat,sun skip_dates 2020-03-06
+```
+----
+## Possible Usage Parameters
+### Syntax
+```
+gam report usageparameters customer|user
+```
+provides a printed list of all possible parameters which can be used with the [gam report usage](#usage-reports) parameters argument.
+
+### Example
+Shows all usage parameters available for customer
+```
+gam report usageparameters customer
+```
 ## Drive Report
 ### Syntax
 ```
