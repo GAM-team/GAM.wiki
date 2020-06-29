@@ -203,7 +203,7 @@ gam user <username>|group <groupname>|ou <ouname>|all users filter
   from <email>|to <email>|subject <words>|haswords <words>|nowords <words>|musthaveattachment
   label <label name>|markread|archive|star|forward <email address>|trash|neverspam|important|notimportant
 ```
-Create a Filter for the given users. Filter must have one or more conditions (from, to, subject, haswords, nowords or musthaveattachment) and one or more actions (label, markread, archive, star, forward, trash, neverspam, important or notimportant). You do not need to create a label before creating a filter that labels messages, creating a filter that labels messages will automatically create the label. Filters are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=6579'>here.</a>
+Create a Filter for the given users. Filter must have one or more conditions (from, to, subject, haswords, nowords or musthaveattachment) and one or more actions (label, markread, archive, star, forward, trash, neverspam, important or notimportant). You do not need to create a label before creating a filter that labels messages, creating a filter that labels messages will automatically create the label. **Filters** are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=6579'>here</a> and **Search operators** <a href='https://support.google.com/mail/answer/7190?hl=en'>here</a>.
 
 ### Example
 This example creates a filter for the user john that labels message from dianne@gmail.com and archives them (thus they will only appear under the label)
