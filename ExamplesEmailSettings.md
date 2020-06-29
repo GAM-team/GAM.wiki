@@ -205,11 +205,22 @@ gam user <username>|group <groupname>|ou <ouname>|all users filter
 ```
 Create a Filter for the given users. Filter must have one or more conditions (from, to, subject, haswords, nowords or musthaveattachment) and one or more actions (label, markread, archive, star, forward, trash, neverspam, important or notimportant). You do not need to create a label before creating a filter that labels messages, creating a filter that labels messages will automatically create the label. **Filters** are described <a href='http://mail.google.com/support/bin/answer.py?hl=en&answer=6579'>here</a> and **Search operators** <a href='https://support.google.com/mail/answer/7190?hl=en'>here</a>.
 
-### Example
-This example creates a filter for the user john that labels message from dianne@gmail.com and archives them (thus they will only appear under the label)
+### Examples
+This example creates a filter for the user john that labels messages from dianne@gmail.com and archives them (thus they will only appear under the label)
 
 ```
 gam user john filter from dianne@gmail.com label Dianne archive
+```
+This example creates a filter for the user john that marks messages from dianne@gmail.com as category:primary and stars them (hint: you can find **all predefined Lable/Category types** [here](https://developers.google.com/gmail/api/guides/labels))
+
+```
+gam user john filter from dianne@gmail.com label "CATEGORY_PERSONAL" star
+```
+
+This example creates a filter for the user john that labels messages from anyuser@anysubdomain.example.com and anyuser@example.com and marks messages to never send to spam (hint: `-me` avoids **Sent messages** to show up in the INBOX)
+
+```
+gam user john filter from "-me AND .example.com OR example.com" label "thrusted" neverspam
 ```
 
 ## Retrieve a Filter
