@@ -343,7 +343,7 @@ gam delete user pbest
 ```
 gam undelete user <email address>
 ```
-Undeletes a user account deleted in the last 5 days. In order to undelete a user, there must not be any other users or groups with conflicting primary or alias email addresses. See Google's [Restore a recently deleted user](http://support.google.com/a/bin/answer.py?hl=en&answer=1397578) documentation for more help.
+Undeletes a user account deleted in the last 20 days. In order to undelete a user, there must not be any other users or groups with conflicting primary or alias email addresses. See Google's [Restore a recently deleted user](http://support.google.com/a/bin/answer.py?hl=en&answer=1397578) documentation for more help.
 
 ---
 
