@@ -108,11 +108,7 @@ Adapted with love from the [GAM Cheat Sheet](https://gamcheatsheet.com/)
 
 # Team Drive
 
-## gam user \<email\> add teamdrive \<name\>
-
-## gam user \<email\> update teamdrive \<id\> [name \<name\>]
-
-## gam user \<email\> delete teamdrive \<id\>
+## gam user \<email\>
 
 ## gam user \<email\> print|show teamdrives
  [todrive] [asadmin]
