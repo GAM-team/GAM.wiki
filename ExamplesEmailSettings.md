@@ -782,9 +782,9 @@ Drops an email into the given users mailbox. Note that unlike sendemail, these c
 Dropped messages do not get processed by user Gmail filters.
 
 ### Example
-This example is the fastest way to get an email in front of a LOT of users quickly
+This example is the fastest way to get an email in front of a LOT of users quickly with a custom message per-user.
 ```
-gam print users | gam csv - gam user ~primaryEmail insertemail subject "ALERT: donuts in the break room" labels INBOX,UNREAD,IMPORTANT,STARRED
+gam print users givenname | gam csv - gam user ~primaryEmail insertemail subject "ALERT: ~~givenName~~ donuts in the break room" labels INBOX,UNREAD,IMPORTANT,STARRED
 ```
 ## Drafting Emails for a User
 ### Syntax
