@@ -55,3 +55,8 @@ This example creates an Android phone so it is ready to be user-enrolled as a co
 ```
 gam create device serial_number abc123 device_type android
 ```
+----
+
+# Action a device (delete, wipe or cancel wipe)
+## Syntax
+## Example
