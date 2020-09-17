@@ -10,7 +10,8 @@ GAM 5.20 adds support for the new [Cloud Identity Devices API calls](https://clo
 # Printing devices
 ## Syntax
 ```
-gam print devices [filter <filter>] [no_company_devices] [no_personal_devices] [no_users] [to_drive] [sort_headers]
+gam print devices [filter <filter>] [no_company_devices] [no_personal_devices]
+    [no_users] [to_drive] [sort_headers]
 ```
 Prints CSV output of devices registered in your domain. The optional parameter limits which devices are returned based on [Google's filter syntax](https://support.google.com/a/answer/7549103). By default, both company-owned and personal/BYOD devices are retrieved. The optional arguments no_company_devices and no_personal_devices reduce which devices are retrieved. By default, information on associated user profiles is also retrieved. The optional argument no_users disables user profile retrieval. The optional argument to_drive creates a Google Sheet with the CSV data rather than outputing it to the screen. The optional argument sort_headers will sort the output columns alphabetically by header.
 
@@ -28,7 +29,10 @@ gam print devices no_personal_devices
 # Sync devices with a CSV file
 ## Syntax
 ```
-gam sync devices [filter <filter>] [csv_file <csv file>] [serial_number_column <column>] [device_type_column <column>] [asset_id_column <column>] [static_device_type <type>] [unassigned_missing_action <delete|wipe|donothing>] [assigned_missing_action <delete|wipe|donothing>]
+gam sync devices [filter <filter>] [csv_file <csv file>] [serial_number_column <column>]
+    [device_type_column <column>] [asset_id_column <column>] [static_device_type <type>]
+    [unassigned_missing_action <delete|wipe|donothing>]
+    [assigned_missing_action <delete|wipe|donothing>]
 ```
 Syncs the company-owned inventory of devices with a local CSV file. The optional parameter limits which devices are returned based on [Google's filter syntax](https://support.google.com/a/answer/7549103). The filter can be used to only sync the file against one portion of the company-owned inventory such as Windows or Android devices. csv_file is a required argument and specifies the CSV file GAM should read for the sync. By default, GAM looks for columns named serialNumber and deviceType, asset_id is not used. The optional arguments serial_number_column, device_type_column and asset_id_column specify other columns to use if your headers are different. If you know all devices in your CSV are of the same type you can specify static_device_type to use that type for all created devices. By default, GAM will delete any devices that are registered in Google admin company-owned inventory but are not present in the CSV file AND have not been assigned to a user yet. Missing devices that are registered to a user will be left alone. The optional arguments unassigned_missing_action and assigned_missing_action specify what action GAM should perform on these devices.
 
