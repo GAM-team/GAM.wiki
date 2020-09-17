@@ -1,7 +1,7 @@
 - [Printing devices](#printing-devices)
 - [Sync devices with a CSV file](#sync-devices-with-a-csv-file)
 - [Get information about a device](#get-information-about-a-device)
-- [Create a corporate device)(#create-a-corporate-device)
+- [Create a corporate device](#create-a-corporate-device)
 - [Action a device (delete, wipe or cancel wipe)](#action-a-device)
 - [Action a device user (delete, wipe, cancel wipe, approve or block)](#action-a-device)
 
@@ -40,4 +40,18 @@ Syncs the company-owned inventory of devices with a local CSV file. The optional
 This example reads devices.csv which has only the header serialNumber and will create any that are in the file but not in Google as well as delete any that are in Google but not the file and are not yet assigned to a user. The filter ensures that GAM is only comparing against Android devices in the Google inventory.
 ```
 gam sync devices csv_file android-devices.csv filter type:android static_device_type android
+```
+----
+
+# Create a corporate device
+## Syntax
+```
+gam create device [serial_number <serial>] [device_type <type>]
+```
+Adds a new device to the Google company-owned inventory. Once a user is assigned and enrolled on the device the device will be considered company-owned for management purposes. The device will also register as company-owned with Google services like [Context-Aware Access (CAA)](https://support.google.com/a/answer/9275380?hl=en). Arguments serial_number and device_type are both required and specify the serial and device type respectively. Device type can be one of ANDROID, IOS, GOOGLE_SYNC, WINDOWS, MAC_OS, LINUX or CHROME_OS.
+
+## Example
+This example creates an Android phone so it is ready to be user-enrolled as a company-owned device
+```
+gam create device serial_number abc123 device_type android
 ```
