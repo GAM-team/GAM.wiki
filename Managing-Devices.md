@@ -1,5 +1,5 @@
 - [Printing devices](#printing-devices)
-- [Sync devices with a CSV file](#syncing-devices-with-a-csv-file)
+- [Sync devices with a CSV file](#sync-devices-with-a-csv-file)
 - [Get information about a device](#get-information-about-a-device)
 - [Create a corporate device)(#create-a-corporate-device)
 - [Action a device (delete, wipe or cancel wipe)](#action-a-device)
