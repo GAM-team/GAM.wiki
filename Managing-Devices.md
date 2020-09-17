@@ -2,8 +2,8 @@
 - [Sync devices with a CSV file](#sync-devices-with-a-csv-file)
 - [Get information about a device](#get-information-about-a-device)
 - [Create a corporate device](#create-a-corporate-device)
-- [Action a device (delete, wipe or cancel wipe)](#action-a-device)
-- [Action a device user (delete, wipe, cancel wipe, approve or block)](#action-a-device)
+- [Action a device (delete, wipe or cancel wipe)](#action-a-device-delete-wipe-or-cancel-wipe)
+- [Action a device user (delete, wipe, cancel wipe, approve or block)](#action-a-device-user-delete-wipe-cancel-wipe-approve-or-block)
 
 GAM 5.20 adds support for the new [Cloud Identity Devices API calls](https://cloud.google.com/identity/docs/reference/rest/v1/devices). The new API allows management of mobile and desktop devices and also allows managing your [company-owned device inventory](https://support.google.com/a/answer/9090870?hl=en).
 
@@ -59,4 +59,36 @@ gam create device serial_number abc123 device_type android
 
 # Action a device (delete, wipe or cancel wipe)
 ## Syntax
+```
+gam delete|wipe|cancel_wipe id <device id>
+```
+deletes, wipes all device data or cancels a pending wipe respectively. id is a required argument and specifies the name/ID of the device to be acted upon.
+
 ## Example
+This example deletes a device so that it will no longer show in the Google admin console. Sync will also break for the user but no user data on device should be removed.
+```
+gam delete device id devices/CiRkMzk4N2RjYS1hODhmLTQwYTAtOTQ1Zi1mZDMwOTY2MmNjNGY%3D
+```
+This example wipes a device (factory reset). All data on the device will be lost.
+```
+gam wipe device id devices/CiRkMzk4N2RjYS1hODhmLTQwYTAtOTQ1Zi1mZDMwOTY2MmNjNGY%3D
+```
+----
+
+# Action a device user (delete, wipe, cancel wipe, approve or block)
+## Syntax
+```
+gam delete|wipe|cancelwipe|approve|block deviceuser id <device id>
+```
+deletes, wipes all device data, cancels a pending wipe respectively, approves or blocks a user profile on a device. id is a required argument and specifies the name/ID of the device user profile to be acted upon.
+
+## Example
+This example deletes a device user so that it will no longer show in the Google admin console. Sync will also break for the user but no user data on device should be removed.
+```
+gam delete deviceuser id devices/CiRjY2RiZjk5Yy01Y2EwLTQyMTUtODY4Yi0zZjI5ZGRkODc2M2M%3D/deviceUsers/0af7153a-f661-4baa-a666-e3868340290e
+```
+This example wipes a device a device user profile. In the case of Android for Work, the work profile will be removed but the personal profile left alone.
+```
+gam wipe device id devices/CiRjY2RiZjk5Yy01Y2EwLTQyMTUtODY4Yi0zZjI5ZGRkODc2M2M%3D/deviceUsers/0af7153a-f661-4baa-a666-e3868340290e
+```
+----
