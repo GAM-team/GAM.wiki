@@ -10,6 +10,8 @@
   - [List Backup Codes For Users](#list-backup-codes-for-users)
   - [Generate New Backup Codes For Users](#generate-new-backup-codes-for-users)
   - [Delete Backup Codes For Users](#delete-backup-codes-for-users)
+- [Disabling 2SV for a user](#disabling-2sv-for-a-user)
+- [Signing a user out](#signing-a-user-out)
 - [Deprovisioning A User](#deprovisioning-a-user)
 
 # OAuth Tokens
@@ -229,8 +231,35 @@ larry@acme.com,True,True
 sally@acme.com,True,False
 
 ```
+# Disabling 2SV for a user
+## Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>| file <filename> | all users turnoff2sv
+```
+Turns two-step verification off for the specified users. This is only recommended when a user is unable to complete 2nd factor authentication (and admin has verified user identity) or when admin needs to take over a user account and does not have the second factor credentials.
 
+## Example
+This example turns 2sv off for Juan's account
+```
+gam user juan@example.com turnoff2sv
+```
+----
+# Signing a user out
+## Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>| file <filename> | all users signout
+```
+Signs a user out of their account by resetting their cookies. Note that how different devices and accounts react to the cookie reset will vary and is not something GAM can control. See [Google's help article](https://support.google.com/a/answer/2537800?hl=en#resetcookies) for more details.
 
+## Example
+Michele checked his email on a hotel lobby kiosk computer and thinks he forgot to sign out. This command signs him out of all locations
+```
+gam user michele@example.com signout
+```
+This example signs all students out and can be scheduled to run at 10pm each night. We'll use [CSV processing](https://github.com/jay0lee/GAM/wiki/BulkOperations#using-csv-files) to speed up the signout.
+```
+gam print users query "orgUnitPath=/Students" | gam csv - gam user ~primaryEmail signout
+```
 ---
 
 # Deprovisioning A User
