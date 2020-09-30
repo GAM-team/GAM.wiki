@@ -8,14 +8,25 @@ GAM supports the licenses listed in the "Product SKU ID" column of [Google's Doc
 
 | license                  | abbreviation  |
 |--------------------------|---------------|
-| G Suite Basic |  gsuitebasic |
-| G Suite Business    | gsuitebusiness           |
-| G Suite Message Security  | postini          |
+| Cloud Identity Free | cloudidentity |
+| Cloud Identity Premium | cloudidentitypremium |
+| G Suite Enterprise for Education | gsuiteenterpriseeducation |
+| G Suite Enterprise for Education (Student) | gsuiteenterpriseeducationstudent |
+| G Suite Free/Standard | standard |
 | G Suite Lite | gsuitelite                      |
+| G Suite Basic |  gsuitebasic |
+| G Suite Essentials | gsuiteessentials |
+| G Suite Business    | gsuitebusiness           |
 | G Suite Enterprise | gsuiteenterprise          |
+| G Suite Business Archived | gsuitebusinessarchived |
+| G Suite Enterprise Archived | gsuiteenterprisearchived |
+| G Suite Message Security  | postini          |
 | G Suite Government | gsuitegov          |
 | Google Vault             | vault         |
 | Google Vault Former Employee | vfe       |
+| Google Voice Starter | voicestarter |
+| Google Voice Standard | voicestandard |
+| Google Voice Premier | voicepremier |
 | Google Drive Storage 20gb | 20gb |
 | Google Drive Storage 50gb | 50gb |
 | Google Drive Storage 200gb | 200gb |
