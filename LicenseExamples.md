@@ -2,6 +2,7 @@
 - [Adding a License for Users](#adding-a-license-for-users)
 - [Updating a License for Users](#updating-a-license-for-users)
 - [Deleting a License for Users](#deleting-a-license-for-users)
+- [Sync a License for Users](#sync-a-license-for-users)
 
 # License Types
 GAM supports the licenses listed in the "Product SKU ID" column of [Google's Documentation](https://developers.google.com/admin-sdk/licensing/v1/how-tos/products). Additionally, GAM supports abbreviations for some of the SKU names:
@@ -87,3 +88,21 @@ gam all users delete license coordinate
 ```
 
 ---
+
+# Sync a License for Users
+## Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users sync license <sku>
+```
+Adds and removes licenses from users based on their inclusion in the specified user list. The inclusion list could be a Google Group, OrgUnit or local text file. Users who are not included in the user list and who have the license applied will have the given license type removed from their account. Users included in the user list and who do not have the license will have it added to their account.
+
+## Example
+This example will create two Google Groups named e4e and e4es, add currently licensed users to the groups and finally sync the license to the group. Because we use group_ns (group no suspended) in the last step, suspended users will have the license removed. Rerunning the final two commands on a recurring basis will keep the licenses aligned with the non-suspended group members.
+
+```
+gam create group e4e "G Suite Enterprise for EDU users"
+gam create group e4es "G Suite Enterprise for EDU Student users"
+gam update group e4e add members license gsuiteenterpriseeducation
+gam update group e4es add members license gsuiteenterpriseeducationstudent
+gam group_ns e4e sync license gsuiteenterpriseforeducation
+gam group_ns e4es sync license gsuiteenterpriseforeducationstudent
