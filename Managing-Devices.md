@@ -87,8 +87,8 @@ This example deletes a device user so that it will no longer show in the Google 
 ```
 gam delete deviceuser id devices/CiRjY2RiZjk5Yy01Y2EwLTQyMTUtODY4Yi0zZjI5ZGRkODc2M2M%3D/deviceUsers/0af7153a-f661-4baa-a666-e3868340290e
 ```
-This example wipes a device a device user profile. In the case of Android for Work, the work profile will be removed but the personal profile left alone.
+This example wipes a device user profile from a device. In the case of Android for Work, the work profile will be removed but the personal profile left alone.
 ```
-gam wipe device id devices/CiRjY2RiZjk5Yy01Y2EwLTQyMTUtODY4Yi0zZjI5ZGRkODc2M2M%3D/deviceUsers/0af7153a-f661-4baa-a666-e3868340290e
+gam wipe deviceuser id devices/CiRjY2RiZjk5Yy01Y2EwLTQyMTUtODY4Yi0zZjI5ZGRkODc2M2M%3D/deviceUsers/0af7153a-f661-4baa-a666-e3868340290e
 ```
 ----
