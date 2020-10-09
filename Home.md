@@ -14,9 +14,9 @@
 
 # Introduction
 
-GAM is a command line tool that allows administrators to manage many aspects of their G Suite Account. This page provides simple instructions for downloading, installing and starting to use GAM.
+GAM is a command line tool that allows administrators to manage many aspects of their Google Workspace (formerly G Suite / Google Apps) Account. This page provides simple instructions for downloading, installing and starting to use GAM.
 
-GAM requires G Suite Business, Education, Partner or Government Edition.  G Suite Legacy Free Edition has limited API support and not all GAM commands work.
+GAM requires paid (or Education/non-profit) editions of Google Workspace. G Suite Legacy Free Edition has limited API support and not all GAM commands work.
 
 While many GAM functions do not require domain administrative privileges, the setup does.
 
@@ -45,7 +45,7 @@ bash <(curl -s -S -L https://git.io/install-gam) -l
 # Configure GAM
 To run any of the commands, GAM needs three things to complete the configuration:
 * An API project which identifies your install of GAM to Google and keeps track of API quotas.
-* Authorization to act as your G Suite Administrator.
+* Authorization to act as your Google Workspace Administrator.
 * A special service account that is authorized to act on behalf of your users in order to modify user-specific settings and data such as Drive files, Calendars and Gmail messages and settings like signatures.
 
 ## Creating a Project
@@ -54,27 +54,27 @@ If GAM isn't already prompting you to create a project, you can run:
 gam create project
 ```
 to get started.
-* GAM will prompt you for your G Suite admin email address. Enter the address of a super admin in your G Suite instance.
+* GAM will prompt you for your Google Workspace admin email address. Enter the address of a super admin in your Google Workspace instance.
 * Depending on your choices, either a website will open automatically or you'll be given a URL to go to to authorize GAM to create projects as the admin you specified. Click allow, copy the code if given one and switch back to the GAM window.
 * GAM will now create the project, turn on necessary Google APIs for the project such as Drive, Gmail, Admin SDK, etc and finally create a service account.
 * Next, you'll be asked to go to a URL and perform a few actions to create a "OAuth client ID". Follow the steps as provided and copy the client ID and secret back into GAM when prompted.
-* Now you are asked to return to the browser window and make a change to your new service account. Once you've enabled G Suite Domain-wide Delegation, return to the GAM console window.
+* Now you are asked to return to the browser window and make a change to your new service account. Once you've enabled Google Workspace Domain-wide Delegation, return to the GAM console window.
 
 ## Authorize Admin Access
-* If you're not already prompted to authorize an admin as part of the install and configure process above, you can manually start the authorization by running `gam oauth create`. You'll be prompted for the email address of a super admin in your G Suite domain.
+* If you're not already prompted to authorize an admin as part of the install and configure process above, you can manually start the authorization by running `gam oauth create`. You'll be prompted for the email address of a super admin in your Google Workspace domain.
 * You'll be presented a long list of APIs that GAM can use. By default, the most important APIs are selected. Unless you know what you are doing you can leave this selection as is and press C to continue to authorization.
 * GAM will either open a web page for you or prompt you with a URL to visit in order to authorize admin access. Visit the URL and Authorize. You may need to copy a code from the browser back to the GAM window.
 * That's it, GAM is now authorized to perform admin actions.
 
 ## Authorize User Data and Settings Access
 * If you're not already prompted to authorize user data access as part of the install and configure process above, you can manually start the authorization process by running `gam user a_user@example.com check serviceaccount`.
-* GAM will prompt you for the email address of a regular, non-admin user in your G Suite domain. Make sure this user has the Gmail, Drive and Calendar services enabled. If the service is not enabled, GAM will fail to connect to that service for the user.
+* GAM will prompt you for the email address of a regular, non-admin user in your Google Workspace domain. Make sure this user has the Gmail, Drive and Calendar services enabled. If the service is not enabled, GAM will fail to connect to that service for the user.
 * Now GAM will attempt to authenticate with each service / scope via the service account and acting on behalf of the user you specified above. It's expected that the first time through these attempts will FAIL. GAM will provide you with a URL to visit, a "Client name" and a list of scopes. Visit the URL and copy the "Client name" and scopes. Pay special attention when copying the scopes that you don't accidentally cut off the full list of URLs.
 * Once you've authorized the Client name for the scopes in the admin console, re-run the check by saying Y or running `gam user a_user@example.com check serviceaccount` again. It may take a few minutes after authorizing the scopes for all tests to PASS. If you've confirmed the Client name and scopes are listed properly on the website, grab a coffee and then try again.
 
 That's it! GAM is now setup and ready to run.
 
-**Note :** If you're getting a 401 error "client not found" from Google OAuth Authorisation, please check that the client_secrets.json file inside your gam directory matches your GSuite API client id and customer secrets (recursive creation of projects creates new files on the filesystem instead of overwriting the default one)
+**Note:** If you're getting a 401 error "client not found" from Google OAuth Authorization, please check that the client_secrets.json file inside your GAM directory matches your Google Workspace API client ID and customer secrets (recursive creation of projects creates new files on the filesystem instead of overwriting the default one).
 
 # Running GAM for the First Time
 Open a command prompt, shell or terminal on your computer. On Windows, you can do this by going to Start -> Programs -> Accessories -> Command Prompt. Now run:
@@ -83,7 +83,7 @@ Open a command prompt, shell or terminal on your computer. On Windows, you can d
 gam info user
 ```
 
-You'll be asked to specify which "scopes" you'd like the OAuth token to support. For now, select the last option to continue, all scopes will be selected. Next GAM will open up a web page in order for you to grant access to retrieve data and make changes to your G Suite account. Make sure you are logged in to a Google G Suite Administrator account before granting access. Once you've granted access, switch back to the command prompt window, GAM should already be working to display information about your user account.
+You'll be asked to specify which "scopes" you'd like the OAuth token to support. For now, select the last option to continue, all scopes will be selected. Next GAM will open up a web page in order for you to grant access to retrieve data and make changes to your Google Workspace account. Make sure you are logged in to a Google Workspace Administrator account before granting access. Once you've granted access, switch back to the command prompt window, GAM should already be working to display information about your user account.
 
 Congrats, you're up and running with GAM.
 
@@ -129,4 +129,4 @@ gam info domain
 ```
 
 # Using GAM with SSL / TLS MitM Inspection
-By default, GAM verifies the Google HTTPS servers it talks to using public certificates signed by known certificate authorities. The authorities are listed in [this file](https://github.com/httplib2/httplib2/blob/master/python3/httplib2/cacerts.txt). GAM should be run on a server with direct access to talk to Google servers via the Internet, SSL / TLS inspection should NOT be used. If it must be used, you should assume that the SSL / TLS MitM proxy has complete access to your G Suite admin settings and user data (since it can see the unencrypted GAM API calls). You can tell GAM to check the SSL / TLS certificates against your own certificate authority file by setting the `GAM_CA_FILE` which should point to a PEM formatted file which contains your certificate authority.
+By default, GAM verifies the Google HTTPS servers it talks to using public certificates signed by known certificate authorities. The authorities are listed in [this file](https://github.com/httplib2/httplib2/blob/master/python3/httplib2/cacerts.txt). GAM should be run on a server with direct access to talk to Google servers via the Internet, SSL / TLS inspection should NOT be used. If it must be used, you should assume that the SSL / TLS MitM proxy has complete access to your Google Workspace admin settings and user data (since it can see the unencrypted GAM API calls). You can tell GAM to check the SSL / TLS certificates against your own certificate authority file by setting the `GAM_CA_FILE` which should point to a PEM formatted file which contains your certificate authority.
