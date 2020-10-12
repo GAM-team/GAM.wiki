@@ -12,6 +12,7 @@ GAM Tutorials
 * [User Security Settings](SecurityExamples)
 * [Managing Cloud Print](Managing-CloudPrint-Printers)
 * [Managing Classroom](Managing-Google-Classroom)
+* [Managing Devices](Managing-Devices)
 * [Calendar Settings](CalendarExamples)
 * [Google Drive Management](GoogleDriveManagement)
 * [Managing Admins](Managing-Admins)
