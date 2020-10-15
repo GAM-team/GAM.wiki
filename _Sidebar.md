@@ -10,7 +10,6 @@ GAM Tutorials
 * [Managing Custom User Schemas](Custom-Schemas)
 * [User Email Settings](ExamplesEmailSettings)
 * [User Security Settings](SecurityExamples)
-* [Managing Cloud Print](Managing-CloudPrint-Printers)
 * [Managing Classroom](Managing-Google-Classroom)
 * [Managing Devices](Managing-Devices)
 * [Calendar Settings](CalendarExamples)
