@@ -910,18 +910,22 @@ gam update cros 647cf127-ab85-4c2b-b07e-63ad1b705c19 ou "Kiosk Chromebooks"
 gam issuecommand cros <device id> command wipe_users|remote_powerwash|reboot|take_a_screenshot|set_volume <0-100> [times_to_check_status <0-1000+>] [doit]
 ```
 Tells Google servers to send a remote command to the managed Chrome OS device. It's important to note that the device must be in a proper state to accept the command or a 400 error may be returned. For example, the reboot and take_a_screenshot commands only work if the device is configured in auto-start kiosk app mode. The wipe_users and remote_powerwash commands will erase all user data on the device and the remote_powerwash command will require that the device is physically reconnected to the WiFi network and re-enrolled before it can be managed again. These commands require the doit argument so that the admin confirms the potential loss of user data and management. Commands may take some time to execute on the remote device depending on the device state and connectivity to the Internet. It's strongly recommended that devices [be forced to auto-reenroll](https://support.google.com/chrome/a/answer/6352858?hl=en) before performing remote_powerwash to prevent the device from falling out of a managed state permanently. By default, GAM will wait 2 seconds and then check the status of the command before exiting. How many times GAM performs this status check can be configured with the times_to_check_status argument and is configurable from 0 to (some large number?). If the status reached EXPIRED, CANCELLED or EXECUTED_BY_CLIENT then the command has finished and no more checks will be performed.
-```
 
 ### Examples
 This example will remove user profile data from the device. Device will remain enrolled and connected. User data not synced to the Cloud including Downloads, Android app data and Crostini Linux VMs will be permanently lost.
+
 ```
 gam issuecommand cros dd1d659a-0ea4-4e94-905e-4726c7a5f1e9 command wipe_users doit
 ```
+
 This command will powerwash the device with serial number 143040348.
+
 ```
 gam issuecommand cros query:id:0QSK91AJ700007K command wipe_users times_to_check_status 10 doit
 ``` 
+
 This command will powerwash all devices in the /StudentCarts OrgUnit at the end of the school year. Devices will need to be manually reconnected to WiFi which may mean entering a PSK. Use wipe_users if that's going to create to much work for you.
+
 ```
 gam issuecommand cros "query:orgunitpath:/StudentCarts" command remote_powerwash times_to_check_status 0
 ```
