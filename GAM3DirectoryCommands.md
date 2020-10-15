@@ -921,13 +921,13 @@ gam issuecommand cros dd1d659a-0ea4-4e94-905e-4726c7a5f1e9 command wipe_users do
 This command will powerwash the device with serial number 143040348.
 
 ```
-gam issuecommand cros query:id:0QSK91AJ700007K command wipe_users times_to_check_status 10 doit
+gam issuecommand cros query:id:143040348 command remote_powerwash times_to_check_status 10 doit
 ``` 
 
 This command will powerwash all devices in the /StudentCarts OrgUnit at the end of the school year. Devices will need to be manually reconnected to WiFi which may mean entering a PSK. Use wipe_users if that's going to create to much work for you.
 
 ```
-gam issuecommand cros "query:orgunitpath:/StudentCarts" command remote_powerwash times_to_check_status 0
+gam issuecommand cros "query:orgunitpath:/StudentCarts" command remote_powerwash times_to_check_status 0 doit
 ```
 ----
 
