@@ -35,8 +35,6 @@ This example moves all Windows browsers into their own Org Unit.
 ```
 gam move browsers query "os_platform:Windows" orgunit /Chrome/Windows
 ```
-This example moves all browsers with a machine name prefix of CHI- into the Chicago Org Unit.
-```
 ----
 ## Updating browsers
 ### Syntax
