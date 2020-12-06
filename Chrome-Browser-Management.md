@@ -2,7 +2,7 @@
 - [Moving browsers](#moving-browsers)
 - [Updating browsers](#updating-browsers)
 - [Get info about a browser](#get-info-about-a-browser)
-- [Delete a browser)](#delete-a-browser)
+- [Delete a browser](#delete-a-browser)
 
 GAM 5.30 adds support for the new [Chrome Browser Cloud Management API calls](https://support.google.com/chrome/a/answer/9681204). The API allows you to print, move, update and delete enrolled browsers.
 
