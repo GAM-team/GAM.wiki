@@ -14,6 +14,8 @@
   - [Creating Exports](#creating-exports)
   - [Getting Info About An Export](#getting-info-about-an-export)
   - [Downloading An Export](#downloading-an-export)
+- [Vault Counts](#vault-counts)
+  - [Get Item Counts](#get-item-counts)
 
 # Vault Matters
 ## Creating Matters
@@ -228,5 +230,21 @@ gam download export 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 exportly-fff0461a-ff07-
 This example downloads an export to specific path using "targetfolder"
 ```
 gam download export 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 exportly-fff0461a-ff07-41c7-9e19-2037784eb007 targetfolder <path>
+```
+----
+# Vault Counts
+## Get Item Counts
+### Syntax
+```
+gam print vaultcount matter <MatterNameOrId> [corpus mail|groups] [accounts <emails> | orgunit <orgunit> | everyone] [scope <all_data|held_data|unprocessed_data>] [todrive]
+```
+Generates a CSV with item counts retained in Vault for the given users or groups. The required argument matter specifies the matter name or ID (prefix with id:) where the count should be performed. The required argument corpus specifies whether Gmail mailbox data or Google Groups archives are queried. You need to specify one argument of accounts, orgunit or everyone to determine which users/groups to query. The scope argument specifies the data to be queried (all_data recommended).
+
+This command can be useful for discovering legacy former employee accounts which no longer have any mail data retained by Vault.
+
+### Example
+This example will create a Google Sheet with retained mail item counts in Vault for all users. VFE / archived / suspended users with no items can be considered for purge to free up licenses.
+```
+gam print vaultcount matter 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 corpus mail everyone scope all_data todrive
 ```
 ----
