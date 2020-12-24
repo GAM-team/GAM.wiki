@@ -7,42 +7,42 @@
 # License Types
 GAM supports the licenses listed in the "Product SKU ID" column of [Google's Documentation](https://developers.google.com/admin-sdk/licensing/v1/how-tos/products). Additionally, GAM supports abbreviations for some of the SKU names:
 
-| license                  | abbreviation  |
+| License SKU              | Abbreviation  |
 |--------------------------|---------------|
 | Cloud Identity Free | cloudidentity |
 | Cloud Identity Premium | cloudidentitypremium |
+| G Suite Basic |  gsuitebasic |
+| G Suite Business | gsuitebusiness |
+| G Suite Business Archived | gsuitebusinessarchived |
+| G Suite Enterprise Archived | gsuiteenterprisearchived |
 | G Suite Enterprise for Education | gsuiteenterpriseeducation |
 | G Suite Enterprise for Education (Student) | gsuiteenterpriseeducationstudent |
 | G Suite Free/Standard | standard |
-| G Suite Lite | gsuitelite |
-| G Suite Basic |  gsuitebasic |
-| G Suite Business    | gsuitebusiness |
-| Google Workspace Business Starter | wsbizstart |
-| Google Workspace Business Standard | wsbizstan |
-| Google Workspace Business Plus | wsbizplus |
-| Google Workspace Essentials | wsess |
-| Google Workspace Enterprise Essentials | wsentess |
-| Google Workspace Enterprise Standard | wsentstan |
-| Google Workspace Enterprise Plus | wsentplus |
-| G Suite Business Archived | gsuitebusinessarchived |
-| G Suite Enterprise Archived | gsuiteenterprisearchived |
-| G Suite Message Security  | postini |
 | G Suite Government | gsuitegov |
-| Google Vault | vault |
-| Google Vault Former Employee | vfe |
-| Google Voice Starter | voicestarter |
-| Google Voice Standard | voicestandard |
-| Google Voice Premier | voicepremier |
+| G Suite Lite | gsuitelite |
+| G Suite Message Security | postini |
+| Google Chrome Device Management | cdm |
 | Google Drive Storage 20gb | 20gb |
 | Google Drive Storage 50gb | 50gb |
 | Google Drive Storage 200gb | 200gb |
+| Google Drive Storage 400gb | 400gb |
 | Google Drive Storage 1tb | 1tb |
 | Google Drive Storage 2tb | 2tb |
 | Google Drive Storage 4tb | 4tb |
 | Google Drive Storage 8tb | 8tb |
 | Google Drive Storage 16tb | 16tb |
-| Google Coordinate | coordinate |
-| Google Chrome Device Management | cdm |
+| Google Vault Former Employee | vfe |
+| Google Vault | vault |
+| Google Voice Premier | voicepremier |
+| Google Voice Standard | voicestandard |
+| Google Voice Starter | voicestarter |
+| Google Workspace Business Plus | wsbizplus |
+| Google Workspace Business Standard | wsbizstan |
+| Google Workspace Business Starter | wsbizstart |
+| Google Workspace Enterprise Essentials | wsentess |
+| Google Workspace Enterprise Plus | wsentplus |
+| Google Workspace Enterprise Standard | wsentstan |
+| Google Workspace Essentials | wsess |
 
 # Adding a License for Users
 ## Syntax
