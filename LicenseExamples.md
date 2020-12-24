@@ -31,17 +31,17 @@ GAM supports the licenses listed in the "Product SKU ID" column of [Google's Doc
 | Google Drive Storage 4tb | 4tb |
 | Google Drive Storage 8tb | 8tb |
 | Google Drive Storage 16tb | 16tb |
-| Google Vault Former Employee | vfe |
 | Google Vault | vault |
-| Google Voice Premier | voicepremier |
-| Google Voice Standard | voicestandard |
+| Google Vault Former Employee | vfe |
 | Google Voice Starter | voicestarter |
-| Google Workspace Business Plus | wsbizplus |
-| Google Workspace Business Standard | wsbizstan |
+| Google Voice Standard | voicestandard |
+| Google Voice Premier | voicepremier |
 | Google Workspace Business Starter | wsbizstart |
+| Google Workspace Business Standard | wsbizstan |
+| Google Workspace Business Plus | wsbizplus |
 | Google Workspace Enterprise Essentials | wsentess |
-| Google Workspace Enterprise Plus | wsentplus |
 | Google Workspace Enterprise Standard | wsentstan |
+| Google Workspace Enterprise Plus | wsentplus |
 | Google Workspace Essentials | wsess |
 
 # Adding a License for Users
