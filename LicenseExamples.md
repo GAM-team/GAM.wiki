@@ -14,17 +14,22 @@ GAM supports the licenses listed in the "Product SKU ID" column of [Google's Doc
 | G Suite Enterprise for Education | gsuiteenterpriseeducation |
 | G Suite Enterprise for Education (Student) | gsuiteenterpriseeducationstudent |
 | G Suite Free/Standard | standard |
-| G Suite Lite | gsuitelite                      |
+| G Suite Lite | gsuitelite |
 | G Suite Basic |  gsuitebasic |
-| G Suite Essentials | gsuiteessentials |
-| G Suite Business    | gsuitebusiness           |
-| G Suite Enterprise | gsuiteenterprise          |
+| G Suite Business    | gsuitebusiness |
+| Google Workspace Business Starter | wsbizstart |
+| Google Workspace Business Standard | wsbizstan |
+| Google Workspace Business Plus | wsbizplus |
+| Google Workspace Essentials | wsess |
+| Google Workspace Enterprise Essentials | wsentess |
+| Google Workspace Enterprise Standard | wsentstan |
+| Google Workspace Enterprise Plus | wsentplus |
 | G Suite Business Archived | gsuitebusinessarchived |
 | G Suite Enterprise Archived | gsuiteenterprisearchived |
-| G Suite Message Security  | postini          |
-| G Suite Government | gsuitegov          |
-| Google Vault             | vault         |
-| Google Vault Former Employee | vfe       |
+| G Suite Message Security  | postini |
+| G Suite Government | gsuitegov |
+| Google Vault | vault |
+| Google Vault Former Employee | vfe |
 | Google Voice Starter | voicestarter |
 | Google Voice Standard | voicestandard |
 | Google Voice Premier | voicepremier |
@@ -38,6 +43,7 @@ GAM supports the licenses listed in the "Product SKU ID" column of [Google's Doc
 | Google Drive Storage 16tb | 16tb |
 | Google Coordinate | coordinate |
 | Google Chrome Device Management | cdm |
+
 # Adding a License for Users
 ## Syntax
 ```
