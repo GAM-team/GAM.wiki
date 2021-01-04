@@ -34,10 +34,10 @@
   - [Print Forward Settings](#print-forward-settings)
   - [Show Forward Settings](#show-forward-settings)
 - [Delegates](#delegates)
-  - [Creating a delegate](#creating-a-delegate)
-  - [Deleting a delegate](#deleting-a-delegate)
-  - [Print delegates](#print-delegates)
-  - [Show delegates](#show-delegates)
+  - [Creating a Gmail delegate](#creating-a-gmail-delegate)
+  - [Deleting a Gmail delegate](#deleting-a-gmail-delegate)
+  - [Print Gmail delegates](#print-gmail-delegates)
+  - [Show Gmail delegates](#show-gmail-delegates)
 - [Managing S/MIME Certificates](#managing-smime-certificates)
   - [Adding S/MIME Certificates](#adding-smime-certificates)
   - [Updating S/MIME Certificates](#updating-smime-certificates)
@@ -500,10 +500,10 @@ gam user alincoln show forward
 
 
 # Delegates
-A delegate is someone who has been given access to someone else's email and contacts. The delegator is the one whose email and contacts are accessible by the delegate.
+A delegate is someone who has been given access to someone else's email or contacts. The delegator is the one whose email and contacts are accessible by the delegate.
 Delegate and the delegators must be in the same domain, granting delegate access across multiple domains is currently not possible.
 
-## Creating a delegate
+## Creating a Gmail delegate
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users delegate to <delegate email>
@@ -526,7 +526,7 @@ gam user sales delegate to jbezos@amazon.com
 ```
 
 
-## Deleting a delegate
+## Deleting a Gmail delegate
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users delete delegate <delegate email>
@@ -540,7 +540,7 @@ This example takes away deSecretary's access to deBoss's email and contacts.
 gam user deBoss delete delegate deSecretary
 ```
 
-## Print delegates
+## Print Gmail delegates
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users print delegates [todrive]
@@ -556,7 +556,7 @@ gam all users print delegates
 ```
 
 
-## Show delegates
+## Show Gmail delegates
 ### Syntax
 ```
 gam user <username>|group <groupname>|ou <ouname>|all users show delegates [csv]
