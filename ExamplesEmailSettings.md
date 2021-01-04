@@ -38,6 +38,10 @@
   - [Deleting a Gmail delegate](#deleting-a-gmail-delegate)
   - [Print Gmail delegates](#print-gmail-delegates)
   - [Show Gmail delegates](#show-gmail-delegates)
+  - [Creating a Contact delegate](#creating-a-contact-delegate)
+  - [Deleting a Contact delegate](#deleting-a-contact-delegate)
+  - [Print Contact delegates](#print-contact-delegates)
+  - [Show Contact delegates](#show-contact-delegates)
 - [Managing S/MIME Certificates](#managing-smime-certificates)
   - [Adding S/MIME Certificates](#adding-smime-certificates)
   - [Updating S/MIME Certificates](#updating-smime-certificates)
@@ -569,6 +573,59 @@ This example shows delegates for users in the technology group.
 gam group technology show delegates
 ```
 ----
+##  Creating a Contact delegate
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users add contactdelegate <delegate email>
+```
+Delegates given user(s) contacts to the given delegate user.
+
+### Example
+This examples gives D. Landingham access to manage J. Bartlet's contacts.
+```
+gam user jbartlet@acme.com add contactdelegate dlandingham@acme.com
+```
+----
+## Deleting a Contact delegate
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users delete contactdelegate <delegate email>
+```
+Removes a delegate user's access to a given user's contacts.
+
+### Example
+This example removes C. Young's delegate access to J. Bartlet's contacts.
+```
+gam user jbartlet@acme.com delete contactdelegate cyoung@acme.com
+```
+----
+## Print Contact delegates
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users print contactdelegates [todrive]
+```
+Prints the contact delegates of a given user. The optional todrive argument causes the output to generate a Google Sheet rather than printing to the console.
+
+### Example
+This example prints all contact delegates for J. Bartlet to a Google Sheet.
+```
+gam user jbartlet@acme.com print contactdelegates todrive
+```
+----
+## Show Contact delegates
+### Syntax
+```
+gam user <username>|group <groupname>|ou <ouname>|all users show contactdelegates
+```
+Shows the contact delegates of a given user in human-friendly output format.
+
+### Example
+This example shows all contact delegates for J. Bartlet.
+```
+gam user jbartlet@acme.com show contactdelegates
+```
+----
+
 # Managing S/MIME Certificates
 ## Adding S/MIME Certificates
 ### Syntax
@@ -583,7 +640,6 @@ This example uploads the file jim.pfx for Jim and marks it as default.
 gam user jim@acme.com add smime file jim.pfx password p@ssw3rd default
 ```
 ----
-
 ## Updating S/MIME Certificates
 ### Syntax
 ```
