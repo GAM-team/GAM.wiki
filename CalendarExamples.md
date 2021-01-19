@@ -45,7 +45,7 @@ Use the optional sendnotifications flag to choose whether to send notifications 
 
 **Note:** The special users domain and default cannot be added to a calendar, they can only be updated or deleted by GAM (see below)
 
-**Note:** giving a user rights to another calendar adds that calendar to their list of calendars automatically. A separate command to add the calendar should not be necessary.
+**Note:** giving a user rights to another calendar adds that calendar to their list of calendars automatically. A separate command to add the calendar should not be necessary. *Update*: this no longer seems to happen as of early 2020. You'll need to add the calendar to the user's list of calendar's separately.
 
 ### Example
 This example gives Bob editor access to Joe's primary calendar.
