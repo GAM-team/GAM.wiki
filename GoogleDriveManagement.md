@@ -12,12 +12,12 @@
   - [Adding permissions to a file/folder for a user](#adding-permissions-to-a-filefolder-for-a-user)
   - [Updating permissions to a file/folder for a user](#updating-permissions-to-a-filefolder-for-a-user)
   - [Removing permissions to a file/folder for a user](#removing-permissions-to-a-filefolder-for-a-user)
-- [Managing Team Drives](#managing-team-drives)
-  - [Creating Team Drives](#creating-team-drives)
-  - [Adding user permissions to Team Drives](#adding-user-permissions-to-team-drives)
-  - [Updating Team Drives](#updating-team-drives)
-  - [Deleting Team Drives](#deleting-team-drives)
-  - [Showing/Printing Team Drives](#showingprinting-team-drives)
+- [Managing shared drives](#managing-shared-drives)
+  - [Creating shared drives](#creating-shared-drives)
+  - [Adding user permissions to shared drives](#adding-user-permissions-to-shared-drives)
+  - [Updating shared drives](#updating-shared-drives)
+  - [Deleting shared drives](#deleting-shared-drives)
+  - [Showing/Printing shared drives](#showingprinting-shared-drives)
 
 GAM now supports Google Drive Management with the ability to add, update, view and delete Drive files and folders for users as well as adding, updating, viewing and deleting file and folder permissions.
 
@@ -214,7 +214,7 @@ gam group technology@acme.com empty drivetrash
 ```
 gam user <email> show drivefileacl <file id> [asadmin]
 ```
-shows the current permissions of a file or folder owned or shared with a given user. The optional asadmin argument specifies that the super admin should use special access to manage a team drive which they do not normally have access to. This argument may not work on non team drive resources.
+shows the current permissions of a file or folder owned or shared with a given user. The optional asadmin argument specifies that the super admin should use special access to manage a shared drive which they do not normally have access to. This argument may not work on non shared drive resources.
 
 ### Example
 This example shows the permissions of one of jsmith's files
@@ -247,7 +247,7 @@ SI/Y0RRW2LWX5U/s64/photo.jpg
 ```
 gam user <user email> add drivefileacl <file id> [user|group|domain|anyone <value>] [withlink] [role <reader|commenter|writer|owner|organizer>] [sendemail] [emailmessage <message text>]
 ```
-Grants a user, group, domain or anyone permission to the given Drive file/folder. The role parameter determines the level of access the given user(s) have to the file and can be one of reader, commenter, writer, owner or organizer. Specifying owner will change ownership of the file/folder and only works when the source and target accounts are in the same G Suite instance. Organizer replaces and is the equivalent to the owner role for Team Drives. The optional withlink parameter specifies that the file is not "discoverable" or indexed. It is only available if the accessing user knows the exact URL. The optional sendemail parameter will send an email to the user(s) who have been granted access to the file (no email sent by default). The optional emailmessage parameter allows you to specify a portion of the email message body sent to the user.
+Grants a user, group, domain or anyone permission to the given Drive file/folder. The role parameter determines the level of access the given user(s) have to the file and can be one of reader, commenter, writer, owner or organizer. Specifying owner will change ownership of the file/folder and only works when the source and target accounts are in the same G Suite instance. Organizer replaces and is the equivalent to the owner role for shared drives. The optional withlink parameter specifies that the file is not "discoverable" or indexed. It is only available if the accessing user knows the exact URL. The optional sendemail parameter will send an email to the user(s) who have been granted access to the file (no email sent by default). The optional emailmessage parameter allows you to specify a portion of the email message body sent to the user.
 
 ### Examples
 This example silently gives Sally access to Tim's file
@@ -278,7 +278,7 @@ gam user tim@acme.org add drivefileacl 0B8aCWH-xLi2NckxXOEp5REUtNEE anyone role 
 ```
 gam user <user email> update drivefileacl <file id> <permission id> [withlink] [role <reader|commenter|writer|owner|organizer>] [asadmin]
 ```
-Changes a user or groups permissions to the given Drive file/folder. The permisson id parameter can be an email address or a numeric id as shown when listing a file's permissions. If an email address is used, GAM must first look up the permission id of that email address before updating (2 API calls instead of 1). If using numeric id, you must prefix it with "id:". The role parameter determines the level of access the given user(s) have to the file and can be one of reader, commenter, writer, owner or organizer. Specifying owner will change ownership of the file/folder and only works when the source and target accounts are in the same G Suite instance. Organizer replaces and is the equivalent to the owner role for Team Drives. The optional withlink parameter specifies that the file is not "discoverable" or indexed. It is only available if the accessing user knows the exact URL. The optional asadmin argument specifies that the super admin should use special access to manage a team drive which they do not normally have access to. This argument may not work on non team drive resources.
+Changes a user or groups permissions to the given Drive file/folder. The permisson id parameter can be an email address or a numeric id as shown when listing a file's permissions. If an email address is used, GAM must first look up the permission id of that email address before updating (2 API calls instead of 1). If using numeric id, you must prefix it with "id:". The role parameter determines the level of access the given user(s) have to the file and can be one of reader, commenter, writer, owner or organizer. Specifying owner will change ownership of the file/folder and only works when the source and target accounts are in the same G Suite instance. Organizer replaces and is the equivalent to the owner role for shared drives. The optional withlink parameter specifies that the file is not "discoverable" or indexed. It is only available if the accessing user knows the exact URL. The optional asadmin argument specifies that the super admin should use special access to manage a shared drive which they do not normally have access to. This argument may not work on non shared drive resources.
 
 ### Example
 This example changes Sally from a reader to a writer for the file.
@@ -305,78 +305,80 @@ gam user tim@acme.org update drivefileacl 0B8aCWH-xLi2NckxXOEp5REUtNEE sally@acm
 ```
 gam user <user email> delete drivefileacl <file id> <permission id> [asadmin]
 ```
-Removes the given permission from the file. The permisson id parameter can be an email address or a numeric id as shown when listing a file's permissions. If an email address is used, GAM must first look up the permission id of that email address before updating (2 API calls instead of 1). If using numeric id, you must prefix it with "id:". The optional asadmin argument specifies that the super admin should use special access to manage a team drive which they do not normally have access to. This argument may not work on non team drive resources.
+Removes the given permission from the file. The permisson id parameter can be an email address or a numeric id as shown when listing a file's permissions. If an email address is used, GAM must first look up the permission id of that email address before updating (2 API calls instead of 1). If using numeric id, you must prefix it with "id:". The optional asadmin argument specifies that the super admin should use special access to manage a shared drive which they do not normally have access to. This argument may not work on non shared drive resources.
 
 ### Example
 This example removes Sally's access to Tim's file
 ```
 gam user tim@acme.org delete drivefileacl 0B8aCWH-xLi2NckxXOEp5REUtNEE sally@acme.org
 ```
-# Managing Team Drives
-GAM 4.2 and newer support Team Drive Management. You can create, update, delete and list Team Drives for users. Team Drives can be shared in the same way [Google Drive Files/Folders are shared](#managing-google-drive-permissions-for-users).
+# Managing shared drives
+GAM 4.2 and newer support shared drive management. You can create, update, delete and list shared drives for users. Shared drives can be shared in the same way [Google Drive Files/Folders are shared](#managing-google-drive-permissions-for-users).
 
-## Creating Team Drives
+Note: Shared drives were previously known as Team Drives.
+
+## Creating shared drives
 ### Syntax
 ```
 gam user <email> add teamdrive <name>
 ```
-Creates a new Team Drive. The name argument specifies the name of the Team Drive. The specified user will be the first organizer.
+Creates a new shared drive. The name argument specifies the name of the shared drive. The specified user will be the first organizer.
 
 ### Example
-This example creates a "Sales Reports" Team Drive and makes jsalesguy@acme.com the first organizer of the Drive.
+This example creates a "Sales Reports" shared drive and makes jsalesguy@acme.com the first organizer of the Drive.
 ```
 gam user jsalesguy@acme.com add teamdrive "Sales Reports"
 ```
 ----
-## Adding user permissions to Team Drives
+## Adding user permissions to shared drives
 ### Syntax
 ```
 gam user <user a email> add drivefileacl <DriveFileEntity> user <user b email> role <DriveFileACLRole>) [withlink|(allowfilediscovery|discoverable [<Boolean>])] [expires|expiration <Time>] [sendemail] [emailmessage <String>] [showtitles]
 ```
-adds a new "user b" to a teamdrive owned by "user a". The specified "user b" will be the set role.
+adds a new "user b" to a shared drive owned by "user a". The specified "user b" will be the set role.
 
 ### Example
-This example adds jsalesguy@acme.com to the teamdrive owned by jbossguy@acme.com and makes jsalesguy@acme.com a content and permission manager of the Drive.
+This example adds jsalesguy@acme.com to the shared drive owned by jbossguy@acme.com and makes jsalesguy@acme.com a content and permission manager of the Drive.
 ```
 gam user jbossguy@acme.com add drivefileacl 0ABXXXXXXXXXX9PVA user jsalesguy@acme.com role contentmanager
 ```
 ----
-## Updating Team Drives
+## Updating shared drives
 ### Syntax
 ```
 gam user <email> update teamdrive <id> [name <name>]
 ```
-Updates the Team Drive specified by the id argument. The only field that can currently be updated is the Team Drive's name.
+Updates the shared drive specified by the id argument. The only field that can currently be updated is the shared drive's name.
 
 ### Example
-This example changes the name of Team Drive ID dfdfaskfd23 to "2016 Sales Reports"
+This example changes the name of shared drive ID dfdfaskfd23 to "2016 Sales Reports"
 ```
 gam user jsalesguy@acme.com update teamdrive dfdfaskfd23 name "2016 Sales Reports"
 ```
 ----
-## Deleting Team Drives
+## Deleting shared drives
 ### Syntax
 ```
 gam user <email> delete teamdrive <id>
 ```
-Deletes the Team Drive specified by the id argument.
+Deletes the shared drive specified by the id argument.
 
 ### Example
-This example deletes the dfdfaskfd23 Team Drive
+This example deletes the dfdfaskfd23 shared drive
 ```
 ----
 gam user jsalesguy@acme.com delete teamdrive dfdfaskfd23
 ```
 ----
-## Showing/Printing Team Drives
+## Showing/Printing shared drives
 ### Syntax
 ```
 gam user <email> print|show teamdrives [todrive] [asadmin]
 ```
-Prints to CSV or screen the Team Drives the given user(s) can access. The print argument will output CSV format or, if todrive is specified, a Google Sheet. The show argument will output a user-legible list of Team Drives to the screen. The optional asadmin argument specifies that the super admin should use special access to manage a team drive which they do not normally have access to. This argument may not work on non team drive resources.
+Prints to CSV or screen the shared drives the given user(s) can access. The print argument will output CSV format or, if todrive is specified, a Google Sheet. The show argument will output a user-legible list of shared drives to the screen. The optional asadmin argument specifies that the super admin should use special access to manage a shared drive which they do not normally have access to. This argument may not work on non shared drive resources.
 
 ### Example
-This example creates a Google Sheet of the Team Drives accessible to all users in the domain. It will require at least 1 API call per-user.
+This example creates a Google Sheet of the shared drives accessible to all users in the domain. It will require at least 1 API call per-user.
 ```
 gam all users print teamdrives todrive
 ```
