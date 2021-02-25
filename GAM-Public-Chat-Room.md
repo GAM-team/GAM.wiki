@@ -20,3 +20,6 @@ Google Chat allows you to manage notifications globally, for each room and for e
 
 ### Should I ask questions in the Chat room or the Google Group?
 It's really up to you. The Chat room is meant to increase response time but it may or may not be a good time for others to respond to you. If you fail to get a response in the Chat room, try the group where it's easier for others to respond in their own time.
+
+### How can I get notifications even when I don't have the Chat tab open in Chrome?
+You can [install the standalone app for Chat](https://support.google.com/chat/answer/9455386).
