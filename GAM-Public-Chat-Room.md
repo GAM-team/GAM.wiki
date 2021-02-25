@@ -1,4 +1,4 @@
-The GAM Public Chat Room is a place to ask for help, discuss what you are working on or just shoot the breeze. The Room is an experiment as Google Chat is generally not designed to be completely public but it's one less account to sign up for. Joining the room requires a few steps.
+The GAM Public Chat Room is a place to ask for help, discuss what you are working on or just shoot the breeze. The Room is an experiment as Google Chat is generally not designed for public chat but it's one less account to sign up for. Joining the room requires a few steps.
 
 ## Joining the Chat Room
 1. **If you are using a personal Google account (gmail.com, not Google Workspace)** you'll need to gain access to Google Chat first. Until someone who has Google Chat sends you a message, you won't be able to use [chat.google.com](https://chat.google.com) or the Google Chat mobile apps. You'll see a message that Chat is only for Google Workspace accounts. Using a Google Workspace account, send a Google Chat (not Hangouts) message to your personal address. Your personal account will receive an email message and when you open that message, Google Chat will start working for you in a limited fashion. You still can't start new discussions with someone who didn't chat you first but you can join the GAM Public Chat room. If you don't have access to a Workspace account with Google Chat, send a message to [the GAM discussion group](https://groups.google.com/g/google-apps-manager) asking someone with Chat to message you (be sure to include your personal email you want to join the GAM Public Chat room with).
@@ -19,7 +19,7 @@ Google Chat supports [special markup text](https://support.google.com/chat/answe
 Google Chat allows you to manage notifications globally, for each room and for each threaded conversation. See [Google's help article](https://support.google.com/chat/answer/7655718). Being able to ignore one particular back-and-forth thread while still seeing new threads is very useful.
 
 ### Should I ask questions in the Chat room or the Google Group?
-It's really up to you. The Chat room is meant to increase response time but it may or may not be a good time for others to respond to you. If you fail to get a response in the Chat room, try the group where it's easier for others to respond in their own time.
+It's really up to you. The Chat room is meant to decrease response time but it may or may not be a good time for others to respond to you. If you fail to get a response in the Chat room, try the group where it's easier for others to respond in their own time.
 
 ### How can I get notifications even when I don't have the Chat tab open in Chrome?
 You can [install the standalone app for Chat](https://support.google.com/chat/answer/9455386).
