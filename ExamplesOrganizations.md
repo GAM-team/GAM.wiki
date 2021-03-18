@@ -14,7 +14,7 @@ create an organizational unit. The required argument name is the organization un
 This example creates an Organization Unit with all optional arguments
 
 ```
-gam create org "Mail Enabled Faculty" description "Faculty with access to Gmail" parent /Employees inherit
+gam create org "Mail Enabled Faculty" description "Faculty with access to Gmail" parent /Employees
 ```
 
 ---
@@ -33,7 +33,7 @@ update an organization unit. The required argument name is the organization unit
 ## Example
 This example updates the organization unit's parameters without adding any users
 ```
-gam update org Faculty description "Faculty Users" parent Employees inherit
+gam update org Faculty description "Faculty Users" parent Employees
 ```
 
 This example renames the organization unit
