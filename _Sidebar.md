@@ -19,6 +19,7 @@ GAM Tutorials
 * [Google Drive Management](GoogleDriveManagement)
 * [Managing Admins](Managing-Admins)
 * [Domain Verification](DomainVerification)
+* [Printers](Printers)
 * [Managing Product Licenses](LicenseExamples)
 * [Managing Organizations](ExamplesOrganizations)
 * [OAuth Authentication Related Commands](OAuthKeyManagement)
