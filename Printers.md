@@ -1,3 +1,10 @@
+- [Listing Printer Models](#listing-printer-models)
+- [Printing Printers](#printing-printers)
+- [Creating a Printer](#creating-a-printer)
+- [Updating a Printer](#updating-a-printer)
+- [Displaying Info About a Printer](#displaying-info-about-a-printer)
+- [Deleting a Printer](#deleting-a-printer)
+
 ## Listing Printer Models
 ### Syntax
 ```
