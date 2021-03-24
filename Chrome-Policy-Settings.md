@@ -1,3 +1,8 @@
+- [Showing Chrome Schema of Policy Settings](#showing-chrome-schema-of-policy-settings)
+- [Showing Current Chrome Policy For An OrgUnit](#showing-current-chrome-policy-for-an-orgunit)
+- [Updating Chrome Policy](#updating-chrome-policy)
+- [Clearing Chrome Policies](#clearing-chrome-policies)
+
 ## Showing Chrome Schema of Policy Settings
 ### Syntax
 ```
