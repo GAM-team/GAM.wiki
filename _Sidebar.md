@@ -14,6 +14,7 @@ GAM Tutorials
 * [Managing Devices](Managing-Devices)
 * [Chrome Browser Management](Chrome-Browser-Management)
 * [Calendar Settings](CalendarExamples)
+* [Unmanaged Users and Invitations](UnmanagedUsersExamples)
 * [Google Drive Management](GoogleDriveManagement)
 * [Managing Admins](Managing-Admins)
 * [Domain Verification](DomainVerification)
@@ -21,8 +22,6 @@ GAM Tutorials
 * [Managing Organizations](ExamplesOrganizations)
 * [OAuth Authentication Related Commands](OAuthKeyManagement)
 * [Vault Commands](Google-Vault-Commands)
-* [*OLD* Admin Settings](AdminSettingsExamples#about-admin-settings)
-* [*OLD* Auditing User Accounts](ExamplesAccountAuditing#about-google-apps-audits)
 * [Bulk Operations](BulkOperations)
 
 GAM Command Reference
