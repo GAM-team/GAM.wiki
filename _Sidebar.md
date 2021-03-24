@@ -12,6 +12,7 @@ GAM Tutorials
 * [User Security Settings](SecurityExamples)
 * [Managing Classroom](Managing-Google-Classroom)
 * [Managing Devices](Managing-Devices)
+* [Chrome Policy Settings](Chrome-Policy-Settings)
 * [Chrome Browser Management](Chrome-Browser-Management)
 * [Calendar Settings](CalendarExamples)
 * [Unmanaged Users and Invitations](UnmanagedUsersExamples)
