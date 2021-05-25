@@ -20,6 +20,7 @@ GAM Tutorials
 * [Managing Admins](Managing-Admins)
 * [Domain Verification](DomainVerification)
 * [Printers](Printers)
+- [Chat Bot commands](Chat-Bot)
 * [Managing Product Licenses](LicenseExamples)
 * [Managing Organizations](ExamplesOrganizations)
 * [OAuth Authentication Related Commands](OAuthKeyManagement)
