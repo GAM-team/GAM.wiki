@@ -84,7 +84,7 @@ gam update chatmessage name spaces/AAAADi-pvqc/messages/PKJrx90ooIU.PKJrx90ooIU 
 ## Deleting a Chat Message
 ### Syntax
 ```
-gam delete chat name <name>
+gam delete chatmessage name <name>
 ```
 Deletes the given Chat message. Members will no longer see the message.
 
