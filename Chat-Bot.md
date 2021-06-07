@@ -1,6 +1,6 @@
 - [Setup a Chat Bot](#setup-a-chat-bot)
-- [Listing Rooms/Chats Your Bot Has Been Added To](#listing-rooms-chats-your-bot-has-been-added-to)
-- [Listing Members of a Room/Chat](listing-members-of-a-room-chat)
+- [Listing Rooms and Chats Your Bot Has Been Added To](#listing-rooms-and-chats-your-bot-has-been-added-to)
+- [Listing Members of a Room or Chat](#listing-members-of-a-room-or-chat)
 - [Creating a Chat Message](#creating-a-chat-message)
 - [Updating a Chat Message](#updating-a-chat-message)
 - [Deleting a Chat Message](#deleting-a-chat-message)
@@ -18,7 +18,7 @@ Since GAM 6.03, GAM is capable of acting as a Chat Bot and sending messages to C
 
 ----
 
-## Listing Rooms/Chats Your Bot Has Been Added To
+## Listing Rooms and Chats Your Bot Has Been Added To
 
 ### Syntax
 
@@ -30,7 +30,7 @@ Prints the spaces a Chat Bot is able to send messages to. A space can be a direc
 
 ----
 
-## Listing Members of a Room/Chat
+## Listing Members of a Room or Chat
 
 ### Syntax
 
