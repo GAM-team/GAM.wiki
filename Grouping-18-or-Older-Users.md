@@ -1,9 +1,9 @@
 # Using GAM to group 18+ users
 ## Background
-In September, 2021, all Google Workspace for Education customer’s administrators will either have to mark users as being 18 or above (in K12 institutions) or under the age of 18 (in higher education institutions). If an administrator does not appropriately mark users, their experience within Google Additional Services will be impacted.
+Before September, 2021, all Google Workspace for Education customer’s administrators will either have to mark users as being 18 or above (in K12 institutions) or under the age of 18 (in higher education institutions). If an administrator does not appropriately mark users, their experience within Google Additional Services will be impacted.
 
 ## Purpose
-The purpose of this article is to outline a quick set of practices to notate K12 institutions’ adults as being 18 or older. While this can be done natively within the Admin console using Organizational Units, Dynamic Groups, or regular Google groups, some institutions may not have these structures needed to quickly denote users as being 18 or older. This document will walk you through using GAM to create a Google group, adding adults to the group, and then notating the group as being 18 or older.
+The purpose of this article is to outline a quick set of practices to notate K12 institutions’ adults as being 18 or older. While this can be done natively within the Admin console using Organizational Units, Dynamic Groups, or regular Google groups, some institutions may not have these structures needed to quickly denote users as being 18 or older. This article will walk you through using GAM to create a Google group, adding adults to the group, and then notating the group as being 18 or older.
 
 ## Directions
 ### Create a new group that is easily identifiable as 18 or older
