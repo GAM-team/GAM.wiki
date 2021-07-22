@@ -24,6 +24,9 @@ These are just suggestions on how this can be done.
 #### Add all users matching a similar attribute
 `gam print users query "orgDescription='TEACHER'" | gam csv - gam update group 18OrOlder add member \~primaryEmail`
 
+#### Utilize the classroom teachers group
+`gam update group 18OrOlder add member classroom_teachers`
+
 ### Once the group is populated with adults
 Navigate to your Google Workspace Admin console and open up your age-based access control. Target the 18OrOlder group that you just created and select the radio button “All users are 18 or older” and click Save.
 
