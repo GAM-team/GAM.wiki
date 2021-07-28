@@ -3,7 +3,7 @@ GAM supports using a [YubiKey](https://www.yubico.com/products/yubikey-5-overvie
 
 ## FAQs
 ### Can I use a Google Titan or other brand security key?
-No, while Titan keys are great as security keys and U2F, that is not the protocol being used by GAM here. GAM uses the PIV app of YubiKeys to work with service accounts. You need to use [a genuine Yubikey.](https://yubico.com/genuine/).
+No, while Titan keys are great as security keys / U2F / 2SV, that is not the protocol being used by GAM here. GAM uses the PIV app of YubiKeys to work with service accounts. You need to use [a genuine Yubikey.](https://yubico.com/genuine/).
 
 ### Does this protect the admin credentials GAM stores in oauth2.txt?
 No, the admin credentials GAM stores in oauth2.txt are not protected by the YubiKey as they are not using RSA private keys. Only the service account credentials normally stored in oauth2service.json are protected. The service account credentials are used for domain-wide delegation operations like managing Workspace user data in Drive, Gmail and Calendar. Note that GAM also has the ability to perform admin actions as a delegated admin service account (DASA). See [instructions for setting up DASA](https://docs.google.com/document/d/1VP85HYXOrqT8C2gg7p0UfbEousAymveiTFXubdKcZjQ/edit#) when DASA is setup, GAM will use the service account to authenticate which can be protected by the YubiKey.
