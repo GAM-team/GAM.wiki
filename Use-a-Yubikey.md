@@ -36,7 +36,7 @@ ykman piv certificates generate -P some_pin --subject "GAM Service Account" -d 3
 
 5. Now that you have a private key on your YubiKey, tell GAM to use that instead of the private_key stored in oauth2service.json. We can do that by rotating the key:
 ```
-gam rotate sakey yubikey yubikey_pin yubikey_slot AUTHENTICATE
+gam rotate sakey yubikey yubikey_pin yubikey_slot AUTHENTICATION
 ```
 The yubikey argument tells GAM to use a private key on a plugged in YubiKey. The yubikey_pin argument tells GAM to prompt you to input the PIN that was set in the previous step. The yubikey_slot argument tells GAM which PIV slot to use on the YubiKey.
 
