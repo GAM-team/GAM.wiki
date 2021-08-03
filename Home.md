@@ -121,10 +121,11 @@ these are just a few examples, more are available under the topics to the right.
 See [running GAM on a Chromebook](https://github.com/jay0lee/GAM/wiki/Chrome-OS-Installation) and [running GAM on Android](https://github.com/jay0lee/GAM/wiki/Android-Installation)
 
 # Using GAM with a HTTP Proxy
-GAM should be run on a server with direct access to talk to Google servers via the Internet. However, if you must push GAM traffic through an HTTP proxy this can be done by setting the `HTTP_PROXY` environment variable.
+GAM should be run on a server with direct access to talk to Google servers via the Internet. However, if you must push GAM traffic through an HTTP proxy this can be done by setting the `HTTP_PROXY / HTTPS_PROXY` environment variables.
 
 ```
 export HTTP_PROXY="http://192.168.1.1:3128"
+export HTTPS_PROXY="http://192.168.1.1:3128"
 gam info domain
 ```
 
