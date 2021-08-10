@@ -69,9 +69,9 @@ In some cases, it's preferable to evict unmanaged users from your Google Workspa
 
 To evict the accounts, we'll simply create a Google Group with the same email address as the unmanaged user and then delete the group. This is sufficient to evict.
 ### Examples
-This example lists all invitable users and evicts them from your Google Workspace domain namespace.
+This example lists all unmanaged users and evicts them from your Google Workspace domain namespace.
 ```
-gam print invitableusers > invitable.csv
+gam print userinvitations > invitable.csv
 gam csv invitable.csv gam create group ~name
 gam csv invitable.csv gam delete group ~name
 ```
