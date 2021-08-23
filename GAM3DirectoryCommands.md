@@ -824,10 +824,10 @@ gam delete domainalias g.example.com
 ## Use the "resourceId" column as the mobile id
 ### Syntax
 ```
-gam update mobile <mobile id>
+gam update mobile <resourceId>
  action wipe|account_wipe|approve|block|cancel_remote_wipe_then_activate|cancel_remote_wipe_then_block
 ```
-Perform the given action on a mobile device. The mobile id must be specified and can be found by listing all mobile devices. wipe will tell the mobile device to perform a full data reset on next sync. account_wipe will only remove the user's Google account and associated data from the device. approve will allow the device to sync with Google Apps. block will block sync attempts from the device. cancel\_remote\_wipe\_then\_activate and cancel\_remote\_wipe\_then\_block will cancel a remote wipe and then set the status to approved or blocked accordingly.
+Perform the given action on a mobile device. The resourceId must be specified and can be found by listing all mobile devices. wipe will tell the mobile device to perform a full data reset on next sync. account_wipe will only remove the user's Google account and associated data from the device. approve will allow the device to sync with Google Apps. block will block sync attempts from the device. cancel\_remote\_wipe\_then\_activate and cancel\_remote\_wipe\_then\_block will cancel a remote wipe and then set the status to approved or blocked accordingly.
 
 ### Example
 This example will wipe the given device.
@@ -840,7 +840,7 @@ gam update mobile AFiQxQ8n8E7HjDsk13hHSoAIfF6NE78bUsfqjXkrLquNnBo5OyJrn7tR1bnKJm
 ## Get Info on a Mobile Device
 ### Syntax
 ```
-gam info mobile <mobile id>
+gam info mobile <resourceId>
 ```
 
 Print info about the given mobile device.
@@ -867,7 +867,7 @@ gam info mobile AFiQxQ8n8E7HjDsk13hHSoAIfF6NE78bUsfqjXkrLquNnBo5OyJrn7tR1bnKJmea
 ## Delete a Mobile Device
 ### Syntax
 ```
-gam delete mobile <mobile id>
+gam delete mobile <resourceId>
 ```
 
 Deletes the given mobile device. Note that this does not break the device's sync, it simply removes it from the list of devices connected to the domain. If the device still has a valid login/authentication, it will be added back on it's next successful sync.
