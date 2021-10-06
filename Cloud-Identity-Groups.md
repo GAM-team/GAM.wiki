@@ -33,7 +33,7 @@ Updates settings for a group. The name and description arguments update group de
 ### Example
 This example makes a group a security group. This is a one-way operation.
 ```
-gam update group gcp-owners@acme.com security
+gam update cigroup gcp-owners@acme.com security
 ```
 This example restricts group membership to internal users only. Other groups, external email addresses and service accounts cannot be added or join the group.
 ```
