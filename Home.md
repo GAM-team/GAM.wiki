@@ -60,7 +60,7 @@ At the end of the MSI install process, GAM will open a command prompt to allow y
 <sub>Also see [Google Groups discussion](https://groups.google.com/g/google-apps-manager/c/N8XH-aRv7eE/m/tkvHuZSoCQAJ)</sub>
 
 ## Cloud uninstallation
-Visit https://console.developers.google.com and delete any project you [Createed for GAM](#creating-a-project).
+Visit https://console.developers.google.com and delete any project you [Created for GAM](#creating-a-project).
 
 ## Local uninstallation
 Uninstalling GAM **locally** depends on how you [installed it](#install-gam).
