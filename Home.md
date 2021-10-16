@@ -71,6 +71,8 @@ Uninstalling GAM **locally** depends on how you [installed it](#install-gam).
 ### Mac and Linux Users
 Just delete [the installed GAM folder](#mac-and-linux-users-1).
 
+For Linux users, then remove the line `gam() { "/home/user/bin/gam/gam" "$@" ; }` from the `~/.bashrc` file. 
+
 # Configure GAM
 To run any of the commands, GAM needs three things to complete the configuration:
 * An API project which identifies your install of GAM to Google and keeps track of API quotas.
