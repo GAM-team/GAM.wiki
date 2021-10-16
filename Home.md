@@ -57,14 +57,16 @@ At the end of the MSI install process, GAM will open a command prompt to allow y
 # Uninstall GAM
 <sub>Also see [Google Groups discussion](https://groups.google.com/g/google-apps-manager/c/N8XH-aRv7eE/m/tkvHuZSoCQAJ)</sub>
 
+## Cloud uninstallation
+Visit https://console.developers.google.com and delete any project you [Createed for GAM](#creating-a-project).
+
+## Local installation
 Uninstalling GAM **locally** depends on how you [installed it](#install-gam).
 
-But in any case, you'll also need to **remove the project from your Google Workspace** (after it was added in [Create a Project](#creating-a-project)).
-
-## Windows Users
+### Windows Users
 [The GAM installer](#windows-users-1) contains an uninstaller, so just run it.
 
-## Mac and Linux Users
+### Mac and Linux Users
 Just delete [the installed GAM folder](#mac-and-linux-users-1).
 
 # Configure GAM
