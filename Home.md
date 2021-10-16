@@ -2,6 +2,12 @@
 - [Download GAM](#download-gam)
   - [Windows Users](#windows-users)
   - [Mac and Linux Users](#mac-and-linux-users)
+- [Install GAM](#install-gam)
+  - [Windows Users](#windows-users-1)
+  - [Mac and Linux Users](#mac-and-linux-users-1)
+- [Uninstall GAM](#uninstall-gam)
+  - [Windows Users](#windows-users-2)
+  - [Mac and Linux Users](#mac-and-linux-users-2)
 - [Configure GAM](#configure-gam)
   - [Create a Project](#creating-a-project)
   - [Authorize Admin Access](#authorize-admin-access)
@@ -22,9 +28,9 @@ While many GAM functions do not require domain administrative privileges, the se
 
 # Download GAM
 ## Windows Users
-Head to the [Releases page](https://git.io/gamreleases) and download the latest Windows MSI version of GAM. The filename should look like `gam-5.30-windows-x86_64.msi` (where 5.30 is the latest GAM version). Run the MSI installer. By default, GAM will install to `C:\GAM` but you can change this to wherever you prefer. GAM will also be added to your path so you can run GAM even if you're not in the GAM folder. 
+Head to the [Releases page](https://git.io/gamreleases) and download the latest Windows MSI version of GAM. The filename should look like `gam-5.30-windows-x86_64.msi` (where 5.30 is the latest GAM version).
 
-At the end of the MSI install process, GAM will open a command prompt to allow you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project).
+You then may proceed to [Install GAM](#windows-users-1).
 
 ## Mac and Linux Users
 Open a shell prompt (Mac OS terminal app) and run:
@@ -33,14 +39,33 @@ Open a shell prompt (Mac OS terminal app) and run:
 bash <(curl -s -S -L https://git.io/install-gam)
 ```
 
-make sure you type the command exactly as above (best to use copy and paste). The script will download the latest release of GAM and install it to your `$HOME/bin/gam` directory. 
-
-After the script has downloaded and installed GAM it will prompt you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project).
+make sure you type the command exactly as above (best to use copy and paste). The script will download the latest release of GAM and [install it](#mac-and-linux-users-1).
 
 If you're only _updating_ your GAM install instead run this command.
 ```
 bash <(curl -s -S -L https://git.io/install-gam) -l
 ```
+# Install GAM
+## Windows Users
+[Download GAM](#windows-users), then run the MSI installer. By default, GAM will install to `C:\GAM` but you can change this to wherever you prefer. GAM will also be added to your path so you can run GAM even if you're not in the GAM folder. 
+
+At the end of the MSI install process, GAM will open a command prompt to allow you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project).
+
+## Mac and Linux Users
+[Download GAM](#mac-and-linux-users), then after the script has downloaded and installed GAM it will prompt you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project).
+
+# Uninstall GAM
+<sub>Also see [Google Groups discussion](https://groups.google.com/g/google-apps-manager/c/N8XH-aRv7eE/m/tkvHuZSoCQAJ)</sub>
+
+Uninstalling GAM **locally** depends on how you [installed it](#install-gam).
+
+But in any case, you'll also need to **remove the project from your Google Workspace** (after it was added in [Create a Project](#creating-a-project)).
+
+## Windows Users
+[The GAM installer](#windows-users-1) contains an uninstaller, so just run it.
+
+## Mac and Linux Users
+Just delete [the installed GAM folder](#mac-and-linux-users-1).
 
 # Configure GAM
 To run any of the commands, GAM needs three things to complete the configuration:
