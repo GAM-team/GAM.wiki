@@ -6,8 +6,10 @@
   - [Windows Users](#windows-users-1)
   - [Mac and Linux Users](#mac-and-linux-users-1)
 - [Uninstall GAM](#uninstall-gam)
-  - [Windows Users](#windows-users-2)
-  - [Mac and Linux Users](#mac-and-linux-users-2)
+  - [Cloud uninstallation](#cloud-uninstallation)
+  - [Local uninstallation](#local-uninstallation)
+    - [Windows Users](#windows-users-2)
+    - [Mac and Linux Users](#mac-and-linux-users-2)
 - [Configure GAM](#configure-gam)
   - [Create a Project](#creating-a-project)
   - [Authorize Admin Access](#authorize-admin-access)
@@ -60,7 +62,7 @@ At the end of the MSI install process, GAM will open a command prompt to allow y
 ## Cloud uninstallation
 Visit https://console.developers.google.com and delete any project you [Createed for GAM](#creating-a-project).
 
-## Local installation
+## Local uninstallation
 Uninstalling GAM **locally** depends on how you [installed it](#install-gam).
 
 ### Windows Users
