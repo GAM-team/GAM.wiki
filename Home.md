@@ -57,7 +57,7 @@ At the end of the MSI install process, GAM will open a command prompt to allow y
 [Download GAM](#mac-and-linux-users), then after the script has downloaded and installed GAM it will prompt you to [setup a project and authorize GAM for admin management and user data/config access](#creating-a-project).
 
 # Uninstall GAM
-<sub>Also see [Google Groups discussion](https://groups.google.com/g/google-apps-manager/c/N8XH-aRv7eE/m/tkvHuZSoCQAJ)</sub>
+Also see [Google Groups discussion](https://groups.google.com/g/google-apps-manager/c/N8XH-aRv7eE/m/tkvHuZSoCQAJ)
 
 ## Cloud uninstallation
 Visit https://console.developers.google.com and delete any project you [Created for GAM](#creating-a-project).
