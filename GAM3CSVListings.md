@@ -300,23 +300,35 @@ gam report usageparameters customer
 ## Drive Report
 ### Syntax
 ```
-gam report drive [todrive] [user <user email> [ip <ip address>] [start <start time>] [end <end time>] [event view|edit]
+gam report drive [todrive] [user <user email> [ip <ip address>] [start <start time>] [end <end time>] [event view|edit|<other>] [filter <filter>]
 ```
-Display or upload to Google Drive a CSV report of Google Drive activities by users. The optional todrive parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. The optional user parameter narrows the results down to documents viewed or edited by the given user. The optional ip address parameter narrows results down to activities performed from the given IPv4 or IPv6 address. The optional start and end parameters narrow the results down to actions performed during the given period. The optional event parameter narrows the results down to just views or just edits.
+Display or upload to Google Drive a CSV report of Google Drive activities by users in the past 180 days. The optional todrive parameter specifies that the results should be uploaded to Google Drive rather than being displayed on screen or piped to a CSV text file. The optional user parameter narrows the results down to documents viewed or edited by the given user. The optional ip address parameter narrows results down to activities performed from the given IPv4 or IPv6 address. The optional start and end parameters narrow the results down to actions performed during the given period.
 
-[Details.](https://developers.google.com/admin-sdk/reports/v1/reference/activity-ref-appendix-a/drive-event-names)
+The optional event parameter narrows the results down to specific event types such as just views or just edits. Refer to the [Drive Event Names appendix](https://developers.google.com/admin-sdk/reports/v1/reference/activity-ref-appendix-a/drive-event-names) for details.
+
+For more granular control, use the optional filter parameter and pass in a filter query as documented in the [Reports API documentation](https://developers.google.com/admin-sdk/reports/reference/rest/v1/activities/list#body.QUERY_PARAMETERS.filters). Useful filter parameters include `doc_title` to list all activities for files with a given name and `doc_id` to list all activities for a specific file (both of which might be helpful to identify the owner of a file).
 
 ### Example
-This example uploads to Drive a CSV of all doc actions.
+This example uploads to Drive a CSV of all doc actions:
 ```
 gam report drive todrive
 ```
 
-This example narrows the results down to actions performed by john@acme.com on Christmas Day (GMT).
-
+This example narrows the results down to actions performed by john@acme.com on Christmas Day 2013 (GMT):
 ```
 gam report drive user john@acme.com start 2013-12-25T00:00:00.000Z end 2013-12-25T23:59:59.999Z
 ```
+
+This example narrows the results down to just files with the name _All files in Policies Shared Drive_ and can be used to help identify the owner of a file when all you know is the name (will also match other files with the same name):
+```
+gam report drive filter "doc_title==All files in Policies Shared Drive"
+```
+
+This example narrows the results down to just files with the ID _9gEtJNb85tK87Py2SJl8uwq78BxSMMR_ and can be used to identify the owner of a file when all you know is the ID:
+```
+gam report drive filter "doc_id==9gEtJNb85tK87Py2SJl8uwq78BxSMMR"
+```
+
 
 ## Admin Actions Report
 ### Syntax
