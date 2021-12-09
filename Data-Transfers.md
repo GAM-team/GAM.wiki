@@ -49,7 +49,7 @@ Parameters:
 # Print All Data Transfers
 ## Syntax
 ```
-gam print datatransfers [oldowner <email>] [newowner <email>] [status <completed|failed|inProgress|pending>] [todrive]
+gam print datatransfers [oldowner <email>] [newowner <email>] [status <completed|failed|inProgress>] [todrive]
 ```
 Prints a CSV of all data transfers. With no parameters, all transfers will be printed. The oldowner, newowner and status parameters limit the output to results which match. The todrive parameter causes GAM to generate a Google Spreadsheet of the results rather than outputting the CSV file to the console.
 
