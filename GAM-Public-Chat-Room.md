@@ -3,7 +3,7 @@ The GAM Public Chat Room is a place to ask for help, discuss what you are workin
 ## Joining the Chat Room
 1. To join the GAM Public Chat room, you need to first join a Google Group. Visit [the group page](https://groups.google.com/a/s.jaylee.us/g/gam-public-chat) and click join at the top or send an email to [gam-public-chat+subscribe@s.jaylee.us](email:gam-public-chat+subscribe@s.jaylee.us). It does not matter what you put for the email subject or body. The group will reply asking if you want to join. Reply to the group message (again, subject and body don't matter). In a few minutes you'll get a welcome message and you will be a member of the group.
 
-2. Once you've joined [the Google Group](https://groups.google.com/a/s.jaylee.us/g/gam-public-chat) (see step 2) you can then join the [GAM Public Chat](https://chat.google.com/room/AAAA4BULhWo) room.
+2. Once you've joined [the Google Group](https://groups.google.com/a/s.jaylee.us/g/gam-public-chat) you can then join the [GAM Public Chat](https://chat.google.com/room/AAAA4BULhWo) room.
 
 ## FAQ
 
