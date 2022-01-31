@@ -100,8 +100,14 @@ to get started.
 ## Authorize User Data and Settings Access
 * If you're not already prompted to authorize user data access as part of the install and configure process above, you can manually start the authorization process by running `gam user a_user@example.com check serviceaccount`.
 * GAM will prompt you for the email address of a regular, non-admin user in your Google Workspace domain. Make sure this user has the Gmail, Drive and Calendar services enabled. If the service is not enabled, GAM will fail to connect to that service for the user.
-* Now GAM will attempt to authenticate with each service / scope via the service account and acting on behalf of the user you specified above. It's expected that the first time through these attempts will FAIL. GAM will provide you with a URL to visit, a "Client name" and a list of scopes. Visit the URL and copy the "Client name" and scopes. Pay special attention when copying the scopes that you don't accidentally cut off the full list of URLs.
-* Once you've authorized the Client name for the scopes in the admin console, re-run the check by saying Y or running `gam user a_user@example.com check serviceaccount` again. It may take a few minutes after authorizing the scopes for all tests to PASS. If you've confirmed the Client name and scopes are listed properly on the website, grab a coffee and then try again.
+* Now GAM will attempt to authenticate with each service / scope via the service account and acting on behalf of the user you specified above. It's expected that the first time through these attempts will FAIL.
+  * Logon to the Admin console as a Super Admin 
+  * Visit the URL GAM provided you
+  * You should see a `Add a new Client ID` box
+  * Make sure that `Overwrite existing client ID` is checked
+  * Click `Authorize`
+  * When the box closes you're done.
+* Once you've authorized the Client name for the scopes in the admin console, re-run the check by running `gam user a_user@example.com check serviceaccount` again. It may take a few minutes after authorizing the scopes for all tests to PASS. If you've confirmed the Client name and scopes are listed properly on the website, grab a coffee and then try again.
 
 That's it! GAM is now setup and ready to run.
 
