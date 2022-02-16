@@ -87,3 +87,6 @@ Adapted with love from the [GAM Cheat Sheet](https://gamcheatsheet.com/)
   * all_in_domain_can_contact |
   * all_members_can_contact |
   * all_managers_can_contact
+* who_can_discover_group
+  * all_members_can_discover
+  * all_in_domain_can_discover
