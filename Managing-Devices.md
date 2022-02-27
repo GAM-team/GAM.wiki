@@ -60,9 +60,9 @@ gam create device serial_number abc123 device_type android
 # Action a device (delete, wipe or cancel wipe)
 ## Syntax
 ```
-gam delete|wipe|cancel_wipe id <device id>
+gam delete|wipe|cancel_wipe id <device id> [remove_reset_lock]
 ```
-deletes, wipes all device data or cancels a pending wipe respectively. id is a required argument and specifies the name/ID of the device to be acted upon.
+deletes, wipes all device data or cancels a pending wipe respectively. id is a required argument and specifies the name/ID of the device to be acted upon. On wipe, the optional argument `remove_reset_lock` will remove [the account lock on the Android or iOS device](https://support.google.com/android/answer/9459346?hl=en). This lock is enabled by default and requires the existing device user to log in after the wipe in order to unlock the device.
 
 ## Example
 This example deletes a device so that it will no longer show in the Google admin console. Sync will also break for the user but no user data on device should be removed.
