@@ -239,7 +239,7 @@ gam print guardians all users todrive
 ```
 This example prints all guardian invitations that are still in a pending state for the /Students OU.
 ```
-gam print guardians invitations state PENDING ou "/Students"
+gam print guardians invitations states PENDING ou "/Students"
 ```
 This example shows all of johnny.smith@acme.edu's current guardians.
 ```
