@@ -17,8 +17,22 @@ These fields are used in various places in GAM.  If you see them referenced in t
 ## \<who\>
 * user \<user email\>
 * group \<group email\>
+* group_inde \<group email\> 
 * ou \<ou-name\>
+* ou_and_child \<ou-name\>
+* ou_and_children \<ou-name\>
+* org
 * all users
+
+## Qualifications to some <who> options:
+
+#### "group_inde" sets GAM to include derived memberships in the group.
+
+#### For "group", "org", "ou", "ou_and_child", and "ou_and_children" you can append:
+* "_ns" to exclude suspended 
+* OR 
+* "_susp" to include suspended 
+
 
 ## \<datetime\>
 RFC3339 formatted date and time, e.g. YYYY-MM-DDThh:mm:ss.000Z
