@@ -177,3 +177,5 @@ GAM talks to the following hosts over HTTPS port 443:
 - **gam-shortn.appspot.com** - used by GAM to create short links for the very long Google authorization URLs that need to be copied and pasted. Short URLs and this hostname can be disabled by creating a file called `noshorturls.txt` in the GAM folder.
 - **accounts.google.com** - required for OAuth authentication and refresh flows.
 - ***.googleapis.com** - Google APIs are hosted on domains like www.googleapis.com and admin.googleapis.com. If you can't allow a wildcard domain then start with www.googleapis.com, oauth2.googleapis.com and [the hosts listed here](https://github.com/GAM-team/GAM/blob/main/src/project-apis.txt).
+
+This list may not be exhaustive. To see what hosts a given GAM command is trying to talk to you can [enable HTTP logging](https://github.com/GAM-team/GAM/wiki/GAM-options-files#seeing-http-api-calls-made-by-gam).
