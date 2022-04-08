@@ -19,6 +19,7 @@
 - [Running GAM on Android or a Chromebook](#running-gam-on-android-or-a-chromebook)
 - [Using GAM with a HTTP Proxy](#using-gam-with-a-http-proxy)
 - [Using GAM with SSL / TLS MitM Inspection](#using-gam-with-ssl--tls-mitm-inspection)
+- [Hostnames GAM talks to](#hostnames-gam-talks-to)
 
 # Introduction
 
@@ -168,3 +169,10 @@ gam info domain
 
 # Using GAM with SSL / TLS MitM Inspection
 By default, GAM verifies the Google HTTPS servers it talks to using public certificates signed by known certificate authorities. The authorities are listed in [this file](https://github.com/httplib2/httplib2/blob/master/python3/httplib2/cacerts.txt). GAM should be run on a server with direct access to talk to Google servers via the Internet, SSL / TLS inspection should NOT be used. If it must be used, you should assume that the SSL / TLS MitM proxy has complete access to your Google Workspace admin settings and user data (since it can see the unencrypted GAM API calls). You can tell GAM to check the SSL / TLS certificates against your own certificate authority file by setting the `GAM_CA_FILE` which should point to a PEM formatted file which contains your certificate authority.
+
+# Hostnames GAM talks to
+GAM talks to the following hosts over HTTPS port 443:
+- **api.github.com** - used by GAM installer script at [git.io/install-gam](https://git.io/install-gam). If you manually download the GAM tar file you don't need to open this host. Also used by GAM to check for updates. Update checks can be disabled by created a file called `noupdatecheck.txt`.
+- **raw.githubusercontent.com** - used by GAM to determine [which APIs need to be enabled](https://github.com/GAM-team/GAM/blob/main/src/project-apis.txt). Manually placing the file in the GAM folder will avoid the need for GAM to download it. 
+- **accounts.google.com** - required for OAuth authentication and refresh flows.
+- ***.googleapis.com** - Google APIs are hosted on domains like www.googleapis.com and admin.googleapis.com. If you can't allow a wildcard domain then start with www.googleapis.com, oauth2.googleapis.com and [the hosts listed here](https://github.com/GAM-team/GAM/blob/main/src/project-apis.txt).
