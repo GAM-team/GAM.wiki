@@ -320,14 +320,14 @@ Note: Shared drives were previously known as Team Drives.
 ## Creating shared drives
 ### Syntax
 ```
-gam user <email> add teamdrive <name>
+gam user <email> add shareddrive <name>
 ```
 Creates a new shared drive. The name argument specifies the name of the shared drive. The specified user will be the first organizer.
 
 ### Example
 This example creates a "Sales Reports" shared drive and makes jsalesguy@acme.com the first organizer of the Drive.
 ```
-gam user jsalesguy@acme.com add teamdrive "Sales Reports"
+gam user jsalesguy@acme.com add shareddrive "Sales Reports"
 ```
 ----
 ## Adding user permissions to shared drives
@@ -346,20 +346,25 @@ gam user jbossguy@acme.com add drivefileacl 0ABXXXXXXXXXX9PVA user jsalesguy@acm
 ## Updating shared drives
 ### Syntax
 ```
-gam user <email> update teamdrive <id> [name <name>]
+gam user <email> update shareddrive <id> [name <name>] [ou <orgunit>] [hidden <true|false>]
 ```
-Updates the shared drive specified by the id argument. The only field that can currently be updated is the shared drive's name.
+Updates the shared drive specified by the id argument. The name argument updates the shared drive name. The ou argument moves the shared drive to a new orgunit (THIS FEATURE IS CURRENTLY ALPHA). The hidden argument hides or unhides the given shared drive for the given user.
 
 ### Example
 This example changes the name of shared drive ID dfdfaskfd23 to "2016 Sales Reports"
 ```
-gam user jsalesguy@acme.com update teamdrive dfdfaskfd23 name "2016 Sales Reports"
+gam user jsalesguy@acme.com update shareddrive dfdfaskfd23 name "2016 Sales Reports"
+```
+
+This example moves a shared drive to the /Shared Drives OrgUnit
+```
+gam user admin@acme.com update shareddrive ou "/Shared Drives"
 ```
 ----
 ## Deleting shared drives
 ### Syntax
 ```
-gam user <email> delete teamdrive <id>
+gam user <email> delete shareddrive <id>
 ```
 Deletes the shared drive specified by the id argument.
 
@@ -367,18 +372,18 @@ Deletes the shared drive specified by the id argument.
 This example deletes the dfdfaskfd23 shared drive
 ```
 ----
-gam user jsalesguy@acme.com delete teamdrive dfdfaskfd23
+gam user jsalesguy@acme.com delete shareddrive dfdfaskfd23
 ```
 ----
 ## Showing/Printing shared drives
 ### Syntax
 ```
-gam user <email> print|show teamdrives [todrive] [asadmin]
+gam user <email> print|show shareddrives [todrive] [asadmin]
 ```
 Prints to CSV or screen the shared drives the given user(s) can access. The print argument will output CSV format or, if todrive is specified, a Google Sheet. The show argument will output a user-legible list of shared drives to the screen. The optional asadmin argument specifies that the super admin should use special access to manage a shared drive which they do not normally have access to. This argument may not work on non shared drive resources.
 
 ### Example
 This example creates a Google Sheet of the shared drives accessible to all users in the domain. It will require at least 1 API call per-user.
 ```
-gam all users print teamdrives todrive
+gam all users print shareddrives todrive
 ```
