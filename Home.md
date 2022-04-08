@@ -173,6 +173,7 @@ By default, GAM verifies the Google HTTPS servers it talks to using public certi
 # Hostnames GAM talks to
 GAM talks to the following hosts over HTTPS port 443:
 - **api.github.com** - used by GAM installer script at [git.io/install-gam](https://git.io/install-gam). If you manually download the GAM tar file you don't need to open this host. Also used by GAM to check for updates. Update checks can be disabled by created a file called `noupdatecheck.txt`.
-- **raw.githubusercontent.com** - used by GAM to determine [which APIs need to be enabled](https://github.com/GAM-team/GAM/blob/main/src/project-apis.txt). Manually placing the file in the GAM folder will avoid the need for GAM to download it. 
+- **raw.githubusercontent.com** - used by GAM to determine [which APIs need to be enabled](https://github.com/GAM-team/GAM/blob/main/src/project-apis.txt). Manually placing the file in the GAM folder will avoid the need for GAM to download it.
+- **gam-shortn.appspot.com** - used by GAM to create short links for the very long Google authorization URLs that need to be copied and pasted. Short URLs and this hostname can be disabled by creating a file called `noshorturls.txt` in the GAM folder.
 - **accounts.google.com** - required for OAuth authentication and refresh flows.
 - ***.googleapis.com** - Google APIs are hosted on domains like www.googleapis.com and admin.googleapis.com. If you can't allow a wildcard domain then start with www.googleapis.com, oauth2.googleapis.com and [the hosts listed here](https://github.com/GAM-team/GAM/blob/main/src/project-apis.txt).
