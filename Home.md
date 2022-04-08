@@ -171,7 +171,7 @@ gam info domain
 By default, GAM verifies the Google HTTPS servers it talks to using public certificates signed by known certificate authorities. The authorities are listed in [this file](https://github.com/httplib2/httplib2/blob/master/python3/httplib2/cacerts.txt). GAM should be run on a server with direct access to talk to Google servers via the Internet, SSL / TLS inspection should NOT be used. If it must be used, you should assume that the SSL / TLS MitM proxy has complete access to your Google Workspace admin settings and user data (since it can see the unencrypted GAM API calls). You can tell GAM to check the SSL / TLS certificates against your own certificate authority file by setting the `GAM_CA_FILE` which should point to a PEM formatted file which contains your certificate authority.
 
 # Hostnames Used By GAM
-GAM talks to the following hosts over HTTPS port 443
+GAM talks to the following hosts
 
 | hostname | protocol / port | description |
 |----------|---------------|-------------|
