@@ -175,7 +175,7 @@ GAM talks to the following hosts
 
 | hostname | protocol | port | description |
 |----------|----------|------|-------------|
-| **api.github.com** | HTTPS | 443 | 1) used by GAM installer script at [git.io/install-gam](https://git.io/install-gam). Also used by GAM to check for updates. The GAM MSI/tar file can be manually downloaded adn update checks can be disabled by created a file called `noupdatecheck.txt` to avoid the usage of this hostname. |
+| **api.github.com** | HTTPS | 443 | Used by GAM installer script at [git.io/install-gam](https://git.io/install-gam). Also used to check for GAM updates. The GAM MSI/tar file can be manually downloaded and update checks can be disabled by created a file called `noupdatecheck.txt` to avoid the usage of this hostname. |
 | **raw.githubusercontent.com** | HTTPS | 443 | used by GAM to determine [which APIs need to be enabled](https://github.com/GAM-team/GAM/blob/main/src/project-apis.txt). Manually placing the file in the GAM folder will avoid the need for GAM to download it. |
 | **gam-shortn.appspot.com** | HTTPS | 443 | used by GAM to create short links for the very long Google authorization URLs that need to be copied and pasted. Short URLs and this hostname can be disabled by creating a file called `noshorturls.txt` in the GAM folder. |
 | **accounts.google.com** | HTTPS | 443 | required for OAuth authentication and refresh flows. |
