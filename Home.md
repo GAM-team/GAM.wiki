@@ -182,3 +182,11 @@ GAM talks to the following hosts
 | ***.googleapis.com** | HTTPS | 443 | Yes | N/A | Google APIs are hosted on domains like www.googleapis.com and admin.googleapis.com. If you can't allow a wildcard domain then start with www.googleapis.com, oauth2.googleapis.com and [the hosts listed here](https://github.com/GAM-team/GAM/blob/main/src/project-apis.txt). |
 
 This list may not be exhaustive. To see what hosts a given GAM command is trying to talk to you can [enable HTTP logging](https://github.com/GAM-team/GAM/wiki/GAM-options-files#seeing-http-api-calls-made-by-gam).
+
+The following hostnames are NOT accessed directly by GAM. However GAM will direct the admin to access the hostnames within a web browser. These Google services should be enabled and allowed for general user browser access. These Google services may also require additional hostnames to be allowed in order for the service to function.
+
+| hostname | protocol | port | description |
+|----------|----------|------|-------------|
+| console.cloud.google.com | HTTPS | 443 | GAM directs the user to the Google Cloud Console in order to create an OAuth client ID. |
+| admin.google.com | HTTPS | 443 | GAM directs the user to the Google Admin Console in order to authorize domain-wide delegation of the service account. |
+| docs.google.com | HTTPS | 443 | GAM may generate a Google Sheet document and point the user to opening the document in their browser. |
