@@ -364,15 +364,15 @@ gam user admin@acme.com update shareddrive ou "/Shared Drives"
 ## Deleting shared drives
 ### Syntax
 ```
-gam user <email> delete shareddrive <id>
+gam user <email> delete shareddrive <id> [nuke_from_orbit]
 ```
-Deletes the shared drive specified by the id argument.
+Deletes the shared drive specified by the id argument. By default, if there are any files/folders on the shared drive then deleting it will fail. The optional argument `nuke_from_orbit` will delete the shared drive AND all files/folders currently on it and must be performed by a super admin user.
 
 ### Example
-This example deletes the dfdfaskfd23 shared drive
+This example deletes the dfdfaskfd23 shared drive even if there are files on it.
 ```
 ----
-gam user jsalesguy@acme.com delete shareddrive dfdfaskfd23
+gam user jsalesguy@acme.com delete shareddrive dfdfaskfd23 nuke_from_orbit
 ```
 ----
 ## Showing/Printing shared drives
