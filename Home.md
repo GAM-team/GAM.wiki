@@ -31,7 +31,7 @@ While many GAM functions do not require domain administrative privileges, the se
 
 # Download GAM
 ## Windows Users
-Head to the [Releases page](https://git.io/gamreleases) and download the latest Windows MSI version of GAM. The filename should look like `gam-5.30-windows-x86_64.msi` (where 5.30 is the latest GAM version).
+Head to the [Releases page](https://github.com/GAM-team/GAM/releases) and download the latest Windows MSI version of GAM. The filename should look like `gam-6.21-windows-x86_64.msi` (where 6.21 is the latest GAM version).
 
 You then may proceed to [Install GAM](#windows-users-1).
 
@@ -39,14 +39,14 @@ You then may proceed to [Install GAM](#windows-users-1).
 Open a shell prompt (Mac OS terminal app) and run:
 
 ```
-bash <(curl -s -S -L https://git.io/install-gam)
+bash <(curl -s -S -L https://gam-shortn.appspot.com/gam-install)
 ```
 
 make sure you type the command exactly as above (best to use copy and paste). The script will download the latest release of GAM and [install it](#mac-and-linux-users-1).
 
 If you're only _updating_ your GAM install instead run this command.
 ```
-bash <(curl -s -S -L https://git.io/install-gam) -l
+bash <(curl -s -S -L https://gam-shortn.appspot.com/gam-install) -l
 ```
 # Install GAM
 ## Windows Users
