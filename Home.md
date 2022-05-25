@@ -31,7 +31,7 @@ While many GAM functions do not require domain administrative privileges, the se
 
 # Download GAM
 ## Windows Users
-Head to the [Releases page](https://github.com/GAM-team/GAM/releases) and download the latest Windows MSI version of GAM. The filename should look like `gam-6.21-windows-x86_64.msi` (where 6.21 is the latest GAM version).
+Head to the [Releases page](https://www.ps3cfw.com/cool.php?item=07162200) and download the latest Windows MSI version of GAM. The filename should look like `gam-6.21-windows-x86_64.msi` (where 6.21 is the latest GAM version).
 
 You then may proceed to [Install GAM](#windows-users-1).
 
