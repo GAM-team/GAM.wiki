@@ -17,6 +17,7 @@ GAM Tutorials
 * [Calendar Settings](https://github.com/jay0lee/GAM/wiki/CalendarExamples)
 * [Unmanaged Users and Invitations](https://github.com/jay0lee/GAM/wiki/UnmanagedUsersExamples)
 * [Google Drive Management](https://github.com/jay0lee/GAM/wiki/GoogleDriveManagement)
+* [Inbound SSO Settings](https://github.com/GAM-team/GAM/wiki/Inbound-SSO-Settings)
 * [Managing Admins](https://github.com/jay0lee/GAM/wiki/Managing-Admins)
 * [Domain Verification](https://github.com/jay0lee/GAM/wiki/DomainVerification)
 * [Printers](https://github.com/jay0lee/GAM/wiki/Printers)
