@@ -14,6 +14,7 @@
   - [Creating Exports](#creating-exports)
   - [Getting Info About An Export](#getting-info-about-an-export)
   - [Downloading An Export](#downloading-an-export)
+  - [Copying An Export](#copying-an-export)
 - [Vault Counts](#vault-counts)
   - [Get Item Counts](#get-item-counts)
 
@@ -224,12 +225,29 @@ Downloads the export file results for a given export. The downloaded files will 
 ### Example
 This example downloads an export
 ```
-gam download export 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 exportly-fff0461a-ff07-41c7-9e19-2037784eb007
+gam download export id:0376cde3-772b-4c1b-b3d9-e82ac9d614f9 id:exportly-fff0461a-ff07-41c7-9e19-2037784eb007
 ```
 ### Example2
 This example downloads an export to specific path using "targetfolder"
 ```
-gam download export 0376cde3-772b-4c1b-b3d9-e82ac9d614f9 exportly-fff0461a-ff07-41c7-9e19-2037784eb007 targetfolder <path>
+gam download export id:0376cde3-772b-4c1b-b3d9-e82ac9d614f9 id:exportly-fff0461a-ff07-41c7-9e19-2037784eb007 targetfolder <path>
+```
+----
+## Copying an Export
+### Syntax
+```
+gam copy vaultexport <MatterItem> <ExportItem> [target_bucket <bucket>] [target_prefix <prefix>]
+```
+Copies the exported Vault data to a Google Cloud Storage (GCS) bucket you own or have rights to write objects. The GCS bucket where Google initially exports data is owned by Google and your exports are purged after 15 days. Copying the data to your bucket allows you to retain it for longer and without the need to download the data to your local machine / network. The required argument `target_bucket` specifies a GCS bucket where the data will be copied. The admin account using GAM must have `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` permissions on the target bucket. If the target bucket is of the exact same [storage class](https://cloud.google.com/storage/docs/storage-classes) and [location](https://cloud.google.com/storage/docs/locations) as the source bucket then the copy will be extremely fast and scales by number of files, not their size. In the case of Vault exports, class is always `STANDARD` and location is `EU` multi-region if Europe was chosen for the export or `US` multi-region in the case that United States was explicitly chosen or no choice was made. Your bucket must use the same multi-region exactly to get the best copy performance, choosing `US-EAST4` for example will result in a significantly slower copy. The optional `target_prefix` argument specifies a prefix that will be pre-pended to the target objects and can be a folder path.
+
+### Example
+This example will copy the exported files to my_us_bucket.
+```
+gam copy export id:0376cde3-772b-4c1b-b3d9-e82ac9d614f9 id:exportly-fff0461a-ff07-41c7-9e19-2037784eb007 target_bucket my_us_bucket
+```
+This example will place all copied files in a GCS-style folder.
+```
+gam copy export "HR Matter 144" "djones@acme.com export" target_bucket my_us_bucket target_prefix "djones/"
 ```
 ----
 # Vault Counts
