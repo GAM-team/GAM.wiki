@@ -26,7 +26,7 @@ GAM Tutorials
 * [Context Aware Access levels](Context-Aware-Access-Levels)
 * [Managing Organizations](https://github.com/jay0lee/GAM/wiki/ExamplesOrganizations)
 * [OAuth Authentication Related Commands](https://github.com/jay0lee/GAM/wiki/OAuthKeyManagement)
-* [Vault Commands](https://github.com/jay0lee/GAM/wiki/Google-Vault-Commands)
+* [Vault / Takeout Commands](https://github.com/jay0lee/GAM/wiki/Google-Vault-Commands)
 * [Bulk Operations](https://github.com/jay0lee/GAM/wiki/BulkOperations)
 
 GAM Command Reference
