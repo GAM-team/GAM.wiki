@@ -293,10 +293,10 @@ gam copy storagebucket source_bucket takeout-export-6454fb47-98f6-4b06-9128-2cfa
 gam download storagebucket [bucket]
 ```
 Downloads all objects in the storage bucket locally.
-```
 
 ### Example
 This example downloads a Google Takeout bucket
 ```
 gam download storagebucket takeout-export-6454fb47-98f6-4b06-9128-2cfaea7d14dc
 ```
+----
