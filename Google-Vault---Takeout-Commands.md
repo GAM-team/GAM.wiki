@@ -285,3 +285,18 @@ This example copies the Google Takeout generated bucket files to another bucket 
 ```
 gam copy storagebucket source_bucket takeout-export-6454fb47-98f6-4b06-9128-2cfaea7d14dc target_bucket my_us_bucket target_prefix acme.com_takeout_20230206/
 ```
+----
+
+## Downloading a Bucket
+### Syntax
+```
+gam download storagebucket [bucket]
+```
+Downloads all objects in the storage bucket locally.
+```
+
+### Example
+This example downloads a Google Takeout bucket
+```
+gam download storagebucket takeout-export-6454fb47-98f6-4b06-9128-2cfaea7d14dc
+```
