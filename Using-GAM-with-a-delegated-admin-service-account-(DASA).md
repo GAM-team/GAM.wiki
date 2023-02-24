@@ -27,11 +27,11 @@ Not all Google Admin APIs work with DASA right now. For example, Google Vault AP
 
 **Pro tip** GAM now has the ability to create an admin role that has all delegate permissions (Super delegate which is not the same as a super admin) as well as an admin role that has all permissions that can be scoped to an OrgUnit (Super OU delegate). With a regular GAM setup, try running:
 ```
-gam create role "Super Delegate" privileges all
+gam create adminrole "Super Delegate" privileges all
 ```
 or to create an admin role with all privileges that can be scoped to an OrgUnit:
 ```
-gam create role "Super OU Delegate" privileges all_ou
+gam create adminrole "Super OU Delegate" privileges all_ou
 ```
 
 5. Now assign your service account the delegated admin role. You’ll need the service account email address from #3. With the role opened in the admin console, click "Assign service accounts" and enter the email address.
