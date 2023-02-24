@@ -50,5 +50,5 @@ gam enable apis
 you are given the option to enable them automatically or manually. Automatic enablement will ask you to authenticate to GAM. You should authenticate as a user with rights to manage project APIs, probably a project owner. If you are not the project owner you can choose manual enablement and GAM will provide two or more URLs which you can send to the project owner. When the owner opens these URLs, they'll be prompted to enable all the APIs GAM needs.
 
 9. GAM is now installed, the last steps are to grant GAM permissions to your Google Workspace domain.
-   * Run ```gam user you@example.com check serviceaccount``` and follow the instructions to perform domain-wide delegation.
-   * You can also [use delegated admin service account (DASA)](https://docs.google.com/document/d/1VP85HYXOrqT8C2gg7p0UfbEousAymveiTFXubdKcZjQ/edit#heading=h.fqsg6c8fe3ht) to perform admin commands.
+   * If you want to manage user data, run ```gam user you@example.com check serviceaccount``` and follow the instructions to perform domain-wide delegation.
+   * If you want to perform admin actions (manage users, groups, etc) [you can configure delegated admin service account (DASA)](https://github.com/GAM-team/GAM/wiki/Using-GAM-with-a-delegated-admin-service-account).
