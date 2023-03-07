@@ -9,8 +9,11 @@ GAM supports the licenses listed in the "Product SKU ID" column of [Google's Doc
 
 | License SKU              | Abbreviation  |
 |--------------------------|---------------|
+| Assured Controls | assuredcontrols |
+| Beyond Corp Enterprise | bce |
 | Cloud Identity Free | cloudidentity |
 | Cloud Identity Premium | cloudidentitypremium |
+| Cloud Search | cloudsearch |
 | G Suite Basic |  gsuitebasic |
 | G Suite Business | gsuitebusiness |
 | G Suite Business Archived | gsuitebusinessarchived |
@@ -31,6 +34,7 @@ GAM supports the licenses listed in the "Product SKU ID" column of [Google's Doc
 | Google Drive Storage 4tb | 4tb |
 | Google Drive Storage 8tb | 8tb |
 | Google Drive Storage 16tb | 16tb |
+| Google Meet Global Dialing | meetdialing |
 | Google Vault | vault |
 | Google Vault Former Employee | vfe |
 | Google Voice Starter | voicestarter |
