@@ -42,3 +42,6 @@ GAM Command Reference
 Resources
 * [Questions? Visit the GAM Discussion Forum](https://groups.google.com/forum/#!forum/google-apps-manager)
 * How to run GAM on [Chromebooks / Chrome OS](https://github.com/jay0lee/GAM/wiki/Chrome-OS-Installation) and [Android devices](https://github.com/jay0lee/GAM/wiki/Android-Installation).
+* [Setting up GAM on Google Cloud Platform (GCP)](https://github.com/GAM-team/GAM/wiki/GAM-with--minimal-GCP-rights)
+* [Running GAM on Google Compute Engine (GCE) VMs Securly](https://github.com/GAM-team/GAM/wiki/Running-GAM-on-Google-Compute-Engine-(GCE)-Securely)
+* [Using GAM with a Delegated Admin Service Account (DASA)](https://github.com/GAM-team/GAM/wiki/Using-GAM-with-a-delegated-admin-service-account-(DASA))
