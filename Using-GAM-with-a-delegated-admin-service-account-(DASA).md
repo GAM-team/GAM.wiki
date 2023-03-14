@@ -1,9 +1,9 @@
 # Background
-Delegated admin service accounts (DASA) are regular [GCP service accounts](https://cloud.google.com/iam/docs/service-accounts#what_are_service_accounts) that are granted a Workspace [delegated admin role](https://support.google.com/a/answer/33325?hl=en&ref_topic=9832445). Service accounts have an email address like `gam-project-xuw-sp1-c4b@gam-project-xuw-sp1-c4b.iam.gserviceaccount.com` and are not part of a Workspace or Cloud Identity domain even if they are owned by a project in the domain’s organization. Service accounts cannot login to Google web services interactively, they are only able to call Google APIs.
+Delegated admin service accounts (DASA) are regular [GCP service accounts](https://cloud.google.com/iam/docs/service-accounts#what_are_service_accounts) that are granted a Workspace [delegated admin role](https://support.google.com/a/answer/33325). Service accounts have an email address like `gam-project-xuw-sp1-c4b@gam-project-xuw-sp1-c4b.iam.gserviceaccount.com` and are not part of a Workspace or Cloud Identity domain even if they are owned by a project in the domain’s organization. Service accounts cannot login to Google web services interactively, they are only able to call Google APIs.
 
 # Advantages
 * DASA accounts don’t require a Workspace or Cloud Identity license.
-* DASA accounts don’t have a password login that can be phished or captured, they use RSA private keys to sign authentication requests which makes them very secure. You should however [rotate the key](https://jaylee.us/qwm) on a regular basis and keep it safe and secured!
+* DASA accounts don’t have a password login that can be phished or captured, they use [RSA private keys](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) to sign authentication requests which makes them very secure. You should however [rotate the key](https://jaylee.us/qwm) on a regular basis and keep it safe and secured!
 * When a DASA account makes admin changes, the Admin audit log properly shows that the DASA account made the change. This is not the case when using domain-wide delegation.
 * DASA accounts are granted [Google admin roles and permissions](https://support.google.com/a/answer/1219251) so that they are only able to perform the actions they are given permissions to perform. This is a simpler model than using both API scopes and admin roles to determine if GAM can perform an action.
 * When using a DASA account, GAM does not need to worry about OAuth, scopes, token refresh, consent screens, etc. DASA accounts can [simply generate a JWT token signed by their private key](https://developers.google.com/identity/protocols/oauth2/service-account#jwt-auth) and use the JWT as the authorization header on Google API calls. This method is both faster and less complex than regular OAuth.
@@ -73,16 +73,16 @@ export CUSTOMER_ID=C01wfv983
 
 ```
 # Get info about a user:
-gam info user [a_user@yourdomain.com](mailto:a_user@yourdomain.com)
+gam info user a_user@yourdomain.com
 
 # Add a member to a group
-gam update group [group@yourdomain.com](mailto:group@yourdomain.com) add member [a_user@yourdomain.com](mailto:a_user@yourdomain.com)
+gam update group group@yourdomain.com add member a_user@yourdomain.com
 
 
 # Create a user
-gam create user [newuser@yourdomain.com](mailto:newuser@yourdomain.com) firstname Jerry lastname Seinfeld password p@ssw3rd
+gam create user newuser@yourdomain.com firstname Jerry lastname Seinfeld password p@ssw3rd
 ```
 
-**Note** if you gave the DASA account a groups role the user command is expected to fail.
+**Note** if you only gave the DASA account a groups admin role the user command is expected to fail. The delegated admin permissions and roles assigned to the GAM service account is what determines the commands they'll be allowed to use.
 
 Good luck and as always, feedback in the [GAM group](https://groups.google.com/g/google-apps-manager) is very welcome!
