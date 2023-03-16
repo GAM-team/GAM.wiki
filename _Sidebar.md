@@ -45,3 +45,4 @@ Resources
 * [Setting up GAM on Google Cloud Platform (GCP)](https://github.com/GAM-team/GAM/wiki/GAM-with--minimal-GCP-rights)
 * [Running GAM on Google Compute Engine (GCE) VMs Securly](https://github.com/GAM-team/GAM/wiki/Running-GAM-on-Google-Compute-Engine-(GCE)-Securely)
 * [Using GAM with a Delegated Admin Service Account (DASA)](https://github.com/GAM-team/GAM/wiki/Using-GAM-with-a-delegated-admin-service-account-(DASA))
+* [Use a YubiKey for Service Account Authentication](https://github.com/GAM-team/GAM/wiki/Use-a-Yubikey)
