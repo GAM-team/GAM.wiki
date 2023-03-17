@@ -20,7 +20,7 @@ This example makes ny-helpdesk@acme.com a helpdesk admin for the /NY Org Unit.
 ```
 gam create admin ny-helpdesk@acme.com _HELP_DESK_ADMIN_ROLE org_unit "NY"
 ```
-This example allows sfo-helpdesk@acme.com to manage only groups that are marked as security groups:
+This example allows sfo-helpdesk@acme.com to manage only groups that are NOT marked as security groups:
 ```
 gam create admin sfo-helpdesk@acme.com _GROUPS_EDITOR_ROLE customer condition nonsecuritygroup
 ```
