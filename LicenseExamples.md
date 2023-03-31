@@ -9,6 +9,9 @@ GAM supports the licenses listed in the "Product SKU ID" column of [Google's Doc
 
 | License SKU              | Abbreviation  |
 |--------------------------|---------------|
+| AppSheet Core | appsheetcore |
+| AppSheet Enterprise Standard | appsheetstandard |
+| AppSheet Enterprise Plus | appsheetplus |
 | Assured Controls | assuredcontrols |
 | Beyond Corp Enterprise | bce |
 | Cloud Identity Free | cloudidentity |
