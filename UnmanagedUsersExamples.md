@@ -72,7 +72,7 @@ To evict the accounts, we'll simply create a Google Group with the same email ad
 This example lists all unmanaged users and evicts them from your Google Workspace domain namespace.
 ```
 gam print userinvitations > invitable.csv
-gam csv invitable.csv gam create group ~name
-gam csv invitable.csv gam delete group ~name
+gam csv invitable.csv gam create group ~email
+gam csv invitable.csv gam delete group ~email
 ```
 ----
