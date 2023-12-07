@@ -52,7 +52,7 @@ gam update browser c052d4d7-90b1-407a-911f-c0d05ba0eaeb user jsmith@acme.com loc
 ## Get info about a browser
 ### Syntax
 ```
-gam info browser <id> [projection FULL|BASIC] [fields <fields>]
+gam info browser <id> [FULL|BASIC] [fields <fields>]
 ```
 shows information about a single browser based on the id specified. The optional argument projection retrieves a basic or full list of device attributes. Full includes details like browser profiles, policies and extensions. The optional fields parameter limits which fields are retrieved and printed.
 
