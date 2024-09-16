@@ -10,7 +10,9 @@ gh auth login
 3. To verify the file and link to the build job that created it (assuming it is verified) run the command:
 
 ```
-gh attestation verify --repo GAM-team/GAM --format=json -q .[].verificationResult.signature.certificate.runInvocationURI c:\GAM\gam.exe
+gh.exe attestation verify --repo GAM-team/GAM --format=json \
+  -q .[].verificationResult.signature.certificate.runInvocationURI \
+  c:\GAM\gam.exe
 ```
 
 4. If the GAM file or package is legit you'll see output like:
