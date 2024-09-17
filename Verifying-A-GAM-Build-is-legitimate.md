@@ -3,7 +3,7 @@ GitHub offers [artifict attestations](https://docs.github.com/en/actions/securit
 
 To verify a given GAM executable file or package (.zip, .msi or .tar.xz) is legitimate, use the following steps:
 1. Install the [GitHub CLI command line tool](https://github.com/cli/cli#installation).
-2. Login to the tool with the command:
+2. Login to the tool with the command (you need a free GitHub account for this):
 ```
 gh auth login
 ```
