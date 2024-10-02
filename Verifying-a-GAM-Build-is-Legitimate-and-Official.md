@@ -9,12 +9,12 @@ To verify a given GAM executable file or package (.zip, .msi or .tar.xz) is legi
 1. Install the [GitHub CLI command line tool](https://github.com/cli/cli#installation).
 2. Login to the tool with the command (you need a [free GitHub account](https://gitHub.com/join) for this):
 ```
-$ gh auth login
+gh auth login
 ```
 3. To verify the file and link to the build job that created it (assuming it is verified) run the command:
 
 ```
-$ gh attestation verify --repo GAM-team/GAM --format=json \
+gh attestation verify --repo GAM-team/GAM --format=json \
   -q ".[].verificationResult.signature.certificate.runInvocationURI" \
   c:\GAM\gam.exe
 ```
@@ -37,7 +37,7 @@ If you do not see the "Verification succeeded" response, the file you are using 
 To validate the signature on the GAM executable file, run the command:
 
 ```
-$ odesign -dv --verbose=2 /path/to/gam
+codesign -dv --verbose=2 /path/to/gam
 ```
 
 Here's an example output:
