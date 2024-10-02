@@ -28,7 +28,7 @@ Loaded 1 attestation from GitHub API
 https://github.com/GAM-team/GAM/actions/runs/9073209175/attempts/1
 ```
 
-"Verification succeeded!" means the file was created by the GAM-team/GAM project. The URL in the output is a link to the [GitHub Actions build job](https://docs.github.com/en/actions/about-github-actions/understanding-github-actions) that generated the file.
+"✓ Verification succeeded!" means the file was created by the GAM-team/GAM project. The URL in the output is a link to the [GitHub Actions build job](https://docs.github.com/en/actions/about-github-actions/understanding-github-actions) that generated the file.
 
 If you do not see the "Verification succeeded" response, the file you are using is not a GAM binary or package built by the project and may not be safe to use without further verification.
 
