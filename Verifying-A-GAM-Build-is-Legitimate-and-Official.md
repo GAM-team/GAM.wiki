@@ -1,4 +1,8 @@
-# GitHub Attestation
+- [GitHub Attestation (Linux/MacOS/Windows)](#github-attestation-linuxmacoswindows)
+- [MacOS Apple Signature and Notarization](#macos-apple-signature-and-notarization)
+- [Windows Code Sign](#windows-code-sign)
+
+# GitHub Attestation (Linux/MacOS/Windows)
 GitHub offers [artifict attestations](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds) which prove if a given GAM binary or archive was built by the [GAM-team/GAM](https://gitHub.com/GAM-team/GAM) project and links to the build job.
 
 To verify a given GAM executable file or package (.zip, .msi or .tar.xz) is legitimate, use the following steps:
@@ -27,3 +31,9 @@ https://github.com/GAM-team/GAM/actions/runs/9073209175/attempts/1
 "Verification succeeded!" means the file was created by the GAM-team/GAM project. The URL in the output is a link to the [GitHub Actions build job](https://docs.github.com/en/actions/about-github-actions/understanding-github-actions) that generated the file.
 
 If you do not see the "Verification succeeded" response, the file you are using is not a GAM binary or package built by the project and may not be safe to use without further verification.
+
+# MacOS Apple Signature and Notarization
+lorem ipsum....
+
+# Windows Code Sign
+four score....
