@@ -9,7 +9,7 @@ To verify a given GAM executable file or package (.zip, .msi or .tar.xz) is legi
 1. Install the [GitHub CLI command line tool](https://github.com/cli/cli#installation).
 2. Login to the tool with the command (you need a [free GitHub account](https://gitHub.com/join) for this):
 ```
-gh auth login
+$ gh auth login
 ```
 3. To verify the file and link to the build job that created it (assuming it is verified) run the command:
 
