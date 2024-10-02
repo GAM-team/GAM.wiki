@@ -30,7 +30,7 @@ https://github.com/GAM-team/GAM/actions/runs/9073209175/attempts/1
 
 "✓ Verification succeeded!" means the file was created by the GAM-team/GAM project. The URL in the output is a link to the [GitHub Actions build job](https://docs.github.com/en/actions/about-github-actions/understanding-github-actions) that generated the file.
 
-If you do not see the "Verification succeeded" response, the file you are using is not a GAM binary or package built by the project and may not be safe to use without further verification.
+If you do not see the "Verification succeeded" response, the file you are using is not a GAM binary or package built by the project and may not be safe to use. Please report any suspicious files or concerns to the [GAM Group](https://groups.google.com/g/google-apps-manager) or the [GAM Chat Space](https://git.io/gam-chat).
 
 # MacOS Apple Signature and Notarization
 lorem ipsum....
