@@ -46,3 +46,4 @@ Resources
 * [Running GAM on Google Compute Engine (GCE) VMs Securly](https://github.com/GAM-team/GAM/wiki/Running-GAM-on-Google-Compute-Engine-(GCE)-Securely)
 * [Using GAM with a Delegated Admin Service Account (DASA)](https://github.com/GAM-team/GAM/wiki/Using-GAM-with-a-delegated-admin-service-account-(DASA))
 * [Use a YubiKey for Service Account Authentication](https://github.com/GAM-team/GAM/wiki/Use-a-Yubikey)
+* [Verify a GAM Install is Official and Legimate](https://github.com/GAM-team/GAM/wiki/Verifying-a-GAM-Build-is-Legitimate-and-Official)
