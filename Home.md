@@ -20,6 +20,10 @@ Documentation for GAM7 is hosted in the [GitHub Wiki] and in Gam*.txt files.
 # Mailing List / Discussion group
 The GAM mailing list / discussion group is hosted on [Google Groups].  You can join the list and interact via email, or just post from the web itself.
 
+# Chat Room
+
+There is a public chat room hosted in Google Chat. [Instructions to join](https://github.com/GAM-team/GAM/wiki/GAM-Public-Chat-Room).
+
 # Source Repository
 The official GAM7 source repository is on [GitHub] in the master branch.
 
