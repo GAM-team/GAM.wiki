@@ -24,7 +24,7 @@ The GAM mailing list / discussion group is hosted on [Google Groups].  You can j
 The official GAM7 source repository is on [GitHub] in the master branch.
 
 # Author
-GAM7 is maintained by <a href="mailto:ross.scroggs@gmail.com">Ross Scroggs</a>.
+GAM is maintained by [Jay (James) Lee](mailto:jay0lee@gmail.com) and [Ross Scroggs](mailto:ross.scroggs@gmail.com). Please direct "how do I?" questions to [Google Groups].
 
 # Requirements
 To run all commands properly, GAM7 requires three things:
