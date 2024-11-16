@@ -3,7 +3,7 @@ Update History
 
 Installation
 * [How to Install GAM7](How-to-Install-GAM7)
-* [How to Upgrade GAMADV-XTD3 to GAM7](How-to-Update-GAMADV--XTD3-to-GAM7)
+* [How to Upgrade GAMADV-XTD3 to GAM7](How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 * [How to Upgrade Legacy GAM to GAM7](How-to-Upgrade-Legacy-GAM-to-GAM7)
 * [How to Update GAM7](How-to-Update-GAM7)
 * [Install GAM as Python Library](Install-GAM-as-Python-Library)
