@@ -21,6 +21,7 @@ Configuration
 * [Running GAM7 securely on a Google Compute Engine](Running-GAM7-securely-on-a-Google-Compute-Engine)
 * [Using GAM7 with a delegated admin service account](Using-GAM7-with-a-delegated-admin-service-account)
 * [Using GAM7 with a YubiKey](Using-GAM7-with-a-YubiKey)
+* [GAM with minimal GCP rights](GAM-with-minimal-GCP-rights)
 
 Notes and Information
 * [Upgrade Benefits](Upgrade-Benefits)
