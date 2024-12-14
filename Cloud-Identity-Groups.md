@@ -18,6 +18,7 @@
 * https://cloud.google.com/identity/docs/reference/rest/v1/groups
 * https://support.google.com/a/answer/11192679
 * https://support.google.com/a/answer/10427204
+* https://workspaceupdates.googleblog.com/2024/12/locked-groups-open-beta.html
 
 ## Query documentation
 * https://cloud.google.com/identity/docs/reference/rest/v1/groups#dynamicgroupquery
@@ -30,6 +31,15 @@
 * https://gsuiteupdates.googleblog.com/2020/09/security-groups-beta.html
 
 ## Notes
+
+In version 7.02.01 options `locked` and `unlocked` wre added to `gam update cigroups` that allow locking groups.
+
+* See: https://workspaceupdates.googleblog.com/2024/12/locked-groups-open-beta.html
+
+You'll have to do a `gam oauth create` and enable the following scope to use these options:
+```
+[*] 22)  Cloud Identity Groups API Beta (Enables group locking/unlocking)
+```
 
 In the Admin Directory API a group has the following characteristics:
 * `id` - The unique ID of a group
