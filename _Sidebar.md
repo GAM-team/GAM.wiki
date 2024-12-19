@@ -6,7 +6,7 @@ Installation
 * [How to Upgrade GAMADV-XTD3 to GAM7](How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 * [How to Upgrade Legacy GAM to GAM7](How-to-Upgrade-Legacy-GAM-to-GAM7)
 * [How to Update GAM7](How-to-Update-GAM7)
-* [Verifying a GAM7 Build is Legitimate and Official](#Verifying-a-GAM7-Build-is-Legitimate-and-Official)
+* [Verifying a GAM7 Build is Legitimate and Official](Verifying-a-GAM7-Build-is-Legitimate-and-Official)
 * [Install GAM as Python Library](Install-GAM-as-Python-Library)
 * [GAM7 on Chrome OS Devices](GAM7-on-Chrome-OS-Devices)
 * [GAM7 on Android Devices](GAM7-on-Android-Devices)
