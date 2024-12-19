@@ -4,7 +4,7 @@ GAM can run on a Linux or Windows Google Compute Engine (GCE) VM and use the att
 1. Create a [GCP project](https://cloud.google.com/resource-manager/docs/creating-managing-projects).
 
 2. Create [a service account](https://cloud.google.com/iam/docs/creating-managing-service-accounts) which will be used by GAM. Continue steps 2 and 3 without granting the new service account any special access to the project and without granting users access to the service account.
- 
+
 3. Grant the service account rights to generate authentication tokens.
    * go to [console.cloud.google.com](https://console.cloud.google.com).
    * go to "IAM & Admin" > Service accounts
