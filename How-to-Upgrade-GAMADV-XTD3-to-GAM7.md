@@ -18,7 +18,7 @@ no other changes should be required.
 This example assumes that GAMADV-XTD3 was installed in /Users/admin/bin/gamadv-xtd3.
 If GAMADV-XTD3 was installed in another directory, substitute that value in the directions.
 
-See: [Downloads-Installs-GAM7](Downloads-Installs-GAM7)
+See: [Downloads-Installs](Downloads-Installs)
 
 You can download and install the current GAM7 release from the [GitHub Releases](https://github.com/GAM-team/GAM/releases/latest) page. Choose one of the following:
 
@@ -124,7 +124,7 @@ If GAMADV-XTD3 was installed in another directory, substitute that value in the 
 
 These steps assume Command Prompt, adjust if you're using PowerShell.
 
-See: [Downloads-Installs-GAM7](Downloads-Installs-GAM7)
+See: [Downloads-Installs](Downloads-Installs)
 
 * Executable Archive, Manual, Windows 64 bit
   - `gam-7.wx.yz-windows-x86_64.zip`
