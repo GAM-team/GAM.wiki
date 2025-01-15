@@ -1215,7 +1215,7 @@ Once you have finished setting up authorizations for the limited user, you need 
 gam select default save
 gam select <Section> save
 ```
- old versions of GAM from Configured Apps
+## Delete old versions of GAM from Configured Apps
 
 ```
 In the Admin console, go to Security/Access and Data Control/API Controls/MANAGE THIRD-PARTY APP ACCESS
