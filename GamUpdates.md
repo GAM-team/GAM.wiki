@@ -15,6 +15,8 @@ See [Downloads-Installs-GAM7](https://github.com/GAM-team/GAM/wiki/Downloads-Ins
 Added option `rawfields <BrowserFieldNameList>` to `gam info|print|show browsers` that allows
 specification of complex field lists with selected subfields.
 
+* See: https://github.com/GAM-team/GAM/wiki/Chrome-Browser-Cloud-Management#raw-fields
+
 ### 7.03.05
 
 GAM can now be installed by pip: pip install --upgrade gam7
