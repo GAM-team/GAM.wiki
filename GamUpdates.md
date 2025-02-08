@@ -10,6 +10,21 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads-Installs-GAM7](https://github.com/GAM-team/GAM/wiki/Downloads-Installs) for Windows or other options, including manual installation
 
+### 7.03.08
+
+Improved pip install.
+
+Yubikey as optional should now be working also. So:
+```
+pip install --upgrade gam7
+```
+skips Yubikey.
+
+To install with yubikey support (assuming you have installed the necessary swig and libpcsclite-dev packages already) run:
+```
+pip install --upgrade gam7[yubikey]
+```
+
 ### 7.03.07
 
 Updated `gam create vaultexport` to include `corpus gemini`.
