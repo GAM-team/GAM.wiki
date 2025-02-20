@@ -2,7 +2,6 @@
 - [API documentation](#api-documentation)
 - [Query documentation](Users-Drive-Query)
 - [Python Regular Expressions](Python-Regular-Expressions) Sub function
-- [Folders with Limited Access Beta](#folders-with-limited-access-beta)
 - [Permission Matches](Permission-Matches)
 - [Definitions](#definitions)
 - [Create files](#create-files)
@@ -23,23 +22,14 @@
 - [Upload changes to Google Documents](#upload-changes-to-google-documents)
 
 ## API documentation
-* https://developers.google.com/drive/api/v3/reference/files
-* https://developers.google.com/drive/api/v3/ref-single-parent
-* https://developers.google.com/drive/api/v3/shared-drives-diffs
-* https://developers.google.com/drive/api/v3/shortcuts
-* https://support.google.com/a/answer/6105699
-* https://support.google.com/a/answer/7374057
-* https://support.google.com/a/users/answer/7338880
-* https://developers.google.com/docs/api/reference/rest
-
-## Folders with Limited Access Beta
-
-If you are enrolled in the Beta and want to access the `inheritedpermissionsdisabled` field,
-you must turn on Drive API v3 beta.
-
-```
-gam config drive_v3_beta true user user@domain.com update drivefile <FolderID> inheritedpermissionsdisabled true
-```
+* [Google Drive API](https://developers.google.com/drive/api/v3/reference)
+* [Shortcuts](https://developers.google.com/drive/api/guides/shortcuts)
+* [Third-party Apps](https://support.google.com/a/answer/6105699)
+* [Move content to Shared Drives](https://support.google.com/a/answer/7374057)
+* [Shared Drive Limits](https://support.google.com/a/users/answer/7338880)
+* [My Drive Shared Drive API differences](https://developers.google.com/drive/api/v3/shared-drives-diffs)
+* [Google Docs API](https://developers.google.com/docs/api/reference/rest)
+* [Limited Access](https://workspaceupdates.googleblog.com/2025/02/updating-access-experience-in-google-drive.html)
 
 ## Definitions
 * [`<DriveFileEntity>`](Drive-File-Selection)
