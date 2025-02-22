@@ -111,9 +111,13 @@ Client Access
 * [Schemas](Schemas)
 * [Shared Drives](Shared-Drives)
 * [Sites](Sites)
-* [Users](Users)
 * [Unmanaged Accounts](Unmanaged-Accounts)
+* [Users](Users)
+* [Users - Application Specific Passwords](Users-Application-Specific-Passwords)
+* [Users - Backup Verification Codes](Users-Backup-Verification-Codes)
+* [Users - Deprovision](Users-Deprovision)
 * [Users - Signout and Turn off 2-Step Verification](Users-Signout-Turnoff2SV)
+* [Users - Tokens](Users-Tokens)
 * [Vault - Takeout](Vault-Takeout)
 * [Version and Help](Version-and-Help)
 
@@ -122,15 +126,12 @@ Special Service Account Access
 
 Service Account Access
 * [Users - Analytics Admin](Users-Analytics-Admin)
-* [Users - Application Specific Passwords](Users-Application-Specific-Passwords)
-* [Users - Backup Verification Codes](Users-Backup-Verification-Codes)
 * [Users - Calendars](Users-Calendars)
 * [Users - Calendars - Access](Users-Calendars-Access)
 * [Users - Calendars - Events](Users-Calendars-Events)
 * [Users - Chat](Users-Chat)
 * [Users - Classification Labels](Users-Classification-Labels)
 * [Users - Classroom - Profile](Users-Classroom-Profile)
-* [Users - Deprovision](Users-Deprovision)
 * [Users - Contacts](Users-People-Contacts-Profiles)
 * [Users - Contacts - Delegates](Users-Contacts-Delegates)
 * [Users - Drive - File Selection](Drive-File-Selection)
@@ -169,7 +170,6 @@ Service Account Access
 * [Users - Shared Drives](Users-Shared-Drives)
 * [Users - Spreadsheets](Users-Spreadsheets)
 * [Users - Tasks](Users-Tasks)
-* [Users - Tokens](Users-Tokens)
 * [Users - YouTube](Users-YouTube)
 
 GAM Tutorials
