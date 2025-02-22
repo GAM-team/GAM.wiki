@@ -40,7 +40,7 @@
 * [Groups Migration API - Archive](https://developers.google.com/admin-sdk/groups-migration/v1/reference/archive/insert)
 
 ## Query documentation
-* https://support.google.com/mail/answer/7190
+* [Search Messages](https://support.google.com/mail/answer/7190)
 
 The document above shows the following  queries in the left column;
 they don't work, use the query in the right column.
