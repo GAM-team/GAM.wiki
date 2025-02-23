@@ -1,6 +1,5 @@
 # Domain Shared Contacts - Global Address List
 - [API documentation](#api-documentation)
-- [Query documentation](#query-documentation)
 - [Python Regular Expressions](Python-Regular-Expressions) Match function
 - [Definitions](#definitions)
 - [Create domain shared contacts](#create-domain-shared-contacts)
@@ -14,10 +13,7 @@
 - [Display global address list](#display-global-address-list)
 
 ## API documentation
-* https://developers.google.com/admin-sdk/domain-shared-contacts/
-
-## Query documentation
-* https://developers.google.com/google-apps/contacts/v3/reference#contacts-query-parameters-reference
+* [Domain Shared Contacts API](https://developers.google.com/admin-sdk/domain-shared-contacts)
 
 ## Definitions
 * [Command data from Google Docs/Sheets/Storage](Command-Data-From-Google-Docs-Sheets-Storage)

@@ -8,7 +8,7 @@
 
 ## API documentation
 * [Policy API](https://cloud.google.com/identity/docs/reference/rest/v1/policies)
-* [Settings](https://cloud.google.com/identity/docs/concepts/supported-policy-api-settings)
+* [Policy Settings](https://cloud.google.com/identity/docs/concepts/supported-policy-api-settings)
 
 ## Notes
 To use these commands you must update your client access authentication.
