@@ -254,11 +254,13 @@ By default, the email type `work|home|other|<String>` is ignored, all duplicates
 will be deleted. If `matchtype` is true, only duplicate email addresses with the same type will be deleted.
 
 ## Manage domain contact photos
+Due to an API change by Google, only the `get contactphotos` command works; I've reported this
+to Google but they've done nothing to make `update|delete contactphotos` work.
 ```
-gam update contactphotos <ContactEntity>|<ContactSelection>
-        [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
 gam get contactphotos <ContactEntity>|<ContactSelection>
         [drivedir|(targetfolder <FilePath>)] [filename <FileNamePattern>]
+gam update contactphotos <ContactEntity>|<ContactSelection>
+        [drivedir|(sourcefolder <FilePath>)] [filename <FileNamePattern>]
 gam delete contactphotos <ContactEntity>|<ContactSelection>
 ```
 The default directory is the current working directory, `drivedir` specifies the value of drive_dir from gam.cfg and
