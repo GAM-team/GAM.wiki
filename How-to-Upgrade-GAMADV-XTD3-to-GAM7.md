@@ -16,7 +16,7 @@ This example assumes that GAMADV-XTD3 was installed in `/Users/admin/bin/gamadv-
 If GAMADV-XTD3 was installed in another directory, substitute that value in the directions,
 e.g., `/home/administrator/bin/gamadv-xtd3`.
 
-See: [Downloads-Installs-GAM7](Downloads-Installs-GAM7)
+See: [Downloads-Installs](Downloads-Installs)
 
 ### Update to latest version, use current path `~/bin/gamadv-xtd3`.
 You don't have to update any aliases or scripts.
