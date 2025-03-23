@@ -15,7 +15,7 @@ See the sections in the right-hand column for documentation.
 * [GAM Updates](https://github.com/GAM-team/GAM/wiki/GamUpdates)
 
 # Mailing List / Discussion group
-The GAM mailing list / discussion group is hosted on [Google Groups](https://groups.google.com/group/google-apps-manager).
+The GAM mailing list / discussion group is hosted on [Google Groups].
 You can join the list and interact via email, or just post from the web itself.
 
 # Chat Room
@@ -33,3 +33,5 @@ To run all commands properly, GAM7 requires three things:
 * An API project which identifies your install of GAM7 to Google and keeps track of API quotas.
 * Authorization to act as your Google Workspace Administrator in order to perform management functions like add users, modify group settings and membership and pull domain reports.
 * A special service account that is authorized to act on behalf of your users in order to modify user-specific settings and data such as Drive files, Calendars and Gmail messages and settings like signatures.
+
+[Google Groups]: https://groups.google.com/group/google-apps-manager
