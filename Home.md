@@ -1,8 +1,3 @@
-* [How to Install GAM7](How-to-Install-GAM7)
-* [How to Upgrade GAMADV-XTD3 to GAM7](How-to-Upgrade-GAMADV-XTD3-to-GAM7)
-* [How to Upgrade Legacy GAM to GAM7](How-to-Upgrade-Legacy-GAM-to-GAM7)
-* [GAM Updates](https://github.com/GAM-team/GAM/wiki/GamUpdates)
-
 # Introduction
 GAM7 is a free, open source command line tool for Google Workspace Administrators to manage domain and user settings quickly and easily.
 
@@ -13,7 +8,13 @@ GAM7 requires paid, or Education/Non-profit, editions of Google Workspace. G Sui
 GAM7 is a rewrite/extension of Jay Lee's Legacy GAM, without his efforts, this version wouldn't exist.
 
 # Documentation
-Documentation for GAM7 is hosted in the [GitHub Wiki](https://github.com/GAM-team/GAM/wiki) and in Gam*.txt files.
+See the sections in the right-hand column for documentation.
+
+$ Installation
+* [How to Install GAM7](How-to-Install-GAM7)
+* [How to Upgrade GAMADV-XTD3 to GAM7](How-to-Upgrade-GAMADV-XTD3-to-GAM7)
+* [How to Upgrade Legacy GAM to GAM7](How-to-Upgrade-Legacy-GAM-to-GAM7)
+* [GAM Updates](https://github.com/GAM-team/GAM/wiki/GamUpdates)
 
 # Mailing List / Discussion group
 The GAM mailing list / discussion group is hosted on [Google Groups](https://groups.google.com/group/google-apps-manager).
@@ -26,7 +27,7 @@ There is a public chat room hosted in Google Chat. [Instructions to join](https:
 # Source Repository
 The official GAM7 source repository is on [GitHub](https://github.com/GAM-team/GAM/tree/master) in the master branch.
 
-# Author
+# Authors
 GAM is maintained by [Jay (James) Lee](mailto:jay0lee@gmail.com) and [Ross Scroggs](mailto:ross.scroggs@gmail.com). Please direct "how do I?" questions to [Google Groups].
 
 # Requirements
