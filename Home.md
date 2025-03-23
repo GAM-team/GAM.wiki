@@ -10,7 +10,7 @@ GAM7 is a rewrite/extension of Jay Lee's Legacy GAM, without his efforts, this v
 # Documentation
 See the sections in the right-hand column for documentation.
 
-$ Installation
+# Installation
 * [How to Install GAM7](How-to-Install-GAM7)
 * [How to Upgrade GAMADV-XTD3 to GAM7](How-to-Upgrade-GAMADV-XTD3-to-GAM7)
 * [How to Upgrade Legacy GAM to GAM7](How-to-Upgrade-Legacy-GAM-to-GAM7)
