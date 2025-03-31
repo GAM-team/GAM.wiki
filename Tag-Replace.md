@@ -163,66 +163,37 @@ You can control the case of the letters in `replace <Tag> <String>`:
 ## User attribute `replace <Tag> <UserReplacement>` processing
 These commands allow simple text replacement in the message/signature as well as substitution of select user attributes.
 ```
-gam create user <EmailAddress> <UserAttribute>*
-        [notify <EmailAddress>] [subject <String>]
-            [message <String>|(file <FileName> [charset <Charset>])] [html [<Boolean>]]
+gam create|update user <EmailAddress> <UserAttribute>*
+        [notify <EmailAddressList>
+            [subject <String>]
+            [notifypassword <String>]
+            [from <EmailAaddress>]
+            [mailbox <EmailAaddress>]
+            [replyto <EmailAaddress>]
+            [<NotifyMessageContent>]
             (replace <Tag> <UserReplacement>)*
-gam update user <UserItem> <UserAttribute>
-        [updateprimaryemail <RegularExpression> <EmailReplacement>]
-        [updateoufromgroup <FileName> [charset <Charset>]
-            [columndelimiter <Character>] [noescapechar <Boolean>] [quotechar <Character>]
-            [fields <FieldNameList>] [keyfield <FieldName>] [datafield <FieldName>]]
-        [clearschema <SchemaName>] [clearschema <SchemaName>.<FieldName>]
-        [createifnotfound] [notify <EmailAddress>] [subject <String>]
-            [message <String>|(file <FileName> [charset <Charset>])] [html [<Boolean>]]
+            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+         ]
+
+gam <UserTypeEntity> draft|import|insert message
+        <MessageContent>
+        (replace <Tag> <UserReplacement>)*
+        (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
+
+gam <UserTypeEntity> create|update sendas <EmailAddress>
+        [<SendAsContent>
             (replace <Tag> <UserReplacement>)*
+            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*]
 
-gam <UserTypeEntity> draft message (<SMTPDateHeader> <Time>)*
-        (<SMTPHeader> <String>)* (header <String> <String>)*
-        (addlabel <LabelName>)* [labels <LabelNameList>]
-        (textmessage|message <String>)|(textfile|file <FileName> [charset <Charset>])
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <Charset>])
-        (replace <Tag> <UserReplacement>)* (attach <FileName> [charset <Charset>])*
-gam <UserTypeEntity> import message (<SMTPDateHeader> <Time>)*
-        (<SMTPHeader> <String>)*
-        (header <String> <String>)*
-        (addlabel <LabelName>)*
-        (textmessage <String>)|(textfile <FileName> [charset <Charset>])
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <Charset>])
-        (replace <Tag> <UserReplacement>)* (attach <FileName>)*
-        [deleted [<Boolean>]] [nevermarkspam [<Boolean>]]
-        [processforcalendar [<Boolean>]]
-gam <UserTypeEntity> insert message
-        (<SMTPDateHeader> <Time>)*
-        (<SMTPHeader> <String>)*
-        (header <String> <String>)*
-        (addlabel <LabelName>)*
-        (textmessage <String>)|(textfile <FileName> [charset <Charset>])
-        (htmlmessage <String>)|(htmlfile <FileName> [charset <Charset>])
-        (replace <Tag> <UserReplacement>)* (attach <FileName>)*
-        [deleted [<Boolean>]]
-
-gam <UserTypeEntity> [create|add] sendas <EmailAddress> <String>
-        [signature|sig <String>|(file <FileName> [charset <Charset>])
-        (replace <Tag> <UserReplacement>)*]
-        [html [<Boolean>]] [replyto <EmailAddress>]
-        [default] [treatasalias <Boolean>]
-
-gam <UserTypeEntity> update sendas <EmailAddress>
-        [name <String>] [signature|sig <String>|(file <FileName> [charset <Charset>])
-        (replace <Tag> <UserReplacement>)*]
-        [html [<Boolean>]] [replyto <EmailAddress>] [default] [treatasalias <Boolean>]
-
-gam <UserTypeEntity> signature|sig <String>|(file <FileName> [charset <Charset>])
+gam <UserTypeEntity> signature
+        <SignatureContent>
         (replace <Tag> <UserReplacement>)*
-        [html [<Boolean>]] [name <String>] [replyto <EmailAddress>]
-        [default] [primary] [treatasalias <Boolean>]
+        (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*
 
-gam <UserTypeEntity> vacation <TrueValues> subject <String>
-        [message <String>|(file <FileName> [charset <Charset>])]
-        (replace <Tag> <UserReplacement>)*
-        [html [<Boolean>]] [contactsonly [<Boolean>]] [domainonly [<Boolean>]]
-        [startdate <Date>|Started] [enddate <Date>|NotSpecified]
+gam <UserTypeEntity> vacation [<Boolean>] [subject <String>]
+        [<VacationMessageContent>
+            (replace <Tag> <UserReplacement>)*
+            (replaceregex <RegularExpression> <String> <Tag> <UserReplacement>)*]
 ```
 * Every instance of `{Tag}` in the message/signature will be replaced by `<UserReplacement>`.
 * Instances of the form `{RT}...{Tag1}...{Tag2}...{/RT}` will be eliminated if there are no `<UserReplacement>` values for all `TagN` or if the `<UserReplacement>` values are all empty strings.
