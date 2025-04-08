@@ -10,7 +10,16 @@ Add the `-s` option to the end of the above commands to suppress creating the `g
 
 See [Downloads-Installs-GAM7](https://github.com/GAM-team/GAM/wiki/Downloads-Installs) for Windows or other options, including manual installation
 
-7.05.21
+### 7.05.22
+
+Updated progress messages for  `gam <UserTypeEntity> print filelist|filecounts|filesharecounts|filetree select shareddriveid <SharedDriveID>`
+to display the ID of the SharedDrive that is being accessed.
+```
+Getting all Drive Files/Folders for user@domain.com on Shared Drive ID: <SharedDriveID
+Got 33 Drive Files/Folders for user@domain.com on Shared Drive ID: <SharedDriveID>...
+```
+
+### 7.05.21
 
 Fixed bug in `gam update chromepolicy` that generated an error like the following
 when JSON data was read from a file.
@@ -91,6 +100,7 @@ Updated commands that delete drive ACLs to handle the following error:
 ```
 ERROR: 403: cannotDeletePermission - The authenticated user does not have the required access to delete the permission.
 ```
+
 ### 7.05.16
 
 Added option `transpose [<Boolean>]` to `redirect csv` that causes
@@ -182,6 +192,7 @@ to handle the following error:
 ```
 ERROR 400: malformedWorkingLocationEvent - A working location event must have a visibility setting of public.
 ```
+
 ### 7.05.03
 
 Fixed bug in `gam all users print users issuspended false allfields` that caused a trap.
@@ -213,10 +224,10 @@ Added `inheritedpermissionsdisabled` to `<DriveFieldName>`.
 
 Added `capabilities.candisableinheritedpermissions` and `capabilities.canenableinheritedpermissions`
 to `<DriveCapabilitiesSubfieldName>`.
+
 Added option `enforceexpansiveaccess [<Boolean>]` to all commands that delete or update
 drive file ACLs/permissions.
 ```
-gam delete permissions
 gam <UserTypeEntity> delete permissions
 gam <UserTypeEntity> delete drivefileacl
 gam <UserTypeEntity> update drivefileacl
