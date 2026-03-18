@@ -481,13 +481,12 @@ gam <UserTypeEntity> sendreply
         (((query <QueryGmail> [querytime<String> <Date>]*) [or|and])+) | (ids <MessageIDEntity>)
         [replyto <EmailAddress>]
         [subject <String>] [<MessageContent>] [html [<Boolean>]]
-	(attach <FileName> [charset <CharSet>])*
+        (attach <FileName> [charset <CharSet>])*
         (embedimage <FileName> <String>)*
         (<SMTPDateHeader> <Time>)* (<SMTPHeader> <String>)* (header <String> <String>)*
 
 gam user recipient@domain.com sendreply query "rfc822MsgId:<CAAMabc...XYZQ@mail.gmail.com>" textmessage "Reply text"
 ```
-
 
 
 
