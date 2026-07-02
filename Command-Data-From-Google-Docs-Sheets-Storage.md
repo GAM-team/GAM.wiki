@@ -73,7 +73,7 @@ If a file name is specified, it must resolve to a single file ID; otherwise an e
 
 If a Shared Drive name is specified, it must resolve to a single Shared Drive ID; otherwise an error is generated.
 
-Use `<SheetEntity>` to select a sheet/tab from the Google Sheet with its ID or name; it is verified to exist within the Google Sheet.
+Select a sheet/tab from the Google Sheet with its ID or name; it is verified to exist within the Google Sheet.
 
 Example:
 
