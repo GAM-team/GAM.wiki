@@ -17,7 +17,7 @@ some in full sentences 🙂
 # Has something changed with Ross?
 He’s just older, 77 and counting.
 
-(Jay here, this is all I could get from Ross but he’s his usual awesome self helping admins in Chat and Groups forums as I write this and adding new features. Because some have asked, Ross is a real person. He is not an Advanced GenAI as rumours have claimed. 🙂)
+(Jay here, this is all I could get from Ross but he’s his usual awesome self helping admins in Chat and Groups forums as I write this and adding new features. Because some have asked, Ross is a real person. He is not an Advanced GenAI as rumors have claimed. 🙂)
 
 # How do I know which GAM I’m using today?
 Run:
