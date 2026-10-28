@@ -17,7 +17,7 @@
 
 ### The Problem with GAM oauth2.txt
 
-Without DPoP, GAM's OAuth tokens are **bearer tokens** — anyone who has a copy can use them. A stolen `oauth2.txt` file gives an attacker full Google Workspace admin access until the token is revoked. Possible attack vectors include:
+GAM's OAuth tokens are **bearer tokens** — anyone who has a copy can use them. A stolen `oauth2.txt` file gives an attacker full Google Workspace admin access until the token is revoked. Possible attack vectors include:
 
 - Malware exfiltrating files from the GAM config directory
 - Backup systems storing unencrypted copies of `oauth2.txt`
